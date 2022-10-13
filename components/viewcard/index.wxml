@@ -1,0 +1,28 @@
+<!--components/viewcard/index.wxml-->
+<view catchtap="catchtap" class="viewcard" data-course="{{course}}" data-navi="{{navi}}" course navi>
+  <view class="viewcard-header">
+    <text>{{date}}</text>
+    <block>
+      <view class="viewcard-header-level" wx:if="{{course.classtype==0}}">体验闯关</view>
+      <view class="viewcard-header-level" wx:elif="{{course.classtype==1}}">测评闯关</view>
+      <view class="viewcard-header-level" wx:elif="{{course.classtype==2}}">伴学闯关</view>
+      <view class="viewcard-header-level" wx:elif="{{course.classtype==8}}">拓展闯关</view>
+    </block>
+  </view>
+  <view class="viewcard-content">
+    <block>
+      <image class="complete_icon" mode="widthFix" src="{{completed_yiwancheng}}" wx:if="{{course.complete=='1'}}"></image>
+      <image class="complete_icon" mode="widthFix" src="{{completed_lock}}" wx:elif="{{course.lock=='1'}}"></image>
+      <image class="complete_icon" mode="widthFix" src="{{completed_weiwancheng}}" wx:else=""></image>
+    </block>
+    <image mode="widthFix" src="{{content_img}}"></image>
+    <view class="lesson-info">
+      <text>{{course.lessonname||course.title}}</text>
+      <view class="lesson-star">
+        <image src="{{lesson_star_light}}" wx:for="{{course.compnum}}" wx:key="*this"></image>
+        <image src="{{lesson_star_dark}}" wx:for="{{3-course.compnum}}" wx:key="*this"></image>
+      </view>
+      <text class="compnum">基础关 {{course.ycompnum}} 次，提升关 {{course.compnum}} 次</text>
+    </view>
+  </view>
+</view>

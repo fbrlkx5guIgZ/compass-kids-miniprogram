@@ -1,0 +1,12 @@
+<!--components/tip/index.wxml-->
+<view class="comtipbox" wx:if="{{show}}">
+  <view class="container">
+    <view class="comtipheader">{{title}}</view>
+    <view class="comtipcontent">
+      <slot></slot>
+    </view>
+  </view>
+  <view class="comtipfooter">
+  </view>
+</view>
+<view catchtap="switcher" class="commontipmask"></view>

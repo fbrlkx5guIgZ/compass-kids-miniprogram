@@ -1,0 +1,55 @@
+<view class="container" wx:if="{{StartLessonList.length || EndLessonList.length}}">
+
+    <view class="lesson-search">
+        <!-- <view class="lesson-search" wx:if="{{nksession.nkuserid==15474}}"> -->
+
+        <input bindconfirm="searchConfirm" bindinput="searchInput" confirmType="search" placeholder="请输入检索条件:级别,课节/班级号" value="{{searchString}}"></input>
+        <icon catchtap="searchConfirm" color="green" size="23" type="search"></icon>
+    </view>
+    <block wx:for="{{StartLessonList}}" wx:key="clessonid">
+        <viewcard course="{{item}}" catchtap="gotoCheckPoint"></viewcard>
+        <viewcard course="{{item.childLesson}}" catchtap="gotoVirLesson" wx:if="{{item.childLesson}}"></viewcard>
+    </block>
+    <view class="line">
+        <text>今天是 {{today}} (下拉刷新列表)</text>
+    </view>
+    <block wx:for="{{EndLessonList}}" wx:key="lessonid">
+        <viewcard course="{{item}}"></viewcard>
+        <viewcard course="{{item.childLesson}}" navi="gotoVirLesson" wx:if="{{item.childLesson}}"></viewcard>
+        <viewcard catchtap="gotoEntAssLesson" course="{{item.EntAssLesson}}" wx:if="{{item.EntAssLesson}}"></viewcard>
+        <viewcard catchtap="gotoExamLesson" course="{{item.examLesson}}" wx:if="{{item.examLesson}}"></viewcard>
+    </block>
+    <view class="line" wx:if="{{isEmpty}}">
+        <text>没有更多</text>
+    </view>
+</view>
+<view class="emptyclass" wx:else>
+    暂无闯关
+</view>
+
+<tip wx:if="{{showChkInDrct}}" title='打卡说明'>
+    <text>1. 完成基础关并打卡，奖励2积分。提升关开放后完成基础关并打卡，奖励1积分。</text>
+    <text>2. 提升关开放4天内，完成并打卡，奖励2积分。超过4天后完成提升关并打卡，奖励1积分。</text>
+    <text>3. 基础关和提升关都完成打卡后，可进行重置关卡，重新闯关。</text>
+    <text>4. 重置后书写类和成长任务关卡将隐藏，重新闯关完成打卡后再显示。</text>
+    <text>5. 重置无次数限制，重置前三次重做完成并打卡可以获得1个积分，超过3次后不奖励积分。</text>
+    <text>6. 学习报告为最近一次闯关的完成情况，重置后并完成闯关才可以刷新分数。</text>
+</tip>
+
+<view wx:if="{{showDateSeletor}}">
+    <view catchtap="showDateSelector" class="mask">
+        <view class="pageCommonBox">
+            <view class="pageCommonBox-header">
+                <text>选择课节日期</text>
+                <icon type="cancel" catchtap="showDateSelector"></icon>
+            </view>
+            <view class="pageCommonBox-body">
+                <calendar bind:afterTapDay="afterTapDay" bind:onSwipe="onSwipe" bind:onTapDay="onTapDay" bind:whenChangeMonth="whenChangeMonth" bind:whenChangeWeek="whenChangeWeek" calendarConfig="{{calendarConfig}}"></calendar>
+            </view>
+            <view class="pageCommonBox-footer">
+                <button catchtap="dateSelectorToday">今天</button>
+                <button catchtap="compDateSeletor">确认</button>
+            </view>
+        </view>
+    </view>
+</view>

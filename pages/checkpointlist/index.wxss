@@ -1,0 +1,256 @@
+page {
+    background: #f9f9f9;
+}
+
+.container view {
+    box-sizing: border-box;
+}
+
+.viewcard {
+    /* background: #fff; */
+    /* height: 360rpx; */
+    margin-bottom: 20rpx;
+    width: 100%;
+    background-image: linear-gradient(180deg, #62c5f1 70%, #fff 0);
+}
+
+.viewcard-content {
+    align-items: center;
+    display: flex;
+    height: 360rpx;
+    width: 100%;
+    justify-content: space-evenly;
+    overflow: hidden;
+}
+
+.viewcard-lessoncover {
+    border-radius: 10rpx;
+    box-shadow: 0rpx 0rpx 15rpx 4rpx #fff;
+    width: 100%;
+}
+
+.lesson-img {
+    align-items: center;
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.lesson-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.lesson-info {
+    color: #fff;
+    font-size: 32rpx;
+    font-weight: 600;
+    height: 260rpx;
+    justify-content: flex-start;
+    position: relative;
+    width: 50%;
+}
+
+.lesson-info>text {
+    margin: 6rpx 0;
+}
+
+.hw-info {
+    font-size: 25rpx;
+}
+
+.lesson-btn {
+    bottom: -5%;
+    color: #bfbfbf;
+    font-size: 30rpx;
+    font-weight: 300;
+    position: absolute;
+    /* width: 100%; */
+}
+
+.lesson-btn {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.lesson-btn image {
+    width: 50rpx;
+}
+
+.lesson-btn text {
+    margin: 0 10rpx;
+}
+
+.lesson-star {
+    display: flex;
+    /* margin: 8rpx 0; */
+}
+
+.lesson-star image {
+    height: 50rpx;
+    margin: 5rpx;
+    width: 50rpx;
+}
+
+.checkpointlist {
+    background: #fff;
+    flex-direction: column;
+    min-height: 826rpx;
+    width: 100%;
+}
+
+.checkpoint-item,
+.checkpointlist {
+    align-items: center;
+    display: flex;
+}
+
+.checkpoint-item {
+    height: 120rpx;
+    margin-left: 50rpx;
+    margin-top: 50rpx;
+    width: 90%;
+}
+
+.checkpoint-item:last-child {
+    margin-bottom: 140rpx;
+}
+
+.point {
+    border: 4rpx solid #888;
+    border-radius: 30rpx;
+    height: 20rpx;
+    transform: rotate(-45deg);
+    width: 20rpx;
+}
+
+.border-top-left {
+    border-left: 4rpx solid #0bf;
+    border-top: 4rpx solid #0bf;
+}
+
+.border-all {
+    border: 4rpx solid #0bf;
+}
+
+.checkpoint-item-content {
+    align-items: center;
+    background: #cdf3ee;
+    border-radius: 20rpx;
+    display: flex;
+    height: 120rpx;
+    margin-left: 30rpx;
+    padding: 0 40rpx;
+    position: relative;
+    width: 580rpx;
+}
+
+.background-888 {
+    background: #eee;
+}
+
+.checkpoint-item-content image {
+    border-radius: 10rpx;
+    height: 80rpx;
+    width: 80rpx;
+}
+
+.checkpoint-item-content text {
+    color: #000;
+    font-size: 35rpx;
+    font-weight: 600;
+    margin-left: 60rpx;
+}
+
+.margin-right-10 {
+    height: 40rpx !important;
+    position: absolute;
+    right: 20rpx;
+    width: 40rpx !important;
+}
+
+.optionselector {
+    height: 80rpx;
+    width: 100%;
+}
+
+.optionselector,
+.optionselector view {
+    align-items: center;
+    display: flex;
+}
+
+.optionselector view {
+    height: 100%;
+    justify-content: center;
+    position: relative;
+    width: 50%;
+}
+
+.border-bottom-left-right {
+    background: #f4f4f4;
+    border-bottom: 2rpx solid #eee;
+    border-left: 2rpx solid #eee;
+    border-right: 2rpx solid #eee;
+}
+
+.font-b {
+    font-weight: 900;
+}
+
+.reviewtap image {
+    height: 40rpx;
+    position: absolute;
+    right: 35rpx;
+    width: 40rpx;
+}
+
+.btn-hwwall {
+    top: 10rpx;
+}
+
+.btn-hwwall,
+.btn-playback {
+    align-items: center;
+    background: #62c5f1;
+    border-radius: 15rpx;
+    color: #fff;
+    display: flex;
+    font-size: 30rpx;
+    height: 60rpx;
+    justify-content: center;
+    margin: 5rpx 0;
+    position: absolute;
+    right: 10rpx;
+    width: 140rpx;
+}
+
+.btn-playback {
+    top: 210rpx;
+}
+
+.btn-ass {
+    align-items: center;
+    background: #e4e4e4;
+    border-radius: 15rpx;
+    color: #444;
+    display: flex;
+    font-size: 30rpx;
+    height: 60rpx;
+    justify-content: center;
+    margin: 5rpx 0;
+    position: absolute;
+    right: 10rpx;
+    top: 130rpx;
+    width: 140rpx;
+}
+
+.showpage {
+    opacity: 1;
+}
+
+.hidepage {
+    opacity: 0;
+}

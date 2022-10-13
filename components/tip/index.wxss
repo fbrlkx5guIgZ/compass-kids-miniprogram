@@ -1,0 +1,59 @@
+/* components/tip/index.wxss */
+.commontipmask {
+  background: #000;
+  height: 100%;
+  opacity: .3;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9;
+}
+
+.comtipbox {
+  display: flex;
+  flex-direction: column;
+  font-size: 27rpx;
+  margin: 0 auto;
+  min-height: 80%;
+  position: fixed;
+  right: 10%;
+  top: 5%;
+  width: 80%;
+  z-index: 100;
+  justify-content: flex-start;
+}
+
+.comtipheader {
+  background: #fff;
+  border-bottom: 1.5px solid gainsboro;
+  font-size: 33rpx;
+  font-weight: bolder;
+  height: 50rpx;
+  padding-top: 20rpx;
+  padding-bottom: 15rpx;
+  text-align: center;
+  width: 100%;
+}
+
+.comtipcontent {
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 20rpx 40rpx 50rpx;
+}
+
+.comtipfooter {
+  display: flex;
+  justify-content: center;
+  margin: 30rpx;
+}
+
+.container {
+  box-shadow: 0 0 10rpx 0 black;
+  border-radius: 40rpx 40rpx 40rpx 40rpx;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}

@@ -1,0 +1,77 @@
+{
+    "entryPagePath": "pages/index/index",
+    "pages": [
+        "pages/mylesson/index",
+        "pages/my/index",
+        "pages/index/index",
+        "pages/checkpointlist/index",
+        "pages/login/login",
+        "pages/useredit/useredit"
+    ],
+    "window": {
+        "navigationBarBackgroundColor": "#62c5f1",
+        "backgroundTextStyle": "light",
+        "navigationBarTitleText": "Compass Kids",
+        "navigationBarTextStyle": "white",
+        "backgroundColor": "#62c5f1",
+        "pageOrientation": "auto",
+        "restartStrategy": "homePageAndLatestPage",
+        "visualEffectInBackground": "none",
+        "handleWebviewPreload": "auto"
+    },
+    "tabBar": {
+        "color": "#a8a8a8",
+        "selectedColor": "#ffda6b",
+        "backgroundColor": "#ffffff",
+        "borderStyle": "white",
+        "list": [
+            {
+                "pagePath": "pages/index/index",
+                "text": "首页",
+                "iconPath": "/static/index-g.png",
+                "selectedIconPath": "/static/index_selected.png"
+            },
+            {
+                "pagePath": "pages/mylesson/index",
+                "text": "闯关训练",
+                "iconPath": "/static/mylesson-g.png",
+                "selectedIconPath": "/static/mylesson_selected.png"
+            },
+            {
+                "pagePath": "pages/my/index",
+                "text": "我的",
+                "iconPath": "/static/my-g.png",
+                "selectedIconPath": "/static/my_selected.png"
+            }
+        ],
+        "position": "bottom"
+    },
+    "networkTimeout": {
+        "request": 12000
+    },
+    "subPackages": [
+        {
+            "root": "pages/preview",
+            "name": "preview",
+            "pages": [
+                "listenbook/index"
+            ],
+            "independent": false
+        }
+    ],
+    "preloadRule": {
+        "pages/mylesson/index": {
+            "packages": [
+                "preview"
+            ],
+            "network": "all"
+        }
+    },
+    "resizable": true,
+    "style": "v2",
+    "lazyCodeLoading": "requiredComponents",
+    "singlePage": {
+        "navigationBarFit": "squeezed"
+    },
+    "enablePassiveEvent": true
+}

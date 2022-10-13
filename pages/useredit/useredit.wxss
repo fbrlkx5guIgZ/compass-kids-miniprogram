@@ -1,0 +1,117 @@
+page {
+    background-color: snow;
+}
+
+.container {
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.phstyle {
+    color: grey;
+}
+
+.navimg {
+    height: 132rpx;
+    width: 100%;
+}
+
+.form-box {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    font-size: 30rpx;
+    /* margin-top: 30rpx; */
+    width: 100%;
+}
+
+.form-text {
+    color: silver;
+    margin-top: 30rpx;
+    width: 70%;
+}
+
+.form-item {
+    border-bottom: 2rpx solid #d8d8d8;
+    color: grey;
+    margin-top: 5rpx;
+    width: 70%;
+}
+
+.form-item input {
+    height: 54.5rpx;
+}
+
+.form-button {
+    background-color: #62c5f1;
+    border-radius: 40rpx;
+    color: #fff;
+    margin-top: 40rpx;
+    padding: 25rpx 40rpx;
+    text-align: center;
+    width: 50%;
+}
+
+.logout-box {
+    align-items: center;
+    border: 2rpx solid #d8d8d8;
+    border-radius: 10rpx;
+    color: #a9a9a9;
+    display: flex;
+    flex-direction: column;
+    font-size: 28rpx;
+    margin-top: 40rpx;
+    padding: 20rpx 0;
+    text-decoration: underline;
+    width: 58%;
+}
+
+.checkbox {
+    zoom: 75%;
+}
+
+.picker-view {
+    align-items: center;
+    background-color: #fff;
+    bottom: 0rpx;
+    display: flex;
+    flex-direction: column;
+    font-size: 30rpx;
+    height: 45vh;
+    justify-content: center;
+    left: 0rpx;
+    position: fixed;
+    width: 100%;
+    z-index: 12;
+}
+
+.picker-item {
+    line-height: 70rpx;
+    margin-left: 5rpx;
+    margin-right: 5rpx;
+    text-align: center;
+}
+
+.faceimg {
+    border-radius: 80rpx;
+    height: 160rpx;
+    /* margin-left: 30rpx; */
+    /* margin-top: 40rpx; */
+    width: 160rpx;
+}
+
+.faceimg image {
+    border-radius: 50%;
+    height: 100%;
+    width: 100%;
+}
+
+.tip {
+    color: #888;
+    font-size: 25rpx;
+    margin-top: 40rpx;
+    width: 70%;
+}
