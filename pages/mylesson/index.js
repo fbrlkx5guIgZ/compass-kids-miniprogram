@@ -22,11 +22,6 @@ Page({
 		showChkInDrct: false,
 		showDateSeletor: false,
 		selecteddate: "",
-		today: "",
-		isspuser: false, // 是否是SP用户
-		page: 1, // 当前页码
-		calendar: null, // 日历组件实例
-
 		calendarConfig: {
 			multi: false,
 			theme: "default",
@@ -42,23 +37,16 @@ Page({
 			}
 		}
 	},
-	loadPage(page, mode = 'insert') { //加载课程列表
-		if (page < 1) { //如果页码小于1，则设置为1
-			page = 1
-		}
-		if (this.data.page == page && mode == 'insert') { //如果当前页码和传入的页码相同，并且是插入模式，则不加载
-			return
-		}
-
+	load(page, mode = 'insert') {//页码，模式：插入或者覆盖
 		this.setData({
-			page //设置当前页码
+			page
 		})
-		wx.showLoading({ //显示加载提示
+		wx.showLoading({
 			title: "加载中……"
 		})
-		Promise.all([ //获取结束课程列表和开始课程列表 要求两个请求都完成
-			new Promise((resolve, reject) => { //获取结束课程列表
-				app.request({
+		Promise.all([
+			new Promise((resolve, reject) => {
+				wx.request({
 					url: app.url(this.data.getEndLessonListApi),
 					data: {
 						token: app.globalData.token,
@@ -70,18 +58,12 @@ Page({
 						resolve(res)
 					},
 					fail: (res) => {
-						wx.hideLoading() //隐藏加载提示
-						wx.stopPullDownRefresh() //停止下拉刷新
-						wx.showToast({
-							title: "网络异常，请稍后再试",
-							icon: "none"
-						})
-						reject(res)
+						resolve([])
 					}
 				})
 			}),
-			new Promise((resolve, reject) => { //获取开始课程列表
-				app.request({
+			new Promise((resolve, reject) => {
+				wx.request({
 					url: app.url(this.data.getStartLessonListApi),
 					data: {
 						token: app.globalData.token,
@@ -93,59 +75,21 @@ Page({
 						resolve(res)
 					},
 					fail: (res) => {
-						wx.hideLoading() //隐藏加载提示
-						wx.stopPullDownRefresh() //停止下拉刷新
-						wx.showToast({
-							title: "网络异常，请稍后再试",
-							icon: "none"
-						})
-						reject(res)
+						resolve([])
 					}
 				});
 			})
-		]).then((value) => { //处理获取到的课程列表数据 共2个Promise
+		]).then((value) => {
 			wx.hideLoading()
-			wx.stopPullDownRefresh() //停止下拉刷新
-			//共2个Promise的结果 数据在结果的data.datalist中
-			const [EndLessonList, StartLessonList] = value.map(
-				(res) => res.data.datalist || [] //如果没有数据则返回空数组
-			)
-			if (EndLessonList.length == 0 && StartLessonList.length == 0) { //如果没有课程数据
-				this.setData({
-					isEmpty: true,
-					EndLessonList: [],
-					StartLessonList: []
-				})
-				wx.showToast({
-					title: "暂无课程",
-					icon: "none"
-				})
-				return
-			} else {
-				this.setData({
-					isEmpty: false
-				})
-			}
-
-			if (this.data.displayitem == 0) { //如果当前显示的是结束课程
-				this.setData({
-					displayfx: true,
-					displayyx: false
-				})
-			} else if (this.data.displayitem == 1) { //如果当前显示的是开始课程
-				this.setData({
-					displayfx: false,
-					displayyx: true
-				})
-			}
-
-			if (mode == 'insert') { //插入模式
+			wx.stopPullDownRefresh()
+			const [EndLessonList, StartLessonList] = value.map(value => value.data.datalist)
+			if (mode == 'insert') {
 				this.setData({
 					EndLessonList: this.data.EndLessonList.concat(EndLessonList),
 					StartLessonList: this.data.StartLessonList.concat(StartLessonList)
 				})
 			}
-			else if (mode == 'set') { //覆盖模式
+			else {
 				this.setData({
 					EndLessonList,
 					StartLessonList
@@ -155,16 +99,15 @@ Page({
 	},
 	onLoad() {//第1页，覆盖模式
 		this.setData({
-			today: new Date().toLocaleString().replace(/^(\d+)\/(\d+)\/(\d+).+?\d+:\d+:\d+$/, '$1-$2-$3'),
+			today: new Date().toLocaleString().replace(/^(\d+)\/(\d+)\/(\d+).+?\d+:\d+:\d+$/, '$1-$2-$3')
 		})
-		this.loadPage(1, 'set') //加载第1页数据
+		// debugger
+		this.load(1, 'set')
 	},
 	onPullDownRefresh() {//第1页，覆盖模式
-		this.loadPage(1, 'set')
-		try {
-			this.calendar.clearTodoLabels()
-			this.calendar.jump()
-		} catch (error) { } // 清除日历标记并跳转到今天
+		this.load(1, 'set')
+		this.calendar.clearTodoLabels()
+		this.calendar.jump()
 	},
 	onReachBottom() {
 		this.setData(//下一页，插入模式
@@ -172,44 +115,39 @@ Page({
 				page: this.data.page + 1
 			}
 		)
-		console.log("加载下一页数据", this.data.page)
-		this.loadPage(this.data.page, 'insert') //加载下一页数据
+		this.load(this.data.page, 'insert')
 	},
-	pbactive: function (e) { // 切换页面
-		var t = e.currentTarget.dataset.index, // 切换到的页面索引
-			s = true, a = true; // 默认显示结束课程和开始课程
-		1 == e.currentTarget.dataset.ltype ? a = false : // 如果是开始课程
-			s = false, // 如果是结束课程
-			this.setData({ // 设置页面数据
-				displayitem: t,
-				displayyx: s,
-				displayfx: a
-			});
+	pbactive: function (e) {
+		var t = e.currentTarget.dataset.index, s = true, a = true;
+		1 == e.currentTarget.dataset.ltype ? a = false : s = false, this.setData({
+			displayitem: t,
+			displayyx: s,
+			displayfx: a
+		});
 	},
 	onShareAppMessage: function (e) {
 		return {
 			title: "我的闯关"
 		};
 	},
-	searchInput: function (e) { // 搜索输入事件
+	searchInput: function (e) {
 		var t = e.detail.value;
 		this.setData({
 			searchString: t
 		});
 	},
-	searchConfirm: function () { // 搜索确认事件
-		var that = this
-		const t = this.data.searchString.trim(); // 获取搜索字符串
+	searchConfirm: function () {
+		var e = this, t = this.data.searchString;
 		if (t) {
 			wx.showLoading({
 				title: "加载中……",
 				mask: true
 			});
-			app.request({ // 发起请求获取结束课程列表
-				// 使用app.url获取API地址
-				// 这里的app.url是一个函数，返回API的完整URL
+			wx.request({
 				url: app.url(this.data.getEndLessonListApi),
 				data: {
+					sessionid: this.data.nksession.nksessionid,
+					userid: this.data.nksession.nkuserid,
 					limit: 1,
 					page: 1,
 					searchString: t
@@ -217,7 +155,7 @@ Page({
 				success: function (t) {
 					wx.hideLoading();
 					var s = t.data.datalist;
-					that.setData({
+					e.setData({
 						EndLessonList: s
 					});
 				},
@@ -225,12 +163,9 @@ Page({
 					wx.hideLoading();
 				}
 			});
-		} else { // 如果搜索字符串为空
-			wx.showToast({
-				title: "请输入搜索内容",
-				icon: "error",
-			});
-		}
+		} else wx.showToast({
+			title: "请输入正确的课节"
+		});
 	},
 	gotoCheckPoint: function (e) {
 		if (!this.data.isspuser) {
@@ -244,7 +179,7 @@ Page({
 			var i = e.currentTarget.dataset.classtype, n = e.currentTarget.dataset.classlevel, o = e.currentTarget.dataset.lessonno, r = e.currentTarget.dataset.lessontype, l = e.currentTarget.dataset.starttime, d = e.currentTarget.dataset.classid, c = e.currentTarget.dataset.lessonid, g = e.currentTarget.dataset.cclassid, u = e.currentTarget.dataset.clessonid, h = e.currentTarget.dataset.precomplete, p = e.currentTarget.dataset.displayidx, w = e.currentTarget.dataset.version;
 			wx.getStorageSync("zread_userid");
 			debugger
-			app.request({
+			wx.request({
 				url: app.url(this.data.getLessonBookApi),
 				data: {
 					classtype: i,
@@ -285,8 +220,8 @@ Page({
 		});
 	},
 	gotoExamLesson: function (e) {
-		var t = e.currentTarget.dataset.examid, s = e.currentTarget.dataset.compflg, a = e.currentTarget.dataset.examday, i = e.currentTarget.dataset.lessonid
-		if (0 == s) app.request({
+		var t = e.currentTarget.dataset.examid, s = e.currentTarget.dataset.compflg, a = e.currentTarget.dataset.examday, i = e.currentTarget.dataset.lessonid, n = this.data.nksession.nkuserid
+		if (0 == s) wx.request({
 			url: app.url(this.data.startExamAPI),
 			method: "POST",
 			data: {
@@ -317,7 +252,7 @@ Page({
 			var r = e.currentTarget.dataset.examresultid;
 			wx.showLoading({
 				title: "加载中……"
-			}), app.request({
+			}), wx.request({
 				url: app.url(checkReportApi),
 				method: "POST",
 				header: {
@@ -372,9 +307,10 @@ Page({
 		const show = this.data.showDateSeletor;
 		if (!show) {
 			var s = this.calendar.getCurrentYM(), a = s.year + "-" + s.month
-			app.request({
+			wx.request({
 				url: app.url(this.data.getMonthLessonListApi),
 				data: {
+					userid: this.data.nksession.nkuserid,
 					nowshowdate: a
 				},
 				success: function (t) {
@@ -405,9 +341,11 @@ Page({
 			wx.showLoading({
 				title: "加载中……"
 			});
-			app.request({
+			wx.request({
 				url: app.url(this.data.getEndLessonListApi),
 				data: {
+					sessionid: this.data.nksession.nksessionid,
+					userid: this.data.nksession.nkuserid,
 					page: 1,
 					limit: 1,
 					selecteddate: a
@@ -432,9 +370,10 @@ Page({
 	},
 	whenChangeMonth: function (e) {
 		var t = this, s = e.detail.next.year + "-" + e.detail.next.month
-		app.request({
+		wx.request({
 			url: app.url(this.data.getMonthLessonListApi),
 			data: {
+				userid: this.data.nksession.nkuserid,
 				nowshowdate: s
 			},
 			success: function (e) {

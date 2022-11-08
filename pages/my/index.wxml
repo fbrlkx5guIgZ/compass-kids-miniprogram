@@ -5,17 +5,17 @@
             <image mode="widthFix" src="/static/user-edit.png"></image> 设置 </view>
         <view class="user">
             <view catchtap="gotoUser" class="faceimg">
-                <image mode="aspectFill" src="{{isLogin?'/static/logo.png':'/static/nologin.png'}}"></image>
+                <image mode="aspectFill" src="{{nksession.nkphoto?nksession.nkphoto:'/static/nologin.png'}}"></image>
             </view>
             <view class="nickname">
-                <text>{{isLogin?'订阅用户':'点击头像登录'}}</text>
+                <text>{{nksession.nkuserenname?nksession.nkuserenname:'点击头像登录'}}</text>
                 <text class="font-30">{{nksession.nklevel_str}}</text>
             </view>
         </view>
         <view class="assets">
             <view catchtap="gotoMlleft" class="assets-item">
                 <text class="color-orange-50">{{nksession.mlleft?nksession.mlleft:0}}</text>
-                <text class="font-30-g">积分</text>
+                <text class="font-30-g">剩余</text>
             </view>
             <!-- <view catchtap="gotoInterecord" class="assets-item">
                 <text class="color-orange-50">{{nksession.integral?nksession.integral:0}}</text>

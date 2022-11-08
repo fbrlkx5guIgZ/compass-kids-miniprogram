@@ -32,3 +32,4 @@ class Config extends WxData {
 
 export default component => new Config(component)
 
+

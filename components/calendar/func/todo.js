@@ -181,3 +181,4 @@ class Todo extends WxData {
 
 export default component => new Todo(component)
 
+

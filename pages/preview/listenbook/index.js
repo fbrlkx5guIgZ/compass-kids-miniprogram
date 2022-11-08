@@ -562,3 +562,4 @@ Page({
     },
     swiperMove: function() {}
 });
+

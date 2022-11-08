@@ -374,3 +374,4 @@ class Calendar extends WxData {
 
 export default component => new Calendar(component)
 
+

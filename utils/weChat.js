@@ -70,3 +70,4 @@ module.exports.getEvalJson = function(t, n) {
     e.start.param.request.refText = n, e.start.param.request.coreType = o, e.start.param.request.rateScale = s, 
     e;
 }, module.exports.getOS = n;
+

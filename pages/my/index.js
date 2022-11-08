@@ -1,5 +1,5 @@
-// pages/my/index.js
-const app = getApp(); // 获取应用实例
+var e = require("../../utils/qiniuUploader.js");
+
 Page({
     data: {
         getRlTagApi: "/Vapp/User/getRlTagAction",
@@ -11,126 +11,116 @@ Page({
         nksession: {},
         sflag: false,
         pages: [],
-        showBindUser: true,
-        isLogin: false,
+        showBindUser: true
     },
-    onShow: function () {
-        var that = this;
-        wx.checkSession({ // 检查登录状态
-            success: function (e) {
+    onShow: function() {
+        var s = this;
+        wx.checkSession({
+            success: function(e) {
                 console.log(e);
-                var nksession = wx.getStorageSync("nksession") || [];
-                console.log(nksession), // 如果缓存中没有用户信息，则清除缓存并设置状态
-                    0 == nksession.length || null == nksession.nkphoto ? (wx.clearStorage(), that.setData({
-                        nksession: nksession,
-                        sflag: false
-                    })) : app.request({ // 请求服务器获取用户信息
-                        url: that.data.refreshUserAPI,
-                        data: { // 传递用户ID和会话ID
-                            userid: nksession.nkuserid,
-                            sessionid: nksession.nksessionid
-                        },
-                        success: function (e) { // 成功获取用户信息后更新状态
-                            console.log("服务器返回data：" + e.data),
-                                nksession.nkuserstatus = e.data.userstatus,
-                                nksession.nkuserenname = e.data.enname,
-                                nksession.nkuserage = e.data.age,
-                                nksession.nklevel = e.data.level,
-                                nksession.nkccid = e.data.ccid,
-                                nksession.nkclassid = e.data.classid,
-                                nksession.nkclassadmin = e.data.classadmin,
-                                nksession.nkphoto = e.data.photo,
-                                nksession.nknickname = e.data.nickname,
-                                nksession.mlleft = e.data.mlleft,
-                                nksession.nklevel_str = e.data.level_str,
-                                nksession.integral = e.data.integral ? e.data.integral : 0,
-                                nksession.havereset = !!e.data.havereset && e.data.havereset,
-                                nksession.isspuser = !!e.data.isspuser && e.data.isspuser,
-                                nksession.visualflg = e.data.visualflg;
-
-                            var t = e.data.pages; // 获取页面数据
-                            e.data.zread_userid && wx.setStorage({ // 将阅读用户ID存储到缓存中
-                                key: "zread_userid",
-                                data: e.data.zread_userid
-                            }),
-                                wx.setStorage({ // 将用户信息存储到缓存中
-                                    key: "nksession",
-                                    data: nksession
-                                }),
-                                that.setData({ // 更新页面数据
-                                    nksession: nksession,
-                                    pages: t,
-                                    sflag: true
-                                });
-                        }
-                    });
+                var a = wx.getStorageSync("nksession") || [];
+                console.log(a), 0 == a.length || null == a.nkphoto ? (wx.clearStorage(), s.setData({
+                    nksession: a,
+                    sflag: false
+                })) : wx.request({
+                    url: s.data.refreshUserAPI,
+                    data: {
+                        userid: a.nkuserid,
+                        sessionid: a.nksessionid
+                    },
+                    success: function(e) {
+                        console.log("服务器返回data：" + e.data), a.nkuserstatus = e.data.userstatus, a.nkuserenname = e.data.enname, 
+                        a.nkuserage = e.data.age, a.nklevel = e.data.level, a.nkccid = e.data.ccid, a.nkclassid = e.data.classid, 
+                        a.nkclassadmin = e.data.classadmin, a.nkphoto = e.data.photo, a.nknickname = e.data.nickname, 
+                        a.mlleft = e.data.mlleft, a.nklevel_str = e.data.level_str, a.integral = e.data.integral ? e.data.integral : 0, 
+                        a.havereset = !!e.data.havereset && e.data.havereset, a.isspuser = !!e.data.isspuser && e.data.isspuser, 
+                        a.visualflg = e.data.visualflg;
+                        var t = e.data.pages;
+                        e.data.zread_userid && wx.setStorage({
+                            key: "zread_userid",
+                            data: e.data.zread_userid
+                        }), wx.setStorage({
+                            key: "nksession",
+                            data: a
+                        }), s.setData({
+                            nksession: a,
+                            pages: t,
+                            sflag: true
+                        });
+                    }
+                });
             },
-            fail: function (e) { // 登录状态失效时清除缓存并设置状态
-                wx.clearStorage(),
-                    that.setData({ // 设置初始状态
-                        nksession: {},
-                        sflag: false
-                    });
+            fail: function(e) {
+                wx.clearStorage(), s.setData({
+                    nksession: {},
+                    sflag: false
+                });
             }
-        });
-
-        wx.setNavigationBarTitle({ // 设置页面标题
+        }), wx.setNavigationBarTitle({
             title: "我的"
-        });
-        this.setData({
-            isLogin: app.globalData.token ? true : false
+        }), e.init({
+            region: "ECN",
+            uptokenURL: "/Api/Qiniu/getUploadTokenNkImg",
+            domain: "https://resources.example.com",
+            shouldUseQiniuFileName: true
         });
     },
-    getUserInfo: function (e) {
+    getUserInfo: function(e) {
         console.log(e), app.globalData.userInfo = e.detail, this.setData({
             userInfo: e.detail,
             hasUserInfo: true
         });
     },
-    editUser: function (e) {
+    editUser: function(e) {
         wx.navigateTo({
             url: "/pages/index/useredit"
         });
     },
-    onShareAppMessage: function (e) {
+    onShareAppMessage: function(e) {
         return {
             title: "Compass Kids-个人中心",
             path: "/pages/index/my",
-            success: function (e) { },
-            fail: function (e) { }
+            success: function(e) {},
+            fail: function(e) {}
         };
     },
-    gotoUserEdit: function () {
-        var that = this;
+    gotoUserEdit: function() {
+        var s = this;
         wx.chooseImage({
             count: 1,
-            sizeType: ["original", "compressed"],
-            sourceType: ["album", "camera"],
-            success: function (a) {
-                wx.showLoading({ // 显示加载提示
+            sizeType: [ "original", "compressed" ],
+            sourceType: [ "album", "camera" ],
+            success: function(a) {
+                wx.showLoading({
                     title: "上传中...",
                     mask: true
                 });
-                var t = a.tempFilePaths[0]; // 获取选择的图片路径
-                console.log(t)
-
-                wx.hideLoading(); // 隐藏加载提示
-                wx.showToast({
-                    title: "功能未实现",
-                    icon: "none"
+                var t = a.tempFilePaths[0];
+                console.log(t), e.upload(t, function(e) {
+                    console.log("七牛云上传成功，视频地址：" + e.fileUrl);
+                    var a = e.fileUrl;
+                    s.editUserImg(a);
+                }, function(e) {
+                    wx.hideLoading();
+                }, null, function(e) {
+                    console.log("上传进度", e.progress), console.log("已经上传的数据长度", e.totalBytesSent), console.log("预期需要上传的数据总长度", e.totalBytesExpectedToSend);
+                }, function(e) {
+                    return s.setData({
+                        cancelTask: e
+                    });
                 });
             }
         });
     },
-    editUserImg: function (e) {
+    editUserImg: function(e) {
         var s = this, a = wx.getStorageSync("nksession").nkuserid, t = this.data.nksession;
-        app.request({
+        wx.request({
             url: "/Vapp/User/editUserImg",
             data: {
                 id: a,
                 url: e
             },
-            success: function (a) {
+            success: function(a) {
                 wx.hideLoading(), 200 == a.data.code ? (t.nkphoto = e, s.setData({
                     nksession: t
                 })) : wx.showToast({
@@ -138,19 +128,19 @@ Page({
                     title: "上传失败"
                 });
             },
-            fail: function () {
+            fail: function() {
                 wx.hideLoading();
             }
         });
     },
-    gotoUser: function () {
+    gotoUser: function() {
         this.data.sflag ? wx.navigateTo({
-            url: "/pages/useredit/useredit"
+            url: "/pages/index/useredit"
         }) : wx.navigateTo({
-            url: "/pages/login/login"
+            url: "/pages/home/authenticater/index"
         });
     },
-    gotoMlleft: function () {
+    gotoMlleft: function() {
         if (this.data.sflag) {
             var e = wx.getStorageSync("nksession") || [];
             console.log(e), 0 == e.length || null == e.nkphoto ? (wx.clearStorage(), this.setData({
@@ -161,7 +151,7 @@ Page({
             });
         }
     },
-    gotoInterecord: function () {
+    gotoInterecord: function() {
         this.data.sflag && (wx.getStorageSync("nksession").isspuser || false || wx.navigateTo({
             url: "/pages/index/interecord"
         }));

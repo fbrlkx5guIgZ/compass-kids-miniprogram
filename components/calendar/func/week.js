@@ -600,3 +600,4 @@ class WeekMode extends WxData {
 
 export default component => new WeekMode(component)
 
+

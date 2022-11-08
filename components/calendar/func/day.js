@@ -542,3 +542,4 @@ class Day extends WxData {
 
 export default component => new Day(component)
 
+

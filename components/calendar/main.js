@@ -876,3 +876,4 @@ export default (component, config = {}) => {
   init(component, config)
 }
 
+

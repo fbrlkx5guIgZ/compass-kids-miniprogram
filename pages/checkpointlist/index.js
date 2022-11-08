@@ -45,7 +45,7 @@ Page({
         currentTarget.dataset = dataset
         tabBarList.currentTarget = currentTarget
         // debugger
-        app.request({
+        wx.request({
             url: app.url(this.data.getEndLessonAPI),
             data: {
                 lessonid: this.data.course.lessonid,
@@ -85,7 +85,7 @@ Page({
             duration: 3e3
         }); else {
             var g = this;
-            app.request({
+            wx.request({
                 url: app.url(this.data.getPartListAPI),
                 method: "POST",
                 data: {
@@ -137,7 +137,7 @@ Page({
     },
     addPrereviewLock(e, t, s, a, o, n, i, r) {
         var d = wx.getStorageSync("nksession").nkuserid;
-        app.request({
+        wx.request({
             url: r,
             data: {
                 userid: d,
@@ -177,7 +177,7 @@ Page({
             } else if (3 == e.currentTarget.dataset.type) {
                 var y = e.currentTarget.dataset.bookid, m = e.currentTarget.dataset.srctype, T = (x = "/pages/prereview/pages/listenbook/listenbook?index=" + a + "&lessontype=" + o + "&lessonno=" + r + "&classtype=" + n + "&classlevel=" + i + "&islesson=" + e.currentTarget.dataset.islesson + "&lessonid=" + d + "&srctype=" + m + "&bookid=" + y + "&version=" + l,
                     wx.getStorageSync("zread_userid"));
-                app.request({
+                wx.request({
                     url: "/book/Book/addReadingAction",
                     data: {
                         bookid: y,
@@ -209,7 +209,7 @@ Page({
         var t = this, s = wx.getStorageSync("zread_userid"), a = e.currentTarget.dataset.examid, o = e.currentTarget.dataset.type, n = e.currentTarget.dataset.bookid;
         if (2 == o) wx.showLoading({
             title: "图片保存中"
-        }), app.request({
+        }), wx.request({
             url: "/book/Challenge/getSumCardPhoto",
             data: {
                 userid: s,
@@ -229,7 +229,7 @@ Page({
             wx.showLoading({
                 title: "保存到相册中…"
             });
-            app.request({
+            wx.request({
                 url: "/book/Savephoto/getRecordPhoto",
                 data: {
                     opusid: "",
@@ -277,7 +277,7 @@ Page({
         wx.showLoading({
             title: "保存到相册中…"
         });
-        app.request({
+        wx.request({
             url: "/book/Savephoto/getRecordPhoto",
             data: {
                 opusid: "",
@@ -387,7 +387,7 @@ Page({
     },
     gotoSign: function () {
         var e = this.data.lessonno, t = wx.getStorageSync("nksession").nkuserid, s = this.data.classtype, a = this.data.classlevel, o = this.data.lessontype, n = this.data.lessonid, i = this.data.preIsFinishedAPI;
-        app.request({
+        wx.request({
             url: i,
             data: {
                 userid: t,
@@ -414,7 +414,7 @@ Page({
     },
     gotoWrongPart: function () {
         var e = this.data.lessonno, t = wx.getStorageSync("nksession").nkuserid, s = this.data.classtype, a = this.data.classlevel, o = this.data.lessontype, n = this.data.lessonid, i = this.data.preIsFinishedAPI, r = this.data.partList;
-        app.request({
+        wx.request({
             url: i,
             data: {
                 userid: t,
@@ -467,7 +467,7 @@ Page({
     },
     replayAction: function (t) {
         var s = t.currentTarget.dataset.lessonname, a = t.currentTarget.dataset.cclassid, o = t.currentTarget.dataset.clessonid;
-        null != a || null != o ? app.request({
+        null != a || null != o ? wx.request({
             url: this.data.getReplayApi,
             data: {
                 sessionid: wx.getStorageSync("nksession").nksessionid,
@@ -519,7 +519,7 @@ Page({
             icon: "none",
             duration: 3e3
         });
-        "null" != a && "null" != o ? app.request({
+        "null" != a && "null" != o ? wx.request({
             url: this.data.gotoClassApi,
             data: {
                 sessionid: wx.getStorageSync("nksession").nksessionid,
@@ -570,7 +570,7 @@ Page({
                 cancelText: "再想想",
                 confirmText: "确定重置",
                 success: function (e) {
-                    e.confirm ? app.request({
+                    e.confirm ? wx.request({
                         url: l,
                         method: "POST",
                         data: {

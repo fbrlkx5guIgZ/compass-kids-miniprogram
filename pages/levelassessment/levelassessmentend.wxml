@@ -1,0 +1,13 @@
+<view class="container">
+    <view class="textheader">
+        <text>恭喜你，顺利完成入学测评</text>
+    </view>
+    <view class="textcontent">
+        <text>专业测评老师将对本次测评结果进行批阅，出具测评报告后您的专属课程顾问老师会联系您。如有任何疑问请联系您的专属课程顾问老师。</text>
+    </view>
+    <view catchtap="goIndex" class="btn-backindex">
+        <image src="/static/home.png"></image>
+        <text>首页</text>
+    </view>
+</view>
+

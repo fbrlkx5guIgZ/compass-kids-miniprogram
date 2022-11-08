@@ -21,3 +21,4 @@
         <view bindtap="signupTab" class="signup-box" wx:if="{{forgotten!=1}}">还没有账号?注册</view>
     </view>
 </view>
+

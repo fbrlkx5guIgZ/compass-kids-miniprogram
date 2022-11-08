@@ -485,3 +485,4 @@ button {
 .loadprogress {
   width: 650rpx;
 }
+
