@@ -1,0 +1,15 @@
+<view class="container">
+    <view class="reportlist">
+        <view>级别</view>
+        <view>测评日期</view>
+        <view>操作</view>
+    </view>
+    <view class="reportlist" wx:for="{{reportList}}">
+        <view>{{item.level}}</view>
+        <view>{{item.ctime}}</view>
+        <view>
+            <text catchtap="catreport" class="catreport" data-rid="{{item.id}}">查看</text>
+        </view>
+    </view>
+</view>
+

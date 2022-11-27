@@ -26,3 +26,4 @@ class WxData {
 export default WxData
 
 
+

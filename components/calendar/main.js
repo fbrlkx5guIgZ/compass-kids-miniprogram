@@ -877,3 +877,4 @@ export default (component, config = {}) => {
 }
 
 
+

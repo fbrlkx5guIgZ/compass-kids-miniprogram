@@ -1,0 +1,36 @@
+<view class="container" style="height: {{windowHeight}}px">
+    <text catchtap="showroletip" class="roletip">测评说明</text>
+    <view class="partlist_box" style="height: {{windowHeight-60}}px">
+        <view class="partheader">{{examtitle}}</view>
+        <scroll-view scrollY style="height: {{(windowHeight-60)*0.8}}px">
+            <view class="part_item" wx:for="{{partList}}">
+                <view class="part_name">{{item.title}}</view>
+                <view class="questions_item">
+                    <view catchtap="goAnwser" class="question_name {{question[2]?'text_color_d7ec19':''}}" data-id="{{index}}" data-qindex="{{qindex}}" wx:for="{{item.questions}}" wx:for-index="qindex" wx:for-item="question">
+                        <text>{{qindex+1}}</text>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+        <view style="width:100%;flex-grow:1;display: flex;justify-content: center;align-items: center;border-top: 1px solid #e0e0e0;">
+            <view catchtap="submitExamBefore" class="btn-submit">交卷</view>
+        </view>
+    </view>
+</view>
+<view class="comtipbox" wx:if="{{showRoleTip}}">
+    <view class="comtipheader">测评说明</view>
+    <view class="comtipcontent">
+        <text>1、试卷页面数字为题型试题数，点击试题数字即可进入该试题内容。已经作答的题目，在也可点击相应试题数字进行检查和修改。</text>
+        <text decode="true">2、试题作答完成后，点击右上角显示的[>]符号可进入下一题。如需返回上一题，点击左上角的[&lt;]符号即可返回。</text>
+        <text>3、每类题型最后一题完成后将自动返回试卷页面，需点击下一题型的第1题继续作答。</text>
+        <text>4、所有题目作答完成后才可交卷，交卷后将封卷等待批改，请认真作答。</text>
+        <text>5、交卷次日可查看测评结果，绿色代表答题正确，红色代表答题错误。</text>
+        <text>6、测评结果页面最下方为测评报告入口，点击即可查看测评报告。</text>
+        <text>7、测评结果页面中，点击试题数字可查看该试题作答情况，参考答案在试题最下方。</text>
+    </view>
+    <view class="comtipfooter">
+        <image catchtap="showroletip" mode="widthFix" src="/static/close.png"></image>
+    </view>
+</view>
+<view catchtap="showroletip" class="commontipmask" wx:if="{{showRoleTip}}"></view>
+

@@ -1,0 +1,35 @@
+<scroll-view scrollY style="height: {{windowHeight}}px">
+    <view class="container {{part_type==35?'part35bg':''}}">
+        <view class="part1-top" wx:if="{{showquestionsNo}}">
+            <view class="part1-question-no">{{partposition+1}} / {{count}}</view>
+            <view class="part1-score" wx:if="{{part_type!=35}}">本题{{questions.score}}<text>分</text>
+            </view>
+            <view class="part1-score" wx:else>本题{{part.score}}<text>分</text>
+            </view>
+        </view>
+        <include src="/pages/part/part1.wxml" wx:if="{{part_type==25}}"></include>
+        <include src="/pages/part/part7.wxml" wx:elif="{{part_type==26}}"></include>
+        <include src="/pages/part/part16.wxml" wx:elif="{{part_type==27}}"></include>
+        <include src="/pages/part/part23.wxml" wx:elif="{{part_type==23}}"></include>
+        <include src="/pages/part/part24.wxml" wx:elif="{{part_type==24}}"></include>
+        <include src="/pages/part/part28.wxml" wx:elif="{{part_type==28}}"></include>
+        <include src="/pages/part/part29.wxml" wx:elif="{{part_type==29}}"></include>
+        <include src="/pages/part/part30.wxml" wx:elif="{{part_type==30}}"></include>
+        <include src="/pages/part/part12.wxml" wx:elif="{{part_type==12}}"></include>
+        <include src="/pages/part/part14.wxml" wx:elif="{{part_type==14}}"></include>
+        <include src="/pages/part/part8.wxml" wx:elif="{{part_type==8}}"></include>
+        <include src="/pages/part/part31.wxml" wx:elif="{{part_type==31}}"></include>
+        <include src="/pages/part/part34.wxml" wx:elif="{{part_type==34}}"></include>
+        <include src="/pages/part/part35.wxml" wx:elif="{{part_type==35}}"></include>
+        <view catchtap="deleteOptionPart1" class="cancelbtn {{showcancel?'show':'hide'}}">
+            <image mode="widthFix" src="/static/cancel.png"></image>
+        </view>
+        <view catchtap="PreQuestion" class="prepart {{partposition&&part_type!=35?'show':'hide'}}">
+            <image mode="widthFix" src="/static/pre.png"></image>
+        </view>
+        <view catchtap="nextQuestion" class="nextpart {{isfinish?'show':'hide'}}">
+            <image mode="widthFix" src="/static/next2.png"></image>
+        </view>
+    </view>
+</scroll-view>
+

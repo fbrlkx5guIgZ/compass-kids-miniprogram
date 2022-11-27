@@ -1,0 +1,27 @@
+<view class="container">
+    <view class="title"> 阶段测评 </view>
+    <view class="count">共{{count}}个部分</view>
+    <view class="part-list">
+        <scroll-view bindscroll="scroll" class="scroll-box" scrollLeft="{{scrollLeft}}" scrollX="true">
+            <view class="big-part-box" wx:for="{{partList}}" wx:key="id">
+                <view bindtap="goAnwser" class="part-box {{index+1===sign?'animate':'normal'}}" data-id="{{index}}">
+                    <view class="part-title">{{item.title}}</view>
+                    <view class="part-image">
+                        <image mode="widthFix" src="/static/manual.png"></image>
+                    </view>
+                    <view class="part-btn">开始答题</view>
+                    <view catchtap="cannotGo" class="mask" wx:if="{{lock[index]}}">
+                        <view class="lock-img-box">
+                            <image src="/static/lock.png"></image>
+                        </view>
+                        <view class="lock-tip">
+                            <text>前面的部分完成后，</text>
+                            <text>才可以继续写这一部分哦。</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+</view>
+

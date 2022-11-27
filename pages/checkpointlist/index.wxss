@@ -254,3 +254,4 @@ page {
 .hidepage {
     opacity: 0;
 }
+
