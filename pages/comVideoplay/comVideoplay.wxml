@@ -64,3 +64,4 @@
 </view>
 <view catchtap="showtips" class="commontipmask" wx:if="{{showtips}}"></view>
 
+

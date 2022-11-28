@@ -84,3 +84,4 @@
 <view catchtap="toggleEditList" class="mask" data-index="0" wx:if="{{mask}}"></view>
 
 
+

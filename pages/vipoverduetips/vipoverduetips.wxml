@@ -1,0 +1,9 @@
+<view catchtap="closeFrame" class="back"></view>
+<view class="expired-reminder-iframe">
+    <image src="https://api.example.com/huiben/material/index-expired-reminder.png?v=2.0"></image>
+    <text>您的VIP服务已到期</text>
+    <text>继续开通享受VIP特权</text>
+    <view catchtap="jumpOnePage" class="go-buy-vip" data-url="/pages/buyvip/buyvip">前往续费</view>
+</view>
+<image catchtap="closeFrame" class="expired-reminder-close" src="https://api.example.com/huiben/material/frame-guanbi.png"></image>
+

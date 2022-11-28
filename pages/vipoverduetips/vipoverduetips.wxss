@@ -1,0 +1,44 @@
+.expired-reminder-iframe {
+    background: #fff;
+    border-radius: 30rpx;
+    left: 150rpx;
+    overflow: hidden;
+    position: fixed;
+    top: 200rpx;
+    width: 450rpx;
+    z-index: 1000;
+}
+
+.expired-reminder-iframe image {
+    display: block;
+    height: 172rpx;
+    margin: 40rpx auto;
+    width: 225rpx;
+}
+
+.expired-reminder-iframe text {
+    color: #000;
+    display: block;
+    font-size: 32rpx;
+    text-align: center;
+}
+
+.expired-reminder-iframe .go-buy-vip {
+    background: #fde22b;
+    border-radius: 34rpx;
+    color: #000;
+    font-size: 36rpx;
+    margin: 60rpx auto;
+    padding: 10rpx 0;
+    text-align: center;
+    width: 380rpx;
+}
+
+.expired-reminder-close {
+    height: 70rpx;
+    left: 325rpx;
+    position: fixed;
+    top: 780rpx;
+    width: 70rpx;
+    z-index: 4;
+}

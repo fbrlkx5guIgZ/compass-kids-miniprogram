@@ -1,0 +1,8 @@
+<view catchtap="jumpOnePage" class="advertisement" data-url="{{advertisement.url}}">
+    <image src="{{advertisement.imageUrl}}"></image>
+    <text class="vip-word">{{advertisement.text_big}}</text>
+    <text decode class="vip-word-small">{{advertisement.text_small}}</text>
+    <view class="button">{{advertisement.button_text}}</view>
+    <text class="go">〉</text>
+</view>
+

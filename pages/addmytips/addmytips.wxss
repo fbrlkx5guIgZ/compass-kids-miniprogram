@@ -1,0 +1,35 @@
+.add-my-tips-box {
+    align-items: flex-start;
+    background: #2c9ef0;
+    border-radius: 10rpx;
+    box-shadow: 3rpx 3rpx 5rpx 3rpx #ddd;
+    color: #f9feff;
+    display: flex;
+    font-size: 26rpx;
+    justify-content: space-between;
+    padding: 20rpx 20rpx 10rpx;
+    position: fixed;
+    right: 40rpx;
+    top: 29rpx;
+    width: 280rpx;
+    z-index: 1000;
+}
+
+.add-my-tips-box .add-my-tips-triangle {
+    border-bottom: 20rpx solid #2c9ef0;
+    border-left: 15rpx solid transparent;
+    border-right: 15rpx solid transparent;
+    content: "";
+    position: fixed;
+    top: 10rpx;
+    z-index: 999;
+}
+
+.add-my-tips-box text {
+    display: block;
+}
+
+.add-my-tips-box .fork-number {
+    font-size: 36rpx;
+    line-height: 1;
+}

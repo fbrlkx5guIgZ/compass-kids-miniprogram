@@ -1,0 +1,6 @@
+{
+    "navigationBarTitleText": "输入详情",
+    "usingComponents": {
+        "inte-notice": "/components/inte-notice/index"
+    }
+}

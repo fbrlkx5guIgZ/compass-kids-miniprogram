@@ -1,0 +1,5 @@
+{
+    "usingComponents": {
+        "canvas-invite": "/components/canvas-invite/index"
+    }
+}

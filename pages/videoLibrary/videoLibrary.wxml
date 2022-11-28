@@ -107,3 +107,4 @@
 </view>
 <view catchtap="getAtypedes" class="commontipmask" wx:if="{{showtips}}"></view>
 
+

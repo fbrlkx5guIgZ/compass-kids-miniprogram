@@ -1,0 +1,363 @@
+page {
+    background: #f6f7f8;
+}
+
+.header-back {
+    height: 300rpx;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    z-index: -1;
+}
+
+.header-back::after {
+    background: #62c5f1;
+    border-radius: 0 0 100% 100%;
+    content: "";
+    left: -10%;
+    top: 0;
+    width: 120%;
+    z-index: -1;
+}
+
+.header-back::after,.viewcard {
+    height: 300rpx;
+    position: absolute;
+}
+
+.viewcard {
+    background: #fff;
+    border: 1rpx solid #f8f8f8;
+    border-radius: 20rpx;
+    box-shadow: 0rpx 20rpx 30rpx #efefef;
+    margin-bottom: 40rpx;
+    margin-top: 100rpx;
+    width: 90%;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25rpx;
+    position: absolute;
+    width: 90%;
+}
+
+.title {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 150rpx;
+    width: 90%;
+}
+
+.title text {
+    font-size: 30rpx;
+    font-weight: 600;
+}
+
+.task_option {
+    align-items: center;
+    background: #fff;
+    border: 1rpx solid #f8f8f8;
+    border-radius: 20rpx;
+    box-shadow: 0rpx 20rpx 30rpx #efefef;
+    height: 120rpx;
+    justify-content: space-between;
+    margin-top: 30rpx;
+    width: 90%;
+}
+
+.task_option,.task_title {
+    display: flex;
+}
+
+.task_title {
+    flex-direction: column;
+    margin-left: 30rpx;
+}
+
+.task_content {
+    color: #888;
+    font-size: 20rpx;
+    margin-top: 10rpx;
+}
+
+.task_btn {
+    border-radius: 50rpx;
+    font-size: 20rpx;
+    font-weight: 600;
+    margin-right: 30rpx;
+    padding: 20rpx 0;
+    text-align: center;
+    width: 160rpx;
+}
+
+.btn_received {
+    background: #e0e0e0!important;
+    color: #aaa!important;
+}
+
+.btn_incomplete {
+    background: #62c5f1!important;
+    color: #fff!important;
+}
+
+.btn_completed {
+    background: #07c160!important;
+    color: #fff!important;
+}
+
+.font_incomplete {
+    color: #62c5f1!important;
+}
+
+.viewcard_header {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40rpx;
+    width: 100%;
+}
+
+.viewcard_content {
+    margin-top: 30rpx;
+}
+
+.week_box {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.week_item {
+    color: #444;
+    font-size: 25rpx;
+    font-weight: 600;
+    text-align: center;
+    width: 14%;
+}
+
+.day_item {
+    width: 14%;
+}
+
+.day_item,.day_item>view {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+}
+
+.day_item>view {
+    background: #f1f2f3;
+    border-radius: 50%;
+    color: #bbb;
+    font-size: 22rpx;
+    height: 60rpx;
+    width: 60rpx;
+}
+
+.istoday {
+    color: #fa8c19!important;
+}
+
+.isselected {
+    color: #62c5f1;
+}
+
+.btn-group {
+    bottom: 40rpx;
+    justify-content: space-around;
+    position: fixed;
+    width: 100%;
+}
+
+.btn-group,.btn-sign {
+    align-items: center;
+    display: flex;
+    z-index: 2;
+}
+
+.btn-sign {
+    border-radius: 90rpx;
+    box-shadow: 0 0 10rpx 10rpx #bbe5ee;
+    flex-direction: column;
+    font-size: 36rpx;
+    height: 180rpx;
+    justify-content: center;
+    width: 180rpx;
+}
+
+.btn-sign,.btn-success {
+    background: #1296db;
+    color: #fff;
+    text-align: center;
+}
+
+.btn-success {
+    border-bottom-left-radius: 30rpx;
+    border-top-left-radius: 30rpx;
+    bottom: 100rpx;
+    font-size: 25rpx;
+    height: 60rpx;
+    line-height: 60rpx;
+    position: fixed;
+    right: -20rpx;
+    width: 150rpx;
+}
+
+.input-box {
+    border: 2rpx solid #fe9a0b;
+    border-radius: 10rpx;
+    border-top-width: 8rpx;
+    flex-direction: column;
+    position: fixed;
+    top: 14%;
+    width: 90%;
+    z-index: 3;
+}
+
+.input-box,.input-box-title {
+    background: #fff;
+    display: flex;
+}
+
+.input-box-title {
+    align-items: center;
+    border-bottom: 1rpx solid #eee;
+    border-radius: 10rpx 10rpx 0 0;
+    color: #444;
+    font-size: 40rpx;
+    font-weight: 600;
+    height: 100rpx;
+    justify-content: space-between;
+    width: 99%;
+}
+
+.input-box-title text {
+    margin-left: 20rpx;
+    margin-right: 20rpx;
+}
+
+.input-box-input {
+    align-items: center;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    min-height: 200rpx;
+    width: 99%;
+}
+
+.input-box-input textarea {
+    color: #666;
+    font-size: 28rpx;
+    max-height: 800rpx;
+    min-height: 160rpx;
+    width: 95%;
+}
+
+.input-box-btn {
+    align-items: center;
+    background: #fff;
+    border-bottom: 1rpx solid #eee;
+    border-radius: 0 0 10rpx 10rpx;
+    border-top: 1rpx solid #eee;
+    display: flex;
+    height: 90rpx;
+    justify-content: space-around;
+    width: 99%;
+}
+
+.input-box-btn-cancel,.input-box-btn-confirm {
+    align-items: center;
+    border-radius: 30rpx;
+    display: flex;
+    height: 50%;
+    justify-content: center;
+    width: 40%;
+}
+
+.input-box-btn-confirm {
+    color: #07b140;
+}
+
+.input-box-upload {
+    align-items: center;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.input-box-upload image {
+    margin: 10rpx;
+    width: 60rpx;
+}
+
+.upload_checkbox {
+    background: #555;
+    height: 100%;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 99;
+}
+
+.upload_content {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.upload_item {
+    background: #f1f1f1;
+    height: 245rpx;
+    margin-left: 5rpx;
+    margin-top: 6rpx;
+    position: relative;
+    width: 245rpx;
+}
+
+.upload_item>image {
+    height: 100%;
+    width: 100%;
+}
+
+.upload_select {
+    background: rgba(0,0,0,.2);
+    border: 3rpx solid #fff;
+    border-radius: 50%;
+    height: 40rpx;
+    position: absolute;
+    right: 5rpx;
+    top: 5rpx;
+    width: 40rpx;
+}
+
+.upload_select>image {
+    width: 100%;
+}
+
+.upload_foot {
+    background: #111;
+    bottom: 0;
+    display: flex;
+    height: 150rpx;
+    justify-content: space-between;
+    position: absolute;
+    width: 100%;
+}
+
+.upload_foot>text {
+    font-size: 28rpx;
+    height: 40rpx;
+    margin: 25rpx;
+}
+
+.upload_del_btn {
+    background: #00b26a;
+    border-radius: 10rpx;
+    color: #e9e9e9;
+    padding: 5rpx 10rpx;
+}
+
+.nohaveselect {
+    background: #666!important;
+}

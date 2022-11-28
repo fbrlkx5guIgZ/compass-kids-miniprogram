@@ -1,0 +1,7 @@
+<view catchtap="closeAddMyTips" class="add-my-tips-box">
+    <view class="add-my-tips-triangle" style="right:140rpx"></view>
+    <text>添加到我的小程序
+养成每日阅读好习惯</text>
+    <text class="fork-number">×</text>
+</view>
+

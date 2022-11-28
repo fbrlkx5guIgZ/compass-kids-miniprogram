@@ -1,0 +1,113 @@
+<view class="container">
+    <inte-notice bindclose="inteClose" inte="{{inte}}" inteNotice="{{inteNotice}}" inteText="{{inteText}}"></inte-notice>
+    <view class="header-back"></view>
+    <view class="header">
+        <view class="header-item"></view>
+        <view class="header-item">
+            <text catchtap="showtips" style="font-size: 25rpx;color: #FFF;">规则</text>
+        </view>
+    </view>
+    <view class="viewcard">
+        <view class="viewcard_header">
+            <view style="display: flex;align-items: center;">
+                <image catchtap="changeweekIndex" data-type="0" mode="widthFix" src="/static/task_left.png" style="width: 30rpx;margin: 0 20rpx;"></image>
+                <text style="color: #555;font-weight: 600;">{{showDate}}</text>
+                <image catchtap="changeweekIndex" data-type="1" mode="widthFix" src="/static/task_right.png" style="width: 30rpx;margin: 0 20rpx;"></image>
+            </view>
+        </view>
+        <view class="viewcard_content">
+            <view class="week_box">
+                <view catchtap="dayIndexChange" class="week_item {{today==item.daytime?'istoday':''}} {{item.daytime==taskData.daytime?'isselected':''}}" data-index="{{index}}" wx:for="{{daydetail}}">
+                    <text>{{item.weektag}}</text>
+                </view>
+            </view>
+            <view class="week_box" style="margin-top: 40rpx;">
+                <view catchtap="dayIndexChange" class="day_item" data-index="{{index}}" wx:for="{{daydetail}}">
+                    <view wx:if="{{item.status==-1}}">
+                        <text>{{item.day}}</text>
+                    </view>
+                    <view wx:elif="{{item.status==0}}">
+                        <text>缺卡</text>
+                    </view>
+                    <view wx:elif="{{item.status==1}}">
+                        <image mode="widthFix" src="/static/comp.png" style="width:100%;"></image>
+                    </view>
+                    <view wx:elif="{{item.status==2}}">
+                        <image mode="widthFix" src="/static/all_comp.png" style="width:100%;"></image>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="title">
+        <text>{{taskData.dayStr}}</text>
+        <text>输入列表（{{taskData.taskcomp}}/{{taskData.taskcount}}）</text>
+    </view>
+    <view class="task_option" wx:for="{{taskData.taskinfo}}">
+        <view class="task_title">
+            <text style="font-size: 30rpx;font-weight: 800;color: #222;">{{item.title}}</text>
+            <view style="display: flex;align-items: center;">
+                <text class="task_content">{{item.inteText}}</text>
+                <text class="task_content {{item.status==0?'font_incomplete':''}}" style="margin-left: 20rpx;">{{item.compDetails}}</text>
+            </view>
+        </view>
+        <view class="task_btn btn_received" wx:if="{{item.inteflg==1&&item.status==1}}"> 已领积分 </view>
+        <view catchtap="getInte" class="task_btn btn_completed" data-index="{{index}}" data-type="{{item.ttype}}" wx:elif="{{item.status==1}}"> 领取积分 </view>
+        <view catchtap="gotoComp" class="task_btn btn_incomplete" data-type="{{item.ttype}}" wx:elif="{{item.status==0&&taskData.daytime==today}}"> 去完成 </view>
+        <view class="task_btn btn_received" wx:elif="{{item.status==0&&taskData.daytime<today}}"> 未完成 </view>
+    </view>
+    <view class="input-box" wx:if="{{showInputBox}}">
+        <view class="input-box-title">
+            <text>学习心得</text>
+            <text catchtap="toggleSign" style="font-size: 50rpx;">×</text>
+        </view>
+        <view class="input-box-input">
+            <textarea adjustPosition="true" autoHeight="true" bindinput="learnxdInput" fixed="{{true}}" maxlength="2000" placeholder="有什么学习心得,赶紧分享给小伙伴吧,限2000字以内……" placeholderClass="tstext" value="{{learnxd}}"></textarea>
+        </view>
+        <view class="input-box-upload">
+            <image catchtap="showVideoList" mode="widthFix" src="/static/video_uped.png" wx:if="{{VideoUrl}}"></image>
+            <image catchtap="showImgList" mode="widthFix" src="/static/img_uped.png" wx:if="{{pictrues.length>0}}"></image>
+            <image catchtap="uploadvide" mode="widthFix" src="/static/upload_video.png"></image>
+            <image catchtap="uploadimg" mode="widthFix" src="/static/upload_img.png"></image>
+        </view>
+        <view class="input-box-btn">
+            <view catchtap="toggleSign" class="input-box-btn-cancel">取消</view>
+            <view catchtap="signConfirm" class="input-box-btn-confirm">确定</view>
+        </view>
+    </view>
+</view>
+<view style="height: 200rpx"></view>
+<view class="btn-group" wx:if="{{taskData.showsignlistbtn}}">
+    <view catchtap="gotoSignList" class="btn-success">打卡圈</view>
+    <view catchtap="toggleSign" class="btn-sign" wx:if="{{taskData.showsignbtn}}">
+        <text>打卡</text>
+    </view>
+</view>
+<view class="comtipbox" wx:if="{{showTip}}">
+    <view class="comtipheader">输入说明</view>
+    <view class="comtipcontent">
+        <text>1.打卡记录显示每日打卡状态，蓝色勾表示当日输入全部完成，黄色勾表示部分完成，缺卡表示全部未完成。日期显示表示未到日期或当日无输入。</text>
+        <text>2.输入列表可以查看输入功能上线日期至当前日期的输入，未到日期输入无法查看。</text>
+        <text>3.输入列表里，当日之前的输入已完成条件未领取积分的可以点击领取积分按钮领取。未达到输入完成条件的不可补做、补卡。</text>
+        <text>4.领取积分的记录，可至积分履历中查看。积分可用于动画图书馆兑换使用，详情见积分说明页面。</text>
+    </view>
+    <view class="comtipfooter">
+        <image catchtap="showtips" mode="widthFix" src="/static/close.png"></image>
+    </view>
+</view>
+<view class="upload_checkbox" wx:if="{{showUploadList.length>0}}">
+    <view class="upload_content">
+        <view class="upload_item" wx:for="{{showUploadList}}">
+            <image catchtap="previewShowList" data-index="{{index}}" mode="aspectFill" src="{{item.poster}}"></image>
+            <view catchtap="toggleUploadItem" class="upload_select" data-index="{{index}}">
+                <image mode="widthFix" src="/static/rightpic.png" wx:if="{{item.status==1}}"></image>
+            </view>
+        </view>
+    </view>
+    <view class="upload_foot">
+        <text catchtap="cancelShowList" style="color: #f1f1f1;">取消</text>
+        <text catchtap="delShowList" class="upload_del_btn {{haveselect?'':'nohaveselect'}}">删除</text>
+    </view>
+</view>
+<view catchtap="showtips" class="commontipmask" wx:if="{{showTip}}"></view>
+
