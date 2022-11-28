@@ -35,3 +35,4 @@
 <view catchtap="showroletip" class="commontipmask" wx:if="{{showRoleTip}}"></view>
 
 
+

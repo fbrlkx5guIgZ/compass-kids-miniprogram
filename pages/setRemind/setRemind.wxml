@@ -1,0 +1,10 @@
+<view class="container">
+    <view class="remind-list">
+        <view class="remind-item" wx:for="{{remindList}}">
+            <text>{{item.title}}</text>
+            <switch checked bindchange="switchChange{{item.id}}" color="#00BFFF" wx:if="{{item.flag}}"></switch>
+            <switch bindchange="switchChange{{item.id}}" color="#00BFFF" wx:else></switch>
+        </view>
+    </view>
+</view>
+

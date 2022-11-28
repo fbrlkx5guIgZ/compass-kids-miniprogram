@@ -1,0 +1,27 @@
+page {
+    background: #eef5fa;
+    height: 100%;
+}
+
+.container {
+    margin: 0;
+    padding: 0;
+}
+
+.remind-list {
+    background: #fff;
+    width: 100%;
+}
+
+.remind-item {
+    border-bottom: 2rpx solid #ccc;
+    color: #764a2c;
+    display: flex;
+    flex-direction: row;
+    font-size: 30rpx;
+    justify-content: space-between;
+    line-height: 2;
+    margin: 0 auto;
+    padding: 20rpx;
+    width: 96%;
+}

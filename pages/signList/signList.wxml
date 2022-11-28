@@ -1,0 +1,85 @@
+<view class="container">
+    <view class="header-back"></view>
+    <view class="viewcard">
+        <view class="viewcard_header">
+            <view style="display: flex;align-items: center;">
+                <image catchtap="changeweekIndex" data-type="0" mode="widthFix" src="/static/task_left.png" style="width: 30rpx;margin: 0 20rpx;"></image>
+                <text style="color: #555;font-weight: 600;">{{showDate}}</text>
+                <image catchtap="changeweekIndex" data-type="1" mode="widthFix" src="/static/task_right.png" style="width: 30rpx;margin: 0 20rpx;"></image>
+            </view>
+        </view>
+        <view class="viewcard_content">
+            <view class="week_box">
+                <view catchtap="dayIndexChange" class="week_item" data-index="{{index}}" wx:for="{{weeklist}}">
+                    <text>{{item.weektag}}</text>
+                </view>
+            </view>
+            <view class="week_box" style="margin-top: 40rpx;">
+                <view catchtap="dayIndexChange" class="day_item" data-index="{{index}}" wx:for="{{weeklist}}">
+                    <view class="{{item.daytime==selectday?'isselected':''}} {{today==item.daytime?'istoday':''}}">
+                        <text>{{item.day}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="homework-item" wx:for="{{list}}">
+        <view class="userinfo" data-index="{{index}}">
+            <view class="faceimg">
+                <image mode="widthFix" src="{{item.photo}}"></image>
+            </view>
+            <view class="user">
+                <text class="nickname">{{item.nickname}}</text>
+                <text>{{item.ctime}}</text>
+            </view>
+            <view catchtap="toggleEditList" class="edit_btn" data-index="{{index+1}}" wx:if="{{item.userid==userid}}">
+                <image mode="widthFix" src="/static/threedian.png"></image>
+            </view>
+            <view animation="{{editAnimation}}" class="edit_list" wx:if="{{index+1==editlistIndex}}">
+                <view catchtap="withdrawSign" class="edit_item" style="border-bottom: 1rpx solid #f1f1f1;" wx:if="{{item.withdraw}}">
+                    <image mode="widthFix" src="/static/withdraw.png"></image>
+                    <text>撤回打卡</text>
+                </view>
+                <view catchtap="deleteSign" class="edit_item">
+                    <image mode="widthFix" src="/static/delete.png"></image>
+                    <text>删除本条</text>
+                </view>
+            </view>
+        </view>
+        <view class="signdetail">
+            <view style="display:flex;align-items:center;margin: 10rpx;" wx:for="{{item.details}}" wx:for-item="info">
+                <image mode="widthFix" src="/static/xiaolian.png" wx:if="{{info.state==1}}"></image>
+                <image mode="widthFix" src="/static/kulian.png" wx:else></image>
+                <text>{{info.time}}</text>
+            </view>
+        </view>
+        <view class="homework-info">
+            <view class="homework-info-text">
+                <text decode="true" userSelect="true">{{item.content}}</text>
+            </view>
+            <view catchtap="gotoTaskDetail" class="homework-info-video" data-hwurl="{{item.videourl}}" wx:if="{{item.videourl}}">
+                <image mode="widthFix" src="{{item.videourl}}?vframe/jpg/w/500/offset/1"></image>
+                <view class="cover-mb">
+                    <image mode="widthFix" src="/static/comment-play.png"></image>
+                </view>
+            </view>
+            <view class="homework-info-imgs">
+                <view catchtap="gotoTaskImg" class="homework-info-img" data-hwurl="{{item.imgurls}}" data-index="{{imgindex}}" wx:if="{{item.imgurls.length>0}}" wx:for="{{item.imgurls}}" wx:for-index="imgindex" wx:for-item="imgs">
+                    <image mode="aspectFill" src="{{imgs}}"></image>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="lessonindex-empty" wx:if="{{selectorIndex==1&&!hwlist.length||selectorIndex==2&&!allhwlist.length}}">
+        <view>
+            <image mode="widthFix" src="/static/lessonindex-footer.png"></image>
+        </view>
+        <text>Compass Kids，母语式的学习路线</text>
+    </view>
+    <view class="lessonindex-footer" wx:if="{{nomore}}">
+        <text>———— 到底啦！————</text>
+    </view>
+    <video bindended="taskVideoEnd" bindfullscreenchange="taskVideoFullscreenChange" bindplay="taskVideoPlay" id="taskVideo" showFullscreenBtn="{{false}}" src="{{taskVideoUrl}}" wx:if="{{taskVideoShow}}"></video>
+</view>
+<view catchtap="toggleEditList" class="mask" data-index="0" wx:if="{{mask}}"></view>
+
