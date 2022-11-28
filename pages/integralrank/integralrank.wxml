@@ -85,3 +85,4 @@
 <view catchtap="showranktip" class="commontipmask" wx:if="{{showRankTip}}"></view>
 
 
+

@@ -1,0 +1,16 @@
+<view class="share {{visible?'show':''}}">
+    <canvas canvasId="share" class="canvas-hide" style="width:{{canvasWidth*2}}rpx;height:{{canvasHeight*2}}rpx"></canvas>
+    <view class="content" style="transform:scale({{responsiveScale}});-webkit-transform:scale({{responsiveScale}});">
+        <swiper bindchange="bgchange" current="{{bgindex}}" duration="1000" style="height:{{canvasHeight/2}}rpx;margin: 40rpx 20rpx;">
+            <swiper-item wx:for="{{bgimgs}}">
+                <image bindtap="handleSave" class="canvas" src="{{imageFile[index]}}" style="width:{{canvasWidth/2}}rpx;height:{{canvasHeight/2}}rpx" wx:if="{{imageFile[index]}}"></image>
+                <image bindtap="handleSave" class="canvas" src="{{bgimgs[index]}}" style="width:{{canvasWidth/2}}rpx;height:{{canvasHeight/2}}rpx" wx:else></image>
+                <image class="tip" mode="widthFix" src="/static/qrcode-tip.png"></image>
+            </swiper-item>
+        </swiper>
+        <scroll-view class="bgSelector" scrollX="true">
+            <image bindtap="selectBg" class="bgSelector-item" data-index="{{index}}" mode="widthFix" src="{{item}}" style="width:{{canvasHeight/8}}rpx" wx:for="{{bgimgs}}"></image>
+        </scroll-view>
+    </view>
+</view>
+

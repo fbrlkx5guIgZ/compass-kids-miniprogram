@@ -1,0 +1,8 @@
+<web-view src="{{feedbackUrl}}?classid={{classid}}&lessonid={{lessonid}}&tid={{tid}}&userid={{userid}}" wx:if="{{feedbackUrl}}"></web-view>
+<view wx:if="{{!feedbackUrl&&loadflag}}">
+    <view class="container">
+        <image class="navimg" src="/static/header.jpg"></image>
+        <view class="notify">评价功能暂未开放</view>
+    </view>
+</view>
+
