@@ -1,0 +1,46 @@
+<view class="container">
+    <view catchlongtap="openMenu" class="viewcard" wx:for="{{indentList}}">
+        <view class="cardheader">
+            <view class="indentdate">
+                <text>{{item.indentdate}}</text>
+            </view>
+            <view>
+                <text class="indentstat">{{item.status}}</text>
+            </view>
+        </view>
+        <view class="cardmiddle">
+            <view class="indentset">
+                <text class="font-36">{{item.set}}</text>
+            </view>
+            <view class="indextinfo">
+                <view class="indentinfo-if">
+                    <view>订单号</view>
+                    <view>{{item.indent}}</view>
+                </view>
+                <view class="indentinfo-dt">
+                    <view>套餐价格</view>
+                    <view class="discarded">￥{{item.money}}</view>
+                </view>
+                <view class="indentinfo-dt">
+                    <view>实付价格</view>
+                    <view>￥{{item.smoney}}</view>
+                </view>
+                <view class="indentinfo-dt">
+                    <view>消课状态</view>
+                    <view>{{item.expendstate}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="cardfoot">
+            <view class="menubox">
+                <view class="menu">
+                    <view catchtap="gotodetail" class="menu-content" data-id="{{item.id}}">
+                        <image mode="widthFix" src="/static/bill.png"></image>
+                        <view class="menutxt">详情</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+

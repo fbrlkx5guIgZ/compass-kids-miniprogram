@@ -1,0 +1,63 @@
+<view class="container">
+    <view class="top">
+        <view class="golds">
+            <!-- <image src="/static/integral.png"></image> -->
+            <text>总数:{{intesum}}</text>
+            <text>剩余:{{intenow}}</text>
+            <text>消耗:{{inteconsume<0?-inteconsume:0}}</text>
+        </view>
+    </view>
+    <view class="q-and-a">
+        <view class="question-list">
+            <text class="question">如何获得积分</text>
+            <view class="answer">
+                <text class="answer-item">
+                    <text decode class="blue-dot">●  </text>
+                    <text>按时完成基础关并打卡，奖励2积分。超时完成基础关并打卡，奖励1积分。</text>
+                </text>
+                <text class="answer-item">
+                    <text decode class="blue-dot">●  </text>
+                    <text>按时完成提升关并打卡，奖励2积分。超时完成提升关并打卡，奖励1积分。</text>
+                </text>
+                <text class="answer-item">
+                    <text decode class="blue-dot">●  </text>
+                    <text>重置关卡重做完成并打卡，前三次每次奖励1积分，超过3次后不奖励积分。</text>
+                </text>
+                <text class="answer-item">
+                    <text decode class="blue-dot">●  </text>
+                    <text>每日输入板块完成每个输入任务，每天每个任务奖励1积分。</text>
+                </text>
+            </view>
+            <text class="question top-30">积分说明</text>
+            <view class="answer">
+                <text class="answer-item">
+                    <text decode class="blue-dot">●  </text>
+                    <text>积分可用于在动画城中兑换精选英文原版动画资源。</text>
+                </text>
+                <text class="answer-item">
+                    <text decode class="blue-dot">●  </text>
+                    <text>积分有效期为1年，超过有效期的积分三个月内将被回收。</text>
+                </text>
+                <text class="answer-item">
+                    <text decode class="blue-dot">●  </text>
+                    <text>主修课时为0后，积分将保留一个月，到期后未使用的积分将被回收。</text>
+                </text>
+                <view class="gotomallbox">
+                    <navigator class="gotomall" hoverClass="other-navigator-hover" openType="redirect" url="/pages/videoLibrary?levelIndex={{level}}">立即兑换</navigator>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="gold-ranking">
+        <text class="title">积分履历</text>
+    </view>
+    <view class="ranking-list">
+        <view class="ranking-item " wx:for="{{interecord}}">
+            <text class="width-290">{{item.ctime}}</text>
+            <text class="width-350">{{item.type}}</text>
+            <text class="width-100">{{item.inte>0?'+':''}}{{item.inte}}</text>
+        </view>
+        <view class="baseline" wx:if="{{isOver}}">——我也是有底线的哦——</view>
+    </view>
+</view>
+

@@ -1,0 +1,150 @@
+page {
+    background: #fff;
+}
+
+.flex-box {
+    flex-wrap: wrap;
+    margin-bottom: 70rpx;
+    margin-top: 70rpx;
+    width: 100%;
+}
+
+.flex-box,.option {
+    align-items: center;
+    display: flex;
+}
+
+.option {
+    flex-direction: column;
+    margin-left: 7.5rpx;
+    margin-top: 40rpx;
+    width: 242rpx;
+}
+
+.item-image {
+    align-items: center;
+    display: flex;
+    height: 100%;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+}
+
+.item-image image {
+    height: 340rpx;
+    width: 100%;
+}
+
+.item-name {
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    font-size: 25rpx;
+    line-height: 30rpx;
+    margin-top: 10rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 95%;
+    word-break: break-all;
+}
+
+.header {
+    align-items: center;
+    background: #62c5f1;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    height: 150rpx;
+    justify-content: center;
+    width: 100%;
+}
+
+.item-name-des {
+    color: #666;
+}
+
+.levelSelector {
+    margin-top: 16rpx;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 98%;
+}
+
+.levelSelector-item {
+    margin: 5rpx 15rpx;
+    padding: 5rpx 20rpx;
+}
+
+.levelSelector-item,.levelSelector-name {
+    display: inline-block;
+    font-size: 25rpx;
+    line-height: 40rpx;
+    text-align: center;
+}
+
+.levelSelector-name {
+    margin-left: 20rpx;
+    width: 100rpx;
+}
+
+.header-sx {
+    background: #fff;
+    font-weight: 500;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 99;
+}
+
+.levelSelected {
+    background: #f7f8fa;
+    border-radius: 10rpx;
+    color: #f6552c;
+}
+
+.icon-dot {
+    background: #818181;
+    border-radius: 50%;
+    height: 8rpx;
+    margin: 0 8rpx;
+    width: 8rpx;
+}
+
+.selector-hideshow {
+    align-items: center;
+    background: #f2f3f5;
+    color: #00bbbf;
+    display: flex;
+    font-size: 22rpx;
+    justify-content: center;
+    line-height: 60rpx;
+    position: fixed;
+    width: 100%;
+    z-index: 2;
+}
+
+.free {
+    background: #f6552c;
+    border-radius: 10rpx;
+    color: #fff;
+    font-size: 23rpx;
+    padding: 2rpx 5rpx;
+    position: absolute;
+    right: 2rpx;
+    top: 4rpx;
+}
+
+.search-box {
+    align-items: center;
+    border-bottom: 1rpx solid #e0e0e0;
+    display: flex;
+    margin: 20rpx auto 0;
+    padding: 10rpx 0;
+}
+
+.search-input {
+    color: #333;
+    flex-grow: 1;
+    font-size: 34rpx;
+    margin: 0 20rpx;
+}

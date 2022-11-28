@@ -1,0 +1,76 @@
+.container {
+    background: #f0f0f0;
+}
+
+text {
+    color: red;
+}
+
+.billheader {
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+}
+
+.headertext {
+    font-size: 40rpx;
+    font-weight: 900;
+    margin-top: 20rpx;
+}
+
+.contenttext {
+    font-size: 25rpx;
+    margin-top: 10rpx;
+}
+
+.billfrom {
+    margin-top: 30rpx;
+    width: 90%;
+}
+
+.bill,.billfrom {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+.bill {
+    font-size: 35rpx;
+    height: 190rpx;
+    margin-top: 20rpx;
+    width: 100%;
+}
+
+.billinput {
+    background: #fefefe;
+    border: 1rpx solid #fff;
+    height: 70rpx;
+}
+
+.billpicker {
+    background: #fff;
+    height: 70rpx;
+    line-height: 70rpx;
+}
+
+.billarea {
+    background: #fefefe;
+    border: 1rpx solid #fff;
+    height: 140rpx;
+    width: 100%;
+}
+
+.billremarks {
+    display: flex;
+    flex-direction: column;
+    font-size: 35rpx;
+    height: 230rpx;
+    justify-content: space-around;
+    margin-top: 30rpx;
+    width: 100%;
+}
+
+.billsubmit {
+    border-radius: 10rpx;
+    width: 60%;
+}

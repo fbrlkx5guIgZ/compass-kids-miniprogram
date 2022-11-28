@@ -1,0 +1,86 @@
+<view class="container">
+    <view class="myrank">
+        <text catchtap="showranktip" class="ranktip">规则说明</text>
+        <view class="topthree_rank">
+            <view class="rank-two">
+                <image class="rank-two-top" mode="widthFix" src="/static/rank-two-top.png"></image>
+                <image class="rank-two-face" mode="aspectFit" src="{{topthree[1].photo}}" wx:if="{{topthree[1]}}"></image>
+                <image class="rank-two-face" mode="aspectFit" src="https://api.example.com/huiben/material/opus-shafa.png?v=2.0" wx:else></image>
+            </view>
+            <view class="rank-one-foot" wx:if="{{topthree[1]}}">{{topthree[1].cname_en}}</view>
+            <view class="rank-one-foot" wx:else>虚席以待</view>
+            <view class="rank-one-inte" wx:if="{{topthree[1]}}">{{topthree[1].inte}}枚</view>
+            <view class="rank-one-inte" wx:else>暂无数据</view>
+        </view>
+        <view class="topthree_rank">
+            <view class="rank-one">
+                <image class="rank-one-top" mode="widthFix" src="/static/rank-one-top.png"></image>
+                <image class="rank-one-face" mode="aspectFit" src="{{topthree[0].photo}}" wx:if="{{topthree[0]}}"></image>
+                <image class="rank-one-face" mode="aspectFit" src="https://api.example.com/huiben/material/opus-shafa.png?v=2.0" wx:else></image>
+            </view>
+            <view class="rank-one-foot" wx:if="{{topthree[0]}}">{{topthree[0].cname_en}}</view>
+            <view class="rank-one-foot" wx:else>虚席以待</view>
+            <view class="rank-one-inte" wx:if="{{topthree[0]}}">{{topthree[0].inte}}枚</view>
+            <view class="rank-one-inte" wx:else>暂无数据</view>
+        </view>
+        <view class="topthree_rank">
+            <view class="rank-three">
+                <image class="rank-two-top" mode="widthFix" src="/static/rank-three-top.png"></image>
+                <image class="rank-two-face" mode="aspectFit" src="{{topthree[2].photo}}" wx:if="{{topthree[2]}}"></image>
+                <image class="rank-two-face" mode="aspectFit" src="https://api.example.com/huiben/material/opus-shafa.png?v=2.0" wx:else></image>
+            </view>
+            <view class="rank-one-foot" wx:if="{{topthree[2]}}">{{topthree[2].cname_en}}</view>
+            <view class="rank-one-foot" wx:else>虚席以待</view>
+            <view class="rank-one-inte" wx:if="{{topthree[2]}}">{{topthree[2].inte}}枚</view>
+            <view class="rank-one-inte" wx:else>暂无数据</view>
+        </view>
+    </view>
+    <view class="typeSelector">
+        <view catchtap="typeSelectorChange" class="{{typeSelectorIndex==1?'selected':''}}" data-index="1">本月榜单</view>
+        <view catchtap="typeSelectorChange" class="{{typeSelectorIndex==2?'selected':''}}" data-index="2">上月榜单</view>
+    </view>
+    <view class="rankcontent">
+        <view class="rankinfo" wx:if="{{rank.length>0&&index+4<=100}}" wx:for="{{rank}}">
+            <view class="ranknum">
+                <text>{{index+4}}</text>
+            </view>
+            <view class="userinfo">
+                <image mode="aspectFit" src="{{item.photo}}"></image>
+                <text class="userinfo-nickname">{{item.cname_en}}</text>
+            </view>
+            <view class="userinfo-integral">
+                <text class="integral">{{item.inte}}</text>
+                <text class="intetext">积分数</text>
+            </view>
+        </view>
+        <view class="rankinfo-none" wx:if="{{rank.length==0}}">暂无排名</view>
+    </view>
+    <view class="nomore" wx:if="{{nomore}}">——排行榜只显示前100名——</view>
+</view>
+<view class="rankinfo rankself" wx:if="{{myrank.length>0}}" wx:for="{{myrank}}">
+    <view class="ranknum">
+        <text>{{item.ranknum>100?'100+':item.ranknum}}</text>
+    </view>
+    <view class="userinfo">
+        <image mode="aspectFit" src="{{item.photo}}"></image>
+        <text class="userinfo-nickname">{{item.cname_en}}</text>
+    </view>
+    <view class="userinfo-integral">
+        <text class="integral">{{item.inte}}</text>
+        <text class="intetext">积分数</text>
+    </view>
+</view>
+<view class="comtipbox" wx:if="{{showRankTip}}">
+    <view class="comtipheader">规则说明</view>
+    <view class="comtipcontent">
+        <text>1.排行榜每月1日更新,排名前100名学员上榜。</text>
+        <text>2.排行榜根据同级别学员获得的积分数量进行排名，相同数量按照获得时间先后排名。</text>
+        <text>3.排行榜记录获得积分数量，与账号内拥有积分总数无关，消耗积分不影响排行榜排名。</text>
+        <text>4.积分获得规则请通过[我的]页面点击剩余积分进入积分履历页面查看。</text>
+    </view>
+    <view class="comtipfooter">
+        <image catchtap="showranktip" mode="widthFix" src="/static/close.png"></image>
+    </view>
+</view>
+<view catchtap="showranktip" class="commontipmask" wx:if="{{showRankTip}}"></view>
+

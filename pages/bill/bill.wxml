@@ -1,0 +1,42 @@
+<view class="container">
+    <view class="billheader">
+        <view class="headertext">Compass Kids发票申请</view>
+        <view class="contenttext">本表单针对已购买Compass Kids系统课程的学员。系统默认开技术服务费，发票种类为增值税电子普通发票，如有特殊需求请填写至备注栏。每月提交上来的开票需求工作人员将于次月15日统一开具，节假日顺延，请家长耐心等待。同时请认真核对开票信息，如提交错误，不再重开。</view>
+    </view>
+    <view class="billfrom">
+        <view class="bill">
+            <label for="billbody">
+                <text>*</text>发票抬头</label>
+            <input bindinput="billbodyChange" class="billinput" id="billbody" maxlength="4" placeholder="申请人姓名"></input>
+        </view>
+        <view class="bill">
+            <label for="billmoney">
+                <text>*</text>发票金额</label>
+            <input bindinput="billmoneyChange" class="billinput" disabled="true" id="billmoney" type="digit" value="{{billmoney}}"></input>
+        </view>
+        <view class="bill">
+            <label for="billdate">
+                <text>*</text>付款日期</label>
+            <input bindinput="bindDateChange" class="billinput" disabled="true" id="billdate" type="text" value="{{date}}"></input>
+        </view>
+        <view class="bill">
+            <label for="billuser">
+                <text>*</text>学员姓名</label>
+            <input bindinput="billuserChange" class="billinput" id="billuser" value="{{billuser}}"></input>
+        </view>
+        <view class="bill">
+            <label for="billphone">
+                <text>*</text>联系手机(可修改)</label>
+            <input bindinput="billphoneChange" class="billinput" id="billphone" type="number" value="{{billphone}}"></input>
+        </view>
+        <view class="bill">
+            <label for="billmail">
+                <text>*</text>联系邮箱(可修改)</label>
+            <input bindinput="billmailChange" class="billinput" id="billmail" type="mail" value="{{billmail}}"></input>
+        </view>
+        <view class="bill">
+            <button catchtap="billsubmit" class="billsubmit">提交</button>
+        </view>
+    </view>
+</view>
+

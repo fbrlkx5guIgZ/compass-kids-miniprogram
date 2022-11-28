@@ -1,0 +1,100 @@
+<view class="container">
+    <view class="item">
+        <view class="item-image">
+            <video controls showCastingButton bindended="playEnd" bindpause="videoPause" bindplay="startIntval" bindtimeupdate="videoTimeUpdate" class="item-video" customCache="{{false}}" id="myvideo" poster="{{elist[eIndex].url}}?vframe/jpg/w/375/offset/1" src="{{elist[eIndex].playurl}}" title="{{elist[eIndex].e_name}}"></video>
+            <cover-view class="lock-mask" wx:if="{{elist[eIndex].lock=='0'&&freeepisode<=eIndex&&elist[eIndex].price>0}}">
+                <cover-image catchtap="unlockThis" class="lock" mode="widthFix" src="/static/lock.png"></cover-image>
+                <cover-view catchtap="unlockThis">点击解锁</cover-view>
+            </cover-view>
+        </view>
+        <view class="item-des">
+            <view class="video-name">
+                <text style="white-space: nowrap;text-overflow: ellipsis;overflow: hidden;">{{seriesinfo.cname}}</text>
+                <text class="seriesinfo-name">{{elist[eIndex].e_name}}</text>
+            </view>
+            <view class="video-state">
+                <text wx:if="{{elist[eIndex].lock=='0'&&elist[eIndex].price>0}}">未解锁</text>
+                <text wx:else>已解锁</text>
+                <text wx:if="{{elist[eIndex].lock=='0'&&elist[eIndex].price>0&&freeepisode>eIndex}}">限时免费中</text>
+                <text wx:elif="{{elist[eIndex].lock=='0'&&elist[eIndex].price>0}}">需积分解锁</text>
+            </view>
+        </view>
+        <view class="item-series">
+            <text>系列：{{seriesinfo.series?seriesinfo.series:'无'}}</text>
+        </view>
+    </view>
+    <view class="btn-group" wx:if="{{sumprice>0&&freeepisode<=eIndex}}">
+        <view catchtap="unlockAll" class="btn-unlock-all">
+            <text>解锁全部</text>
+            <text class="unlock-num">({{sumprice}})</text>
+        </view>
+        <view catchtap="unlockThis" class="btn-unlock-this" wx:if="{{elist[eIndex].lock=='0'&&elist[eIndex].price>0}}">
+            <text>解锁本集</text>
+            <text class="unlock-num">({{elist[eIndex].price}})</text>
+        </view>
+    </view>
+    <view class="elist">
+        <view class="elist-name">
+            <text>剧集</text>
+        </view>
+        <scroll-view class="elist-nolist" scrollIntoView="noitem{{eIndex}}" scrollX="true">
+            <view id="noitem0"></view>
+            <view catchtap="eSelectorChange" class="nolist-item {{eIndex==index?'eSelected':''}}" data-index="{{index}}" id="noitem{{index+1}}" wx:for="{{elist}}">
+                <text>{{index+1}}</text>
+                <image class="nolist-lock" mode="widthFix" src="/static/lock.png" wx:if="{{item.lock=='0'&&item.price>0}}"></image>
+                <view class="free" wx:if="{{freeepisode>index&&item.lock=='0'}}">限免</view>
+            </view>
+        </scroll-view>
+    </view>
+    <view class="des" wx:if="{{seriesinfo.des}}">
+        <view class="des-name">
+            <text>简介</text>
+        </view>
+        <view class="des-content {{showPart?'showPart':''}}">
+            <text catchtap="showPart">{{seriesinfo.des}}</text>
+        </view>
+    </view>
+    <view class="des" wx:if="{{seriesinfo.explain}}">
+        <view class="des-name">
+            <text>使用说明</text>
+        </view>
+        <view class="des-content {{showExplainPart?'showPart':''}}">
+            <text catchtap="showExplainPart">{{seriesinfo.explain}}</text>
+        </view>
+    </view>
+    <view class="des" wx:if="{{seriesinfo.target}}">
+        <view class="des-name">
+            <text>学习目标</text>
+        </view>
+        <view class="des-content {{showTargetPart?'showPart':''}}">
+            <text catchtap="showTargetPart">{{seriesinfo.target}}</text>
+        </view>
+    </view>
+    <view class="des" wx:if="{{relationlist.length>0}}">
+        <view class="des-name">
+            <text>关联专辑</text>
+        </view>
+        <scroll-view class="videoscrollview" scrollX="true">
+            <view catchtap="playRelationVideo" data-id="{{item.id}}" style="display: inline-block;margin-right: 30rpx;" wx:for="{{relationlist}}">
+                <view class="option">
+                    <view class="item-image">
+                        <view class="free" wx:if="{{freeInfo.open}}">限免</view>
+                        <image src="{{item.poster}}"></image>
+                    </view>
+                    <view class="item-name">
+                        <text>{{item.cname}}</text>
+                    </view>
+                    <view class="item-name">
+                        <text class="item-name-des">{{item.name}}</text>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+    <view style="margin-bottom: 200rpx;"></view>
+</view>
+<view class="header">
+    <text style="font-size: 25rpx;">我的积分</text>
+    <text style="font-size: 45rpx;">{{myinte}}</text>
+</view>
+

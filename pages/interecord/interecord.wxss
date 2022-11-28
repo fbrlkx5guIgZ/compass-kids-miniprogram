@@ -1,0 +1,375 @@
+.container {
+    background: #f0f4f3;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.top {
+    align-items: center;
+    background: #62c5f1;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.top .user,.top image {
+    display: inline-block;
+}
+
+.top .user {
+    margin-left: 10%;
+    width: 56%;
+}
+
+.user .user-photo {
+    border: 2rpx solid #fff;
+    border-radius: 70rpx;
+    height: 140rpx;
+    width: 140rpx;
+}
+
+.user .user-nickname {
+    color: #fff;
+    font-size: 32rpx;
+    font-weight: 700;
+    left: 20rpx;
+    overflow: hidden;
+    position: relative;
+    text-align: center;
+    text-overflow: ellipsis;
+    top: -54rpx;
+    white-space: nowrap;
+    width: 100rpx;
+    word-break: keep-all;
+}
+
+.top .golds {
+    display: inline-block;
+    width: 88%;
+}
+
+.golds image {
+    height: 120rpx;
+    margin-left: 20rpx;
+    position: relative;
+    width: 120rpx;
+}
+
+.golds text {
+    color: #fff;
+    font-size: 30rpx;
+    margin: 30rpx;
+    /* position: relative; */
+    /* top: -40rpx; */
+}
+
+.golds-list {
+    width: 100%;
+}
+
+.golds-item {
+    background: #fff;
+    font-size: 36rpx;
+    margin: 20rpx 0;
+    width: 100%;
+}
+
+.golds-item text {
+    color: #999;
+    display: inline-block;
+    font-weight: 700;
+    padding: 20rpx 0;
+    text-align: center;
+}
+
+.golds-item .time {
+    margin-left: 8rpx;
+    width: 240rpx;
+}
+
+.golds-item .reason {
+    width: 422rpx;
+}
+
+.golds-item .cgc {
+    width: 80rpx;
+}
+
+.empty {
+    color: #666;
+    font-size: 30rpx;
+    margin: 80rpx auto;
+}
+
+.baseline,.empty {
+    text-align: center;
+}
+
+.baseline {
+    color: #aaa;
+    font-size: 24rpx;
+    height: 100rpx;
+    line-height: 1.2;
+    margin-top: 20rpx;
+    width: 100%;
+}
+
+.q-and-a .question-list {
+    background: #fff;
+    color: #666;
+    line-height: 1.4;
+    padding-top: 30rpx;
+    width: 100%;
+}
+
+.question-list .question {
+    display: block;
+    font-size: 32rpx;
+    padding: 0 40rpx;
+}
+
+.question-list .answer {
+    border-bottom: 1rpx solid #e4e4e4;
+    display: block;
+    font-size: 28rpx;
+    padding: 30rpx 40rpx;
+}
+
+.answer-item {
+    display: block;
+}
+
+.question-list .answer .answer-item .blue-dot {
+    color: #2c9ef0;
+    font-size: 40rpx;
+}
+
+.gold-ranking {
+    background: #fff;
+    color: #666;
+    margin-top: 20rpx;
+    width: 100%;
+}
+
+.gold-ranking .title {
+    display: block;
+    font-size: 36rpx;
+    padding: 20rpx 40rpx;
+}
+
+.gold-ranking .ranking-type {
+    border-bottom: 1rpx solid #e4e4e4;
+    border-top: 1rpx solid #e4e4e4;
+    padding: 20rpx 0;
+    width: 100%;
+}
+
+.ranking-type text {
+    display: inline-block;
+    font-size: 32rpx;
+    text-align: center;
+    width: 249rpx;
+}
+
+.ranking-type .active {
+    color: #2c9ef0;
+}
+
+.my-ranking-box {
+    background: #fff;
+    width: 100%;
+}
+
+.my-ranking {
+    align-items: center;
+    background: #fff;
+    display: flex;
+    margin: 40rpx auto;
+    width: 690rpx;
+}
+
+.my-ranking .my-photo {
+    border-radius: 50rpx;
+    height: 100rpx;
+    width: 100rpx;
+}
+
+.my-ranking .my-text-info {
+    font-size: 28rpx;
+    line-height: 1.6;
+    margin-left: 14rpx;
+    width: 308rpx;
+}
+
+.my-ranking .my-text-info .nickname {
+    color: #666;
+    display: block;
+    font-size: 32rpx;
+    max-width: 268rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: keep-all;
+}
+
+.my-ranking .my-text-info .nickname-vip {
+    align-items: center;
+    display: flex;
+}
+
+.my-ranking .my-text-info .nickname-vip image {
+    height: 33rpx;
+    margin-left: 8rpx;
+    width: 44rpx;
+}
+
+.my-ranking .my-text-info .text-info {
+    color: #828282;
+    display: block;
+}
+
+.gold-num {
+    color: #828282;
+    font-size: 28rpx;
+    line-height: 1.6;
+    width: 268rpx;
+}
+
+.gold-num .title {
+    display: block;
+    font-size: 28rpx;
+    padding: 0;
+    text-align: right;
+}
+
+.gold-num .num-image {
+    align-items: center;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.gold-num .num-image text {
+    color: #fed000;
+    font-size: 36rpx;
+}
+
+.gold-num .num-image image {
+    height: 36rpx;
+    width: 36rpx;
+}
+
+.ranking-list {
+    background: #fff;
+    width: 100%;
+}
+
+.ranking-item {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    font-size: 26rpx;
+    margin: 20rpx auto;
+    width: 690rpx;
+}
+
+.crown-num-box {
+    text-align: center;
+    width: 100rpx;
+}
+
+.ranking-item .crown-image {
+    height: 50rpx;
+    width: 50rpx;
+}
+
+.ranking-item .num {
+    font-size: 32rpx;
+    text-align: center;
+    width: 100rpx;
+}
+
+.ranking-item .user-photo {
+    border-radius: 50rpx;
+    height: 100rpx;
+    margin-left: 20rpx;
+    width: 100rpx;
+}
+
+.ranking-item .user-nickname {
+    font-size: 32rpx;
+    margin-left: 20rpx;
+    max-width: 280rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: keep-all;
+}
+
+.ranking-item .user-vip {
+    height: 33rpx;
+    margin-left: 8rpx;
+    width: 44rpx;
+}
+
+.ranking-item .user-gold-num {
+    align-items: center;
+    color: #fed000;
+    display: flex;
+    font-size: 32rpx;
+    justify-content: flex-end;
+    position: absolute;
+    right: 30rpx;
+    width: 162rpx;
+}
+
+.ranking-item .user-gold-num image {
+    height: 36rpx;
+    width: 36rpx;
+}
+
+.top-30 {
+    margin-top: 30rpx;
+}
+
+.right-line {
+    border-right: 1rpx solid #e4e4e4;
+}
+
+.hide {
+    display: none;
+}
+
+.width-100 {
+    width: 100rpx;
+}
+
+.width-100,.width-350 {
+    margin-left: 20rpx;
+    text-align: center;
+}
+
+.width-350 {
+    width: 320rpx;
+}
+
+.width-290 {
+    margin-left: 20rpx;
+    text-align: center;
+    width: 300rpx;
+}
+
+.gotomall {
+    border: 1rpx solid #e4e4e4;
+    border-radius: 10rpx;
+    float: right;
+    padding: 10rpx;
+}
+
+.gotomallbox {
+    color: red;
+    display: inline-block;
+    height: 20px;
+    width: 100%;
+}

@@ -1,0 +1,24 @@
+<view class="container">
+    <view class="header-sx">
+        <view class="search-box">
+            <icon color="#888" size="20" style="margin-left: 15rpx;" type="search"></icon>
+            <input autoFocus bindconfirm="searchVodeoList" bindinput="inputSearch" class="search-input" confirmType="search" focus="true" placeholder="{{placeholder}}" value="{{searchKey}}"></input>
+            <text catchtap="emptySearch" style="font-size:34rpx;color:#00BFFF;margin-right: 10rpx;">取消</text>
+        </view>
+    </view>
+    <view class="flex-box">
+        <view catchtap="gotodetail" class="option" data-index="{{index}}" wx:for="{{videolist}}">
+            <view class="item-image">
+                <view class="free" wx:if="{{freeInfo.open}}">限免</view>
+                <image src="{{item.poster}}"></image>
+            </view>
+            <view class="item-name">
+                <text>{{item.cname}}</text>
+            </view>
+            <view class="item-name">
+                <text class="item-name-des">{{item.name}}</text>
+            </view>
+        </view>
+    </view>
+</view>
+

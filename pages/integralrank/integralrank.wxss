@@ -1,0 +1,207 @@
+page {
+    background: #f1f1f1;
+}
+
+.typeSelector {
+    align-items: center;
+    background: #fff;
+    display: flex;
+    height: 80rpx;
+    justify-content: center;
+    margin-bottom: 20rpx;
+    width: 100%;
+}
+
+.typeSelector view {
+    font-size: 35rpx;
+    line-height: 80rpx;
+    margin: 0 50rpx;
+    padding: 0 5rpx;
+}
+
+.selected {
+    border-bottom: 4rpx solid #62c5f1;
+    box-sizing: border-box;
+}
+
+.myrank {
+    align-items: flex-end;
+    background: #62c5f1;
+    height: 350rpx;
+    justify-content: space-around;
+    padding-bottom: 40rpx;
+    position: relative;
+    width: 100%;
+}
+
+.myrank,.ranknum {
+    display: flex;
+}
+
+.ranknum {
+    align-items: center;
+    height: 100rpx;
+    justify-content: center;
+    margin-left: 30rpx;
+    width: 100rpx;
+}
+
+.ranknum image {
+    height: 80rpx;
+    width: 80rpx;
+}
+
+.userinfo {
+    align-items: center;
+    display: flex;
+    margin-left: 60rpx;
+    width: 60%;
+}
+
+.userinfo image {
+    border-radius: 45rpx;
+    height: 90rpx;
+    width: 90rpx;
+}
+
+.rankcontent {
+    color: #444;
+    margin-bottom: 140rpx;
+    width: 100%;
+}
+
+.rankinfo {
+    align-items: center;
+    background: #fff;
+    display: flex;
+    height: 140rpx;
+}
+
+.userinfo-nickname {
+    font-size: 35rpx;
+    font-weight: 900;
+    margin-left: 20rpx;
+}
+
+.userinfo-integral {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: center;
+}
+
+.userinfo-integral>.integral {
+    color: #62c5f1;
+    font-size: 45rpx;
+    font-weight: 900;
+}
+
+.userinfo-integral>.intetext {
+    color: #a1a3a4;
+    font-size: 20rpx;
+}
+
+.rank-two {
+    border: 4rpx solid #bacac6;
+    border-radius: 120rpx;
+    height: 120rpx;
+    position: relative;
+    width: 120rpx;
+}
+
+.rank-one {
+    background: #fff;
+    border: 4rpx solid #ffa400;
+    border-radius: 180rpx;
+    bottom: 0rpx;
+    height: 180rpx;
+    position: relative;
+    width: 180rpx;
+}
+
+.rank-three {
+    border: 4rpx solid #e29c45;
+    border-radius: 120rpx;
+    height: 120rpx;
+    position: relative;
+    width: 120rpx;
+}
+
+.rank-two-top {
+    left: 28rpx;
+    position: absolute;
+    top: -40rpx;
+    width: 60rpx;
+}
+
+.rank-one-inte {
+    color: #f6d416;
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+.rank-one-top {
+    left: 48rpx;
+    position: absolute;
+    top: -50rpx;
+    width: 80rpx;
+}
+
+.rank-one-foot {
+    color: #fff;
+    font-weight: 900;
+}
+
+.rank-two-face {
+    border-radius: 120rpx;
+    height: 120rpx;
+    width: 120rpx;
+}
+
+.rank-one-face {
+    border-radius: 180rpx;
+    height: 180rpx;
+    width: 180rpx;
+}
+
+.topthree_rank {
+    flex-direction: column;
+    width: 33.3%;
+}
+
+.rankinfo-none,.topthree_rank {
+    align-items: center;
+    display: flex;
+}
+
+.rankinfo-none {
+    background: #fff;
+    color: #888;
+    font-weight: 900;
+    height: 120rpx;
+    justify-content: center;
+    margin-top: 10rpx;
+}
+
+.nomore {
+    color: #888;
+    font-size: 24rpx;
+    margin-bottom: 20rpx;
+    margin-top: 30rpx;
+}
+
+.ranktip {
+    color: #e1e3e4;
+    font-size: 30rpx;
+    position: absolute;
+    right: 10rpx;
+    top: 0;
+}
+
+.rankself {
+    background: #f5f6f7;
+    bottom: 0;
+    position: fixed;
+    width: 100%;
+}
