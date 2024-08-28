@@ -1,0 +1,197 @@
+<view class="container">
+    <view class="lessoninfo">
+        <view class="lessoninfo-btns">
+            <view catchtap="clickIcon" class="lessoninfo-btn" data-type="{{item.type}}" data-url="{{item.url}}" wx:for="{{headerbtns}}">
+                <view class="lessoninfo-btn-img">
+                    <image src="{{item.icon}}"></image>
+                </view>
+                <view>{{item.text}}</view>
+            </view>
+        </view>
+        <view class="lessoninfo-title">
+            <image src="/static/hwlist-title.png"></image>
+            <view>主题</view>
+        </view>
+        <text>{{lessoninfo.lessonname}}</text>
+    </view>
+    <view class="hwlist-count">
+        <view class="hwlist-count-num">优秀作品： <text>{{hwcount}}</text> 份</view>
+    </view>
+    <view class="homework-item" wx:if="{{selectorIndex==1}}" wx:for="{{hwlist}}">
+        <view catchtap="gotoLearnReport" class="userinfo" data-index="{{index}}">
+            <view class="cmark-group">
+                <view class="cmark-my" wx:if="{{item.userid==userid}}">
+                    <text>我的作品</text>
+                </view>
+                <image class="cmark-yx" mode="widthFix" src="/static/youxiu128.png" wx:if="{{item.cflg==1}}"></image>
+            </view>
+            <view class="faceimg">
+                <image mode="aspectFill" src="{{item.photo}}"></image>
+            </view>
+            <view class="user">
+                <text class="nickname">{{item.nickname}}</text>
+                <text>{{item.ctime}}</text>
+            </view>
+        </view>
+        <view class="homework-info">
+            <view class="homework-info-text">
+                <text decode="true">{{item.lidea}}</text>
+            </view>
+            <view class="homework-info-imgs">
+                <view catchtap="gotoOpus" class="homework-info-img" data-opusid="{{item.opusid}}" wx:if="{{item.opusid&&item.opusid!='0'}}">
+                    <view class="homework-type-mark">配音</view>
+                    <image src="{{item.opuscover}}"></image>
+                    <view class="cover-mb">
+                        <image mode="widthFix" src="/static/comment-play.png"></image>
+                    </view>
+                </view>
+                <view catchtap="gotoOpus" class="homework-info-img" data-opusid="{{item.topusid}}" wx:if="{{item.topusid&&item.topusid!='0'}}">
+                    <view class="homework-type-mark">对话</view>
+                    <image src="{{item.topuscover}}"></image>
+                    <view class="cover-mb">
+                        <image mode="widthFix" src="/static/comment-play.png"></image>
+                    </view>
+                </view>
+                <view catchtap="gotoTaskDetail" class="homework-info-img" data-hwurl="{{item.hwurl}}" wx:if="{{item.tflg==1&&item.hwurl}}">
+                    <view class="homework-type-mark">任务卡</view>
+                    <image mode="center" src="{{item.hwurl}}?vframe/jpg/w/100/offset/1"></image>
+                    <view class="cover-mb">
+                        <image mode="widthFix" src="/static/comment-play.png"></image>
+                    </view>
+                </view>
+                <view catchtap="gotoTaskImg" class="homework-info-img" data-hwurl="{{item.hwimgurls}}" data-index="{{imgindex}}" wx:if="{{item.tflg==1&&item.hwimgurl}}" wx:for="{{item.hwimgurls}}" wx:for-index="imgindex" wx:for-item="imgs">
+                    <view class="homework-type-mark">任务卡</view>
+                    <image mode="aspectFill" src="{{imgs}}"></image>
+                </view>
+                <view catchtap="gotoTaskImg" class="homework-info-img" data-hwurl="{{item.hwpicurls}}" data-index="{{imgindex}}" wx:if="{{item.pflg==1&&item.hwpicurls.length>0}}" wx:for="{{item.hwpicurls}}" wx:for-index="imgindex" wx:for-item="imgs">
+                    <image mode="aspectFill" src="{{imgs}}"></image>
+                </view>
+            </view>
+        </view>
+        <view class="homework-comment" wx:if="{{item.comment.length}}">
+            <view class="comment-title">
+                <image class="admin-face" mode="aspectFill" src="{{item.adminInfo.photo}}" wx:if="{{item.adminInfo.photo}}"></image>
+                <view>{{item.adminInfo.yname}}</view>
+            </view>
+            <block wx:for="{{item.comment}}" wx:for-index="cindex" wx:for-item="comment">
+                <view class="comment-content" wx:if="{{comment.audiourl}}">
+                    <view catchtap="playCommentAudio" class="comment-audio" data-audiourl="{{comment.audiourl}}" data-id="{{index}}" data-index="{{cindex}}">
+                        <image class="audio-icon" mode="widthFix" src="{{commentAudioicon}}" wx:if="{{nowcindex==cindex&&nowid==index}}"></image>
+                        <image class="audio-icon" mode="widthFix" src="/static/dialogaudio-left.png" wx:else></image>
+                    </view>
+                    <text wx:if="{{comment.audiourl}}">{{comment.duration}}"</text>
+                </view>
+                <view class="comment-box" wx:if="{{comment.content}}">
+                    <text class="comment-text" decode="true" wx:if="{{comment.content}}">{{comment.content}}</text>
+                </view>
+            </block>
+            <view class="comment-img-box">
+                <image catchtap="commentImgPreview" class="comment-img" data-url="{{comment.imgurl}}" mode="aspectFill" src="{{comment.imgurl}}" wx:if="{{comment.imgurl}}" wx:for="{{item.comment}}" wx:for-item="comment"></image>
+            </view>
+        </view>
+        <view class="hw-foot">
+            <view class="likes_user">
+                <image mode="aspectFill" src="{{likes_user.photo}}" wx:for="{{item.likes}}" wx:for-item="likes_user"></image>
+            </view>
+            <view class="right-icon">
+                <image catchtap="likeAction" data-hwid="{{item.id}}" data-index="{{index}}" mode="widthFix" src="/static/comment-zan-s.png" wx:if="{{item.likeflg==1}}"></image>
+                <image catchtap="likeAction" data-hwid="{{item.id}}" data-index="{{index}}" mode="widthFix" src="/static/comment-zan-k.png" wx:else></image>
+                <text>{{item.count_likes==0?'Like':item.count_likes}}</text>
+            </view>
+        </view>
+    </view>
+    <view class="homework-item" wx:if="{{selectorIndex==2}}" wx:for="{{allhwlist}}">
+        <view catchtap="gotoLearnReport" class="userinfo" data-index="{{index}}">
+            <view class="cmark-group">
+                <view class="cmark-my" wx:if="{{item.userid==userid}}">
+                    <text>我的作品</text>
+                </view>
+                <image class="cmark-yx" mode="widthFix" src="/static/youxiu128.png" wx:if="{{item.cflg==1}}"></image>
+            </view>
+            <view class="faceimg">
+                <image mode="widthFix" src="{{item.photo}}"></image>
+            </view>
+            <view class="user">
+                <text class="nickname">{{item.nickname}}</text>
+                <text>{{item.ctime}}</text>
+            </view>
+        </view>
+        <view class="homework-info">
+            <view class="homework-info-text">
+                <text decode="true">{{item.lidea}}</text>
+            </view>
+            <view class="homework-info-imgs">
+                <view catchtap="gotoOpus" class="homework-info-img" data-opusid="{{item.opusid}}" wx:if="{{item.opusid&&item.opusid!='0'}}">
+                    <view class="homework-type-mark">配音</view>
+                    <image src="{{item.opuscover}}"></image>
+                    <view class="cover-mb">
+                        <image mode="widthFix" src="/static/comment-play.png"></image>
+                    </view>
+                </view>
+                <view catchtap="gotoOpus" class="homework-info-img" data-opusid="{{item.topusid}}" wx:if="{{item.topusid&&item.topusid!='0'}}">
+                    <view class="homework-type-mark">对话</view>
+                    <image src="{{item.topuscover}}"></image>
+                    <view class="cover-mb">
+                        <image mode="widthFix" src="/static/comment-play.png"></image>
+                    </view>
+                </view>
+                <view catchtap="gotoTaskDetail" class="homework-info-img" data-hwurl="{{item.hwurl}}" wx:if="{{item.tflg==1&&item.hwurl}}">
+                    <view class="homework-type-mark">任务卡</view>
+                    <image mode="center" src="{{item.hwurl}}?vframe/jpg/w/100/offset/1"></image>
+                    <view class="cover-mb">
+                        <image mode="widthFix" src="/static/comment-play.png"></image>
+                    </view>
+                </view>
+                <view catchtap="gotoTaskImg" class="homework-info-img" data-hwurl="{{item.hwimgurls}}" data-index="{{imgindex}}" wx:if="{{item.tflg==1&&item.hwimgurl}}" wx:for="{{item.hwimgurls}}" wx:for-index="imgindex" wx:for-item="imgs">
+                    <view class="homework-type-mark">任务卡</view>
+                    <image mode="aspectFill" src="{{imgs}}"></image>
+                </view>
+                <view catchtap="gotoTaskImg" class="homework-info-img" data-hwurl="{{item.hwpicurls}}" data-index="{{imgindex}}" wx:if="{{item.pflg==1&&item.hwpicurls.length>0}}" wx:for="{{item.hwpicurls}}" wx:for-index="imgindex" wx:for-item="imgs">
+                    <image mode="aspectFill" src="{{imgs}}"></image>
+                </view>
+            </view>
+        </view>
+        <view class="homework-comment" wx:if="{{item.comment.length}}">
+            <view class="comment-title">
+                <image class="admin-face" mode="aspectFill" src="{{item.adminInfo.photo}}" wx:if="{{item.adminInfo.photo}}"></image>
+                <view>{{item.adminInfo.yname}}</view>
+            </view>
+            <block wx:for="{{item.comment}}" wx:for-index="cindex" wx:for-item="comment">
+                <view class="comment-content" wx:if="{{comment.audiourl}}">
+                    <view catchtap="playCommentAudio" class="comment-audio" data-audiourl="{{comment.audiourl}}" data-id="{{index}}" data-index="{{cindex}}">
+                        <image class="audio-icon" mode="widthFix" src="{{commentAudioicon}}" wx:if="{{nowcindex==cindex&&nowid==index}}"></image>
+                        <image class="audio-icon" mode="widthFix" src="/static/dialogaudio-left.png" wx:else></image>
+                    </view>
+                    <text wx:if="{{comment.audiourl}}">{{comment.duration}}"</text>
+                </view>
+                <view class="comment-box" wx:if="{{comment.content}}">
+                    <text class="comment-text" decode="true" wx:if="{{comment.content}}">{{comment.content}}</text>
+                </view>
+            </block>
+            <view class="comment-img-box">
+                <image catchtap="commentImgPreview" class="comment-img" data-url="{{comment.imgurl}}" mode="aspectFill" src="{{comment.imgurl}}" wx:if="{{comment.imgurl}}" wx:for="{{item.comment}}" wx:for-item="comment"></image>
+            </view>
+        </view>
+        <view class="hw-foot">
+            <view class="likes_user">
+                <image mode="aspectFill" src="{{likes_user.photo}}" wx:for="{{item.likes}}" wx:for-item="likes_user"></image>
+            </view>
+            <view class="right-icon">
+                <image catchtap="likeAction" data-hwid="{{item.id}}" data-index="{{index}}" mode="widthFix" src="/static/comment-zan-s.png" wx:if="{{item.likeflg==1}}"></image>
+                <image catchtap="likeAction" data-hwid="{{item.id}}" data-index="{{index}}" mode="widthFix" src="/static/comment-zan-k.png" wx:else></image>
+                <text>{{item.count_likes==0?'Like':item.count_likes}}</text>
+            </view>
+        </view>
+    </view>
+    <view class="lessonindex-empty" wx:if="{{selectorIndex==1&&!hwlist.length||selectorIndex==2&&!allhwlist.length}}">
+        <view>
+            <image mode="widthFix" src="/static/lessonindex-footer.png"></image>
+        </view>
+        <text>Compass Kids，母语式的学习路线</text>
+    </view>
+    <view class="lessonindex-footer" wx:if="{{nomore}}">
+        <text>———— 到底啦！————</text>
+    </view>
+    <video bindended="taskVideoEnd" bindfullscreenchange="taskVideoFullscreenChange" bindplay="taskVideoPlay" id="taskVideo" showFullscreenBtn="{{false}}" src="{{taskVideoUrl}}" wx:if="{{taskVideoShow}}"></video>
+</view>
+

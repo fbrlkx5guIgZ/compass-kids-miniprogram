@@ -1,0 +1,20 @@
+<view class="page">
+    <view class="panel" wx:if="{{list}}" wx:for="{{list}}" wx:for-index="listid">
+        <include src="./questiontype/type25.wxml" wx:if="{{item.type==25}}"></include>
+        <include src="./questiontype/type26.wxml" wx:elif="{{item.type==26}}"></include>
+        <include src="./questiontype/type27.wxml" wx:elif="{{item.type==27}}"></include>
+        <include src="./questiontype/type23.wxml" wx:elif="{{item.type==23}}"></include>
+        <include src="./questiontype/type24.wxml" wx:elif="{{item.type==24}}"></include>
+        <include src="./questiontype/type28.wxml" wx:elif="{{item.type==28}}"></include>
+        <include src="./questiontype/type29.wxml" wx:elif="{{item.type==29}}"></include>
+    </view>
+    <view class="panel-full" style="margin:0;" wx:if="{{isload&&list===false}}">
+        <view style="text-align:center;margin-top:30%;">
+            <image src="/static/empty.png"></image>
+        </view>
+        <view style="text-align:center">
+            <text style="color:#b0b0b0;">闯关满分，错题集为空。</text>
+        </view>
+    </view>
+</view>
+

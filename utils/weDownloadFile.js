@@ -1,8 +1,10 @@
+var o = require("../@babel/runtime/helpers/typeof");
+
 module.exports = {
     weDownloadFile: function(e, c, n, t, r, a) {
         var l = wx.getFileSystemManager();
         try {
-            l.mkdirSync("".concat(wx.env.USER_DATA_PATH, "/book"), false);
+            l.mkdirSync("".concat(wx.env.USER_DATA_PATH, "/book"), !1);
         } catch (o) {
             console.log(o);
         }
@@ -25,7 +27,7 @@ module.exports = {
                         } catch (o) {
                             console.log(o);
                         }
-                        if ("object" == typeof t) for (var r = 0; r < t.length; r++) {
+                        if ("object" == o(t)) for (var r = 0; r < t.length; r++) {
                             var i = "part" + c;
                             if (-1 == t[r].indexOf(i)) try {
                                 l.unlinkSync(n + "/" + t[r]);
@@ -48,7 +50,7 @@ module.exports = {
     weDownLoadFileChAudio: function(e, c, n, t, r, a, l) {
         var i = wx.getFileSystemManager();
         try {
-            i.mkdirSync("".concat(wx.env.USER_DATA_PATH, "/book"), false);
+            i.mkdirSync("".concat(wx.env.USER_DATA_PATH, "/book"), !1);
         } catch (o) {
             console.log(o);
         }
@@ -73,7 +75,7 @@ module.exports = {
                         } catch (o) {
                             console.log(o);
                         }
-                        if ("object" == typeof t) {
+                        if ("object" == o(t)) {
                             console.log(2222222222222);
                             for (var r = 0; r < t.length; r++) {
                                 var s = "part" + c;
@@ -100,7 +102,7 @@ module.exports = {
     weDownLoadFileChImg: function(e, c, n, t, r, a, l) {
         var i = wx.getFileSystemManager();
         try {
-            i.mkdirSync("".concat(wx.env.USER_DATA_PATH, "/book"), false);
+            i.mkdirSync("".concat(wx.env.USER_DATA_PATH, "/book"), !1);
         } catch (o) {
             console.log(o);
         }
@@ -125,7 +127,7 @@ module.exports = {
                         } catch (o) {
                             console.log(o);
                         }
-                        if (console.log(typeof t), "object" == typeof t) {
+                        if (console.log(o(t)), "object" == o(t)) {
                             console.log(2222222222222);
                             for (var r = 0; r < t.length; r++) {
                                 var s = "part" + c;
@@ -149,9 +151,3 @@ module.exports = {
         s && r();
     }
 };
-
-
-
-
-
-

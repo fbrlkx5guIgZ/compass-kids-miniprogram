@@ -1,8 +1,0 @@
-<web-view src="https://api.example.com/lesson/common/usercontract.htm" wx:if="{{bindUser}}"></web-view>
-<view wx:if="{{!bindUser}}">
-    <view class="container">
-        <image class="navimg" src="/static/header.jpg"></image>
-        <view class="notify">暂无用户协议</view>
-    </view>
-</view>
-

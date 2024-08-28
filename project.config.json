@@ -1,5 +1,12 @@
 {
+    "appid": "touristappid",
+    "projectname": "Compass Kids",
     "compileType": "miniprogram",
+    "libVersion": "2.25.4",
+    "packOptions": {
+        "ignore": [],
+        "include": []
+    },
     "setting": {
         "coverView": true,
         "es6": true,
@@ -8,41 +15,28 @@
         "enhance": true,
         "showShadowRootInWxmlPanel": true,
         "packNpmRelationList": [],
+        "compileHotReLoad": true,
         "babelSetting": {
             "ignore": [],
             "disablePlugins": [],
             "outputPath": ""
-        },
-        "ignoreUploadUnusedFiles": false,
-        "minifyWXML": true,
-        "compileWorklet": false,
-        "uglifyFileName": false,
-        "uploadWithSourceMap": true,
-        "packNpmManually": false,
-        "minifyWXSS": true,
-        "localPlugins": false,
-        "disableUseStrict": false,
-        "useCompilerPlugins": false,
-        "condition": true,
-        "swc": false,
-        "disableSWC": true
+        }
     },
-    "condition": {},
+    "condition": {
+        "miniprogram": {
+            "list": [
+                {
+                    "name": "",
+                    "pathName": "pages/exqrcode/exqrcode",
+                    "query": "",
+                    "launchMode": "default",
+                    "scene": null
+                }
+            ]
+        }
+    },
     "editorSetting": {
         "tabIndent": "insertSpaces",
         "tabSize": 4
-    },
-    "packOptions": {
-        "ignore": [],
-        "include": []
-    },
-    "appid": "touristappid",
-    "libVersion": "3.8.7",
-    "simulatorPluginLibVersion": {}
+    }
 }
-
-
-
-
-
-

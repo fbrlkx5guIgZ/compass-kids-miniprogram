@@ -1,0 +1,23 @@
+<view class="part1-top">
+    <view class="part1-question-no">{{index_question}} / {{count_question}}</view>
+    <view class="part1-score">{{score}}<text>分</text>
+    </view>
+</view>
+<view bindtap="audioStart" class="part1-audio-btn" data-audio="{{questions[index_question-1].audio}}">
+    <image src="{{audioStopSrc}}" wx:if="{{isListening&&!isTip}}"></image>
+    <image src="{{audioSrc}}" wx:else></image>
+</view>
+<view class="part7-description">{{questions[index_question-1].description}}</view>
+<view class="part34-input-box">
+    <view class="part34-input" style="color:{{part34answercolor}}">{{part34answer}}</view>
+    <view catchtap="part34confirm" class="part34ok">OK</view>
+</view>
+<view class="part34keyword">
+    <view class="part34keyword-row row-width{{index}}" wx:for="{{part34keyword}}">
+        <view catchtap="part34input" class="{{word=='⇦'?'wordblack':'part34keyword-word'}}" data-word="{{word}}" wx:for="{{item}}" wx:for-item="word">
+            <text>{{word}}</text>
+        </view>
+    </view>
+</view>
+<view class="lockmask" wx:if="{{islock}}"></view>
+

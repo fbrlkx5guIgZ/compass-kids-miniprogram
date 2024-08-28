@@ -1,0 +1,7 @@
+{
+    "enablePullDownRefresh": false,
+    "navigationBarTitleText": "Compass Kids",
+    "usingComponents": {
+        "inte-notice": "/components/inte-notice/index"
+    }
+}

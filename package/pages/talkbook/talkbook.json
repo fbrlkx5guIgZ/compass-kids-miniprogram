@@ -1,0 +1,6 @@
+{
+    "usingComponents": {
+        "downloadmask":"/components/downloadmask/index",
+        "recorder":"/components/recorder/index"
+    }
+}

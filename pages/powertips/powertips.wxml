@@ -1,0 +1,8 @@
+<view catchtap="closeFrame" class="back" wx:if="{{!nowshowmask}}"></view>
+<view catchtap="jumpOnePage" class="tips-frame" data-url="{{url}}">
+    <image src="{{frameImage}}"></image>
+    <text>{{frameText}}</text>
+    <view class="button">{{frameButtonText}}</view>
+</view>
+<image catchtap="closeFrame" class="close" src="https://api.example.com/huiben/material/frame-guanbi.png"></image>
+

@@ -1,0 +1,89 @@
+<view class="container">
+    <view class="statistics">
+        <view class="statistics-top">
+            <view>
+                <text>主修课总课时</text>
+                <text>{{main_all}}</text>
+            </view>
+            <view>
+                <text>主修课剩余</text>
+                <text>{{lessonsts.mlleft}}<block wx:if="{{lessonsts.mlleft!=0&&lessonsts.giveleft!=0}}">(含赠送{{lessonsts.giveleft}}节)</block>
+                </text>
+            </view>
+            <view>
+                <text>主修课消耗</text>
+                <text>{{lessonsts.mlexpend}}</text>
+            </view>
+        </view>
+        <view class="statistics-top">
+            <view>
+                <text>中教课总课时</text>
+                <text>{{cl_all}}</text>
+            </view>
+            <view>
+                <text>中教课剩余</text>
+                <text>{{lessonsts.clleft}}</text>
+            </view>
+            <view>
+                <text>中教课消耗</text>
+                <text>{{lessonsts.clexpend}}</text>
+            </view>
+        </view>
+        <view class="statistics-top">
+            <view>
+                <text>拓展课总课时</text>
+                <text>{{read_all}}</text>
+            </view>
+            <view>
+                <text>拓展课剩余</text>
+                <text>{{lessonsts.rlleft}}</text>
+            </view>
+            <view>
+                <text>拓展课消耗</text>
+                <text>{{lessonsts.rlexpend}}</text>
+            </view>
+        </view>
+    </view>
+    <view class="q-and-a">
+        <view class="question-list">
+            <text class="question">课时说明</text>
+            <view class="answer">
+                <text class="answer-item">
+                    <text decode class="blue-dot">●  </text>
+                    <text>主修课有效期参考订单有效期，有效期内该订单未消耗主修课可继续使用。</text>
+                </text>
+                <text class="answer-item">
+                    <text decode class="blue-dot">●  </text>
+                    <text>拓展课为主修课期间学员自主消耗，主修课为0时剩余拓展课失效。</text>
+                </text>
+            </view>
+        </view>
+    </view>
+    <view class="list">
+        <view class="heading">
+            <text class="heading-content">实时：主修课剩余,中教课剩余,拓展课剩余</text>
+        </view>
+        <view class="title">
+            <text style="width:150rpx">时间</text>
+            <text style="width:140rpx">原因</text>
+            <text style="width:80rpx">主修课</text>
+            <text style="width:80rpx">中教课</text>
+            <text style="width:80rpx">拓展课</text>
+            <text style="width:180rpx">实时</text>
+        </view>
+        <view class="item" wx:for="{{lessonhislist}}">
+            <text style="width:150rpx">{{item.time}}</text>
+            <text style="width:140rpx">{{item.ctype}}</text>
+            <text style="width:80rpx" wx:if="{{item.mlchg}}">{{item.mlchg}}</text>
+            <text style="width:80rpx" wx:else></text>
+            <text style="width:80rpx" wx:if="{{item.clchg}}">{{item.clchg}}</text>
+            <text style="width:80rpx" wx:else></text>
+            <text style="width:80rpx" wx:if="{{item.rlchg}}">{{item.rlchg}}</text>
+            <text style="width:80rpx" wx:else></text>
+            <text style="width:180rpx" wx:if="{{item.mlleftafter}}">{{item.mlleftafter}},{{item.clleftafter}},{{item.rlleftafter}}</text>
+            <text style="width:180rpx" wx:else></text>
+        </view>
+        <view class="baseline-text" wx:if="{{isOver}}">--我也是有底线的--</view>
+    </view>
+</view>
+

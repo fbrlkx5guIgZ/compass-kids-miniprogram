@@ -1,0 +1,345 @@
+.header {
+    background: #62c5f1;
+    box-shadow: 0px 0 10rpx black;
+    border-radius: 0 0 10px 10px;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    padding: 5px 5%;
+    position: fixed;
+    width: 90%;
+    z-index: 99;
+}
+
+.header,
+.header>.icontext {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex
+}
+
+.header>.icontext {
+    background: white;
+    border-radius: 20px;
+    font-size: 15px;
+    height: 30px;
+    /* padding: 0 10px 0 5px */
+    width: 120rpx;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.icontext>.icon {
+    color: #e0e0e0;
+    font-size: 30rpx;
+}
+
+.icontext-text {
+    color: #fbac1e;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.headertext {
+    color: #fcfdff;
+    font-size: 17px;
+    font-weight: 600
+}
+
+.em {
+    color: #ffda6b;
+}
+
+.admin {
+    color: white;
+    background-color: red;
+}
+
+.whichKidMask {
+    display: flex;
+}
+
+.confirm {
+    padding: 5rpx;
+}
+
+.lesson-search {
+    background: white;
+    border-radius: 20rpx;
+    box-shadow: 0px 5rpx 5rpx black;
+    -webkit-align-items: center;
+    align-items: center;
+    background: white;
+    display: -webkit-flex;
+    display: flex;
+    height: 70rpx;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    padding: 0 10px;
+    /* width: 100%; */
+    /* text-align: center; */
+}
+
+.lesson-search input {
+    /* width: 100% */
+    flex: 1;
+}
+
+.viewcard {
+    background: white;
+    border-radius: 20rpx;
+    box-shadow: 0px 5rpx 5rpx black;
+    /* height: 200px; */
+    margin-bottom: 10px;
+    margin-top: 10px;
+    position: relative;
+    width: 90%
+}
+
+.viewcard:nth-child(1) {
+    margin-top: 100px
+}
+
+.viewcard-header {
+    -webkit-align-items: center;
+    align-items: center;
+    border-bottom: 1px solid #e0e0e0;
+    display: -webkit-flex;
+    display: flex;
+    height: 80rpx;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.viewcard-header>view {
+    color: #888;
+    padding: 0 30rpx;
+    display: flex;
+    /* flex-direction: row; */
+    /* overflow: scroll; */
+}
+
+.viewcard-header-level {
+    border: 1px solid green;
+    border-radius: 10px;
+    color: green;
+    font-size: 24rpx;
+    padding: 2px 7px !important;
+    /* margin: 0 15rpx; */
+}
+
+.viewcard-content {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    /* height: 159px; */
+    height: 300rpx;
+    width: 100%;
+    overflow: hidden;
+    justify-content: space-evenly;
+    position: relative;
+}
+
+.cover {
+    height: 80%;
+    width: 40%;
+    border-radius: 10%;
+}
+
+.lesson-info {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    font-size: 30rpx;
+    width: 50%;
+    height: 70%;
+    align-items: flex-start;
+    justify-content: space-evenly;
+}
+
+.lesson-star {
+    display: -webkit-flex;
+    display: flex;
+    /* height: 30px; */
+    -webkit-justify-content: space-around;
+    justify-content: space-around;
+    /* width: 210rpx */
+}
+
+.lesson-star image {
+    height: 30px;
+    width: 30px
+}
+
+.notice-out {
+    border-radius: 30px;
+    height: 60px;
+    margin-top: 25px;
+    width: 337px
+}
+
+.notice-in {
+    -webkit-align-items: center;
+    align-items: center;
+    background: #fae556;
+    border: 4px dashed #cccc13;
+    border-radius: 30px;
+    display: -webkit-flex;
+    display: flex;
+    height: 52px;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    width: 330px
+}
+
+.notice-in image {
+    margin: 0 10px;
+    width: 45px
+}
+
+.notice-in text {
+    font-size: 14px
+}
+
+.line-time {
+    color: #e0e0e0;
+    font-size: 10px;
+    margin-bottom: 7px;
+    margin-top: 7px
+}
+
+.loadmore {
+    border: 1px solid #fff;
+    border-radius: 10px;
+    -moz-box-shadow: 0 0 15px #d8d8d8;
+    -webkit-box-shadow: 0 0 15px #d8d8d8;
+    box-shadow: 0 0 15px #d8d8d8;
+    color: #fff;
+    font-size: 12px;
+    margin: 5px 0 35px;
+    padding: 10px 0;
+    text-align: center;
+    width: 90%
+}
+
+.showpage {
+    opacity: 1
+}
+
+.hidepage {
+    opacity: 0
+}
+
+.complete_icon {
+    position: absolute;
+    right: 10rpx;
+    top: 10rpx;
+    width: 120rpx;
+    display: flex;
+    justify-content: center;
+}
+
+.bottom-15 {
+    margin-bottom: 7px !important
+}
+
+.pagenobind {
+    -webkit-align-items: center;
+    align-items: center;
+    color: #e0e0e0;
+    font-size: 13px;
+    height: 66px;
+    margin: 100px 50%;
+    text-align: center;
+    width: 100%
+}
+
+.firstviewcard {
+    margin-top: 100rpx
+}
+
+.icon-box {
+    -webkit-align-items: center;
+    align-items: center;
+    border-radius: 50%;
+    display: -webkit-flex;
+    display: flex;
+    height: 25px;
+    -webkit-justify-content: center;
+    justify-content: center;
+    padding: 2px
+}
+
+.icon-box image {
+    margin-right: 5px;
+    width: 15px
+}
+
+.icon-box text {
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600
+}
+
+.pageCommonBox {
+    background: #5cc3f9;
+    border-radius: 25px;
+    margin: 15px 5%;
+    position: fixed;
+    top: 0;
+    width: 90%;
+    z-index: 999
+}
+
+.pageCommonBox-header {
+    -webkit-align-items: center;
+    align-items: center;
+    color: #fff;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin: 20px auto;
+    width: 90%
+}
+
+.pageCommonBox-header image {
+    height: 25px;
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    width: 25px
+}
+
+.pageCommonBox-body {
+    background: #f1f3f4;
+    margin-top: 15px
+}
+
+.pageCommonBox-footer {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: center;
+    justify-content: center;
+    padding: 15px
+}
+
+.show {
+    display: block
+}
+
+.hide {
+    display: none
+}
+
+.emptyclass {
+    color: #fff;
+    height: 100%;
+    /* position: fixed; */
+    text-align: center;
+    /* top: 5%; */
+    width: 100%
+}

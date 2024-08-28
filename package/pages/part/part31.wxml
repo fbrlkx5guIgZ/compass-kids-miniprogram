@@ -1,0 +1,24 @@
+<view class="part1-top">
+    <view class="part1-question-no">{{index_question}} / {{count_question}}</view>
+    <view class="part1-score">{{score}}<text>分</text>
+    </view>
+</view>
+<view bindtap="audioStart" class="part1-audio-btn" data-audio="{{questions[index_question-1].audio}}" wx:if="{{questions[index_question-1].audio}}">
+    <image src="{{audioStopSrc}}" wx:if="{{isListening&&!isTip}}"></image>
+    <image src="{{audioSrc}}" wx:else></image>
+</view>
+<view class="part31img" wx:if="{{questions[index_question-1].pic}}">
+    <image mode="widthFix" src="{{url_pre+questions[index_question-1].pic_show}}"></image>
+</view>
+<view class="part7-description" wx:if="{{questions[index_question-1].description}}">{{questions[index_question-1].description}}</view>
+<view class="part31answer">
+    <view catchtap="part31click" class="part31answer-option-a {{clickanswer==index+1?optionstyle:''}}" data-answer="{{index+1}}" data-rightanswer="{{questions[index_question-1].right_answer}}" data-score="{{questions[index_question-1].score}}" wx:for="{{questions[index_question-1].answers_audio_show}}">{{answer_no_arr[index]}} <image class="audioLock23" mode="widthFix" src="/static/lock_red.png" wx:if="{{islock}}"></image>
+    </view>
+</view>
+<view class="part23-btn-group {{isIphonex?'iphonex_bottom':''}}" style="background:{{clickanswer?'#FFD700':''}}">
+    <view catchtap="part31confirm" class="part23-btn-confirm" wx:if="{{clickanswer}}">OK</view>
+    <view class="part23-btn-confirm" wx:else>OK</view>
+</view>
+<view class="lockmask" wx:if="{{islock}}"></view>
+<view class="mask" wx:if="{{isTip&&one_question_over}}"></view>
+

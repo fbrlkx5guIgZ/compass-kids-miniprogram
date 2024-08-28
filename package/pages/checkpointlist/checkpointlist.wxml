@@ -1,0 +1,45 @@
+<view class="container {{showPage?'showpage':'hidepage'}}">
+    <view class="viewcard">
+        <view class="viewcard-content">
+            <view class="lesson-img">
+                <image class="viewcard-lessoncover" mode="widthFix" src="{{lessoninfo.lessoncover}}"></image>
+                <view class="lesson-star">
+                    <image src="/static/lesson-star-ligth.png" wx:if="{{lessoninfo.total>=60}}"></image>
+                    <image src="/static/lesson-star.png" wx:else></image>
+                    <image src="/static/lesson-star-ligth.png" wx:if="{{lessoninfo.total>=80}}"></image>
+                    <image src="/static/lesson-star.png" wx:else></image>
+                    <image src="/static/lesson-star-ligth.png" wx:if="{{lessoninfo.total>=90}}"></image>
+                    <image src="/static/lesson-star.png" wx:else></image>
+                </view>
+            </view>
+            <view class="lesson-info">
+                <text style="line-height: 40rpx;">{{lessoninfo.lessonname}}</text>
+                <!-- <text class="hw-info">{{lessoninfo.lessonday}} {{lessoninfo.lessontime}}</text> -->
+                <text class="hw-info">基础关 {{ycompnum||0}} 次，提升关 {{compnum||0}} 次</text>
+                <view class="lesson-btns">
+                    <view catchtap="resetLock" class="lesson-btn" wx:if="{{count>=2}}">
+                        <image mode="widthFix" src="/static/checkpoint-reset.png"></image>
+                        <text>重置</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="checkpointlist">
+        <view class="optionselector">
+            <view catchtap="optionselectorChange" class="{{optionselectorIndex==item['type']?'font-b':'border-bottom-left-right'}}" data-type="{{item['type']}}" wx:for="{{tabBarList}}">{{item['name']}}</view>
+        </view>
+        <view bindtap="goAnwser" class="checkpoint-item" data-bookid="{{item.bookid}}" data-examid="{{item.examid}}" data-id="{{index}}" data-iscanprogress="{{item.iscanprogress}}" data-isfull="{{item.isfull}}" data-islesson="{{item.islesson}}" data-isnew="{{item.isnew}}" data-partid="{{item.partid}}" data-parttype="{{item.part_type}}" data-srctype="{{item.srctype}}" data-taskid="{{item.teskid}}" data-title="{{item.title}}" data-type="{{item.type}}" data-url="{{item.url}}" wx:for="{{partList}}" wx:if="{{item.type != 7 && item.type != 5}}">
+            <view class="point border-all" wx:if="{{nowindex>index}}"></view>
+            <view class="point border-top-left" wx:elif="{{nowindex==index}}"></view>
+            <view class="point" wx:else></view>
+            <view class="checkpoint-item-content {{nowindex<index?'background-888':''}}">
+                <image mode="widthFix" src="{{typeicon[item.type-1][0]}}" wx:if="{{nowindex>=index}}"></image>
+                <image mode="widthFix" src="{{typeicon[item.type-1][1]}}" wx:else></image>
+                <!-- <text>{{item.type}}</text> -->
+                <text>{{item.title}}</text>
+                <image class="margin-right-10" mode="widthFix" src="/static/checkpoint-right.png" wx:if="{{nowindex>index}}"></image>
+            </view>
+        </view>
+    </view>
+</view>

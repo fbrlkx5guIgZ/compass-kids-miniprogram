@@ -1,0 +1,295 @@
+page {
+    background-color: white;
+}
+
+.header {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin: 30rpx 0;
+    width: 90%;
+}
+
+.header text {
+    font-size: 50rpx;
+    font-weight: 900;
+}
+
+.header image {
+    width: 30rpx;
+}
+
+.img_autoplay {
+    border-radius: 20rpx;
+    height: 400rpx;
+    margin-bottom: 0rpx;
+    margin-top: 10rpx;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+}
+
+swiper-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+swiper-item>image {
+    border-radius: 20rpx;
+    height: 100%;
+}
+
+.consult {
+    height: 100rpx;
+    justify-content: space-between;
+    margin: 30rpx 0;
+    width: 90%;
+}
+
+.consult,
+.consult-item {
+    align-items: center;
+    display: flex;
+}
+
+.consult-item {
+    background: #f8f8f8;
+    border-radius: 20rpx;
+    font-size: 30rpx;
+    height: 100%;
+    justify-content: center;
+    width: 48%;
+}
+
+.consult-item image {
+    width: 25%;
+}
+
+.font-45 {
+    font-size: 45rpx !important;
+}
+
+.nocontent {
+    color: #bfbfbf;
+    font-size: medium;
+    margin-left: 10rpx;
+}
+
+.viewcard {
+    border: 1rpx solid #f8f8f8;
+    border-radius: 20rpx;
+    box-shadow: 0rpx 20rpx 30rpx #efefef;
+    margin-bottom: 40rpx;
+    overflow: hidden;
+    width: 90%;
+}
+
+.mynavigate {
+    align-content: center;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.icon-item,
+.mynavigate {
+    align-items: center;
+    display: flex;
+}
+
+.icon-item {
+    flex-direction: column;
+    height: 125rpx;
+    justify-content: space-around;
+    margin: 20rpx;
+    width: 125rpx;
+}
+
+.icon-item image {
+    width: 90rpx;
+}
+
+.icon-item text {
+    font-size: 17rpx;
+}
+
+.viewcard-img {
+    height: 240rpx;
+    width: 42%;
+}
+
+.viewcard-img image {
+    height: 100%;
+    width: 100%;
+}
+
+.viewcontent {
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    font-size: 30rpx;
+    font-weight: 900;
+    height: 240rpx;
+    justify-content: space-around;
+    margin-left: 5%;
+    width: 50%;
+}
+
+.viewcontent-title {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    display: -webkit-box;
+    overflow: hidden;
+    width: 100%;
+}
+
+.lessonindex-footer {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 10rpx;
+    margin-top: 20rpx;
+    width: 100%;
+}
+
+.lessonindex-footer image {
+    width: 150rpx;
+}
+
+.lessonindex-footer text {
+    color: #e0e0e0;
+    font-size: 20rpx;
+}
+
+.viewmodal {
+    align-items: center;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 889;
+}
+
+.viewmodal,
+.viewmodal_mask {
+    height: 100%;
+    position: fixed;
+    top: 0;
+    width: 100%;
+}
+
+.viewmodal_mask {
+    background: rgba(0, 0, 0, .7);
+    z-index: 888;
+}
+
+.viewmodal_content {
+    max-width: 70%;
+}
+
+.viewmodal_content>image {
+    border-radius: 15rpx;
+    max-width: 100%;
+}
+
+.viewmodal_close {
+    margin-top: 25rpx;
+}
+
+.viewmodal_close>image {
+    width: 60rpx;
+}
+
+.task_box {
+    align-self: flex-start;
+    width: 96%;
+}
+
+.task_box,
+.video_box {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    margin-bottom: 30rpx;
+}
+
+.video_box {
+    align-self: center;
+    width: 92%;
+}
+
+.box_item {
+    margin-left: 2%;
+    position: relative;
+    width: 48%;
+}
+
+.box_content_abolute {
+    bottom: 7%;
+    position: absolute;
+    right: 10%;
+}
+
+.box_content,
+.box_content_abolute {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.box_content {
+    width: 100%;
+}
+
+.box_content_completed {
+    font-size: 20rpx;
+    font-weight: 600;
+    position: absolute;
+    right: 5%;
+    top: 1%;
+}
+
+.box_content_btn {
+    align-items: center;
+    background: #ffce49;
+    border-radius: 16rpx;
+    display: flex;
+    height: 50rpx;
+    justify-content: center;
+    margin-top: 7rpx;
+    width: 140rpx;
+}
+
+.box_content_btn>text {
+    color: #ff852c;
+    font-size: 30rpx;
+}
+
+.box_content_btn>image {
+    width: 50rpx;
+}
+
+.box_content_name {
+    font-size: 20rpx;
+    font-weight: 800;
+    overflow: hidden;
+    text-align: center;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.box_content_cname {
+    font-size: 16rpx;
+}
+
+.videotag {
+    background: #f6552c;
+    border-radius: 10rpx;
+    color: #fff;
+    font-size: 23rpx;
+    padding: 2rpx 5rpx;
+    position: absolute;
+    right: 5rpx;
+    top: 5rpx;
+}

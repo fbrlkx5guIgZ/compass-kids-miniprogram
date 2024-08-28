@@ -2,9 +2,9 @@ const app = getApp()
 
 Page({
     data: {
-        loginAPI: app.url("/login"), // 登录API地址
-        user: "", // 用户名
-        passwd: "", // 密码
+        loginAPI: "https://api.example.com/login",
+        user: "",
+        passwd: ""
     },
     onLoad: function () {
         wx.checkSession({
@@ -39,66 +39,62 @@ Page({
             url: "/pages/register/register"
         });
     },
-    loginTab: function () { // 登录操作
+    loginTab: function () {
         const that = this
-        app.request({ // 发起请求
+        app.request({
             url: that.data.loginAPI,
             data: {
                 user: that.data.user,
                 passwd: that.data.passwd
             },
-            success(res) { // 请求成功回调
-                if (String(res.statusCode).match(/2\d\d/)) { // 检查状态码是否为2xx
+            success(res) {
+                // debugger
+                if (String(res.statusCode).match(/2\d\d/)) {
+                    // debugger
                     app.globalData.token = res.data
-                    wx.setStorage({ // 将token存储到本地
+                    wx.setStorage({
                         "key": "token",
                         "data": res.data
                     })
-                    if (res.statusCode == 206) { // 如果状态码为206，表示是管理员登录
+                    if (res.statusCode == 206) {
                         app.globalData.admin = true
-                        wx.setStorage({ // 将管理员状态存储到本地
+                        wx.setStorage({
                             "key": "admin",
                             "data": true
                         })
                     }
 
-                    wx.reLaunch({ // 重新加载页面
-                        url: '/pages/mylesson/index',
+                    wx.reLaunch({
+                        url: '/pages/mylesson/mylesson',
                         success() {
-                            // 获取当前页面实例
-                            // const page = getCurrentPages().pop();
-                            // page.onLoad()
-                            wx.showToast({ // 显示登录成功提示
+                            const page = getCurrentPages().slice(-1)[0]
+                            page.onLoad()
+                            // debugger
+                            wx.showToast({
                                 title: '登录成功',
                                 icon: 'success',
-                                duration: 2 * 1000,
-                                mask: false
+                                duration: 2 * 1000
                             })
                         }
                     })
-                } else { // 如果状态码不是2xx，显示错误提示
-                    wx.showToast({ // 显示错误提示
+
+
+                } else {
+                    wx.showToast({
                         title: res.data,
                         duration: 5 * 1000,
-                        icon: 'error',
-                        mask: false
+                        icon: 'error'
                     })
                 }
             }
         })
     },
-    onShareAppMessage: function (s) { // 分享功能
+    onShareAppMessage: function (s) {
         return {
-            title: "Compass Kids-登录",
+            title: "Compass Kids",
             path: "/pages/lessonindex/lessonindex",
-            success: function (s) { },
-            fail: function (s) { }
+            success: function (s) {},
+            fail: function (s) {}
         };
     }
 });
-
-
-
-
-
-

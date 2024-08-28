@@ -1,2 +1,0 @@
-<canvas-invite bindclose="close" userInfo="{{canvasInfo}}" visible="{{visible}}"></canvas-invite>
-

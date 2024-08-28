@@ -1,0 +1,10 @@
+<view class="inte-notice {{inteNotice?'show':''}}">
+    <image bindtap="handleClose" class="inte-close" mode="widthFix" src="/static/close.png"></image>
+    <image class="inte-bg" mode="widthFix" src="https://resources.example.com/inte-bg.png"></image>
+    <view class="inte-text">
+        <text class="inte-res">{{inteText}}</text>
+        <image class="inte-img" src="/static/integral.png"></image>
+        <text>积分 + {{inte}}</text>
+    </view>
+</view>
+

@@ -1,0 +1,24 @@
+<view class="part1-top">
+    <view class="part1-question-no">{{index_question}} / {{count_question}}</view>
+    <view class="part1-score">{{score}}<text>分</text>
+    </view>
+</view>
+<view class="part35">
+    <image class="part35-img" mode="widthFix" src="{{url_pre+part.pic}}" wx:if="{{part.pic}}"></image>
+    <block wx:for="{{part.description_p}}">
+        <text>{{item}}</text>
+        <span class="part35-selector-box">
+            <text space class="underline part35rightanswer" decode="{{true}}" wx:if="{{index<count_question&&part.answer_arr[index]}}">{{part.answer_arr[index]}}</text>
+            <text space catchtap="part35answer" class="underline part35emptyanswer" data-index="{{index+1}}" decode="{{true}}" wx:elif="{{index<count_question&&!part.answer_arr[index]}}">&nbsp;&nbsp;</text>
+            <span class="part35-selector" style="{{part35selector_position}}" wx:if="{{part35selectIndex==index+1}}">
+                <block wx:for="{{questions[index].answer_show}}" wx:for-index="part35answerId" wx:for-item="answer_item">
+                    <text class="red-words" style="font-size:{{answer_item.length>15?80-(answer_item.length-15)*3:80}}%" wx:if="{{optionstyleWords_arr[part35answerId]=='red-words'}}">{{answer_item}}</text>
+                    <text catchtap="part35answerSel" data-answer="{{answer_item}}" data-id="{{part35answerId}}" data-score="{{questions[index].score}}" style="font-size:{{answer_item.length>15?80-(answer_item.length-15)*3:80}}%" wx:else>{{answer_item}}</text>
+                </block>
+            </span>
+        </span>
+    </block>
+</view>
+<image catchtap="part35audioController" class="part30-audio-controller {{part35IsListen?'part30-audio-controller-run':'part30-audio-controller-paused'}}" mode="widthFix" src="/static/music.png" wx:if="{{part.audio}}"></image>
+<view catchtap="part35Next" class="part35-btn {{isIphonex?'iphonex_bottom':''}}" style="background:{{part30replay}}">OK</view>
+

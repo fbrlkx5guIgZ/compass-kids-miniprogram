@@ -1,68 +1,60 @@
-// app.js
 App({
-    onLaunch() {
-        // wx.getSetting({
-        //     success: (res) => {
-        //         res.authSetting["scope.userInfo"]
-        //     }
-        // })
-    },
-    onShow() {
-        // const update_man = wx.getUpdateManager()
-        // update_man.onCheckForUpdate((res) => {
-        //     console.log(res)
-        // })
-        // update_man.onUpdateReady(() => {
-        //     update_man.applyUpdate()
-        // })
-        // update_man.onUpdateFailed(() => { })
-
-        wx.setInnerAudioOption && wx.setInnerAudioOption({
-            mixWithOther: false,
-            obeyMuteSwitch: true,
-            speakerOn: true
-        })
-
-        wx.setKeepScreenOn && wx.setKeepScreenOn({
-            keepScreenOn: false
-        })
-
-        wx.getSystemInfo({
-            success: (sys_inf) => {
-                const model = sys_inf.model
-                if (- 1 != model.search("iPhone X") && -1 != model.search("iPhone 11") && -1 != model.search("iPhone 11 Pro Max")) {
-                    this.globalData.isIphonex = true
-                }
-            }
-        })
-    },
-    globalData: {
-        userInfo: null,
-        isIphonex: false,
-        // base: 'https://api.example.com',
-        base: "http://localhost:80",
-        token: wx.getStorageSync("token") || '',
-        admin: wx.getStorageSync('admin') || false
-    },
     url(path) {
-        if (path.match('http')) {
+        if (path.match(/http/)) {
             return path
-        }
-        else {
+        } else {
             return this.globalData.base + path
         }
     },
+    onLaunch: function () {
+        wx.getSetting({
+            success: function (e) {
+                e.authSetting["scope.userInfo"];
+            }
+        });
+    },
+    onShow: function () {
+        var e = this,
+            n = wx.getSystemInfoSync();
+        n.windowHeight < n.windowWidth && wx.showModal({
+            title: "提示",
+            content: "竖屏显示效果更佳\n推荐竖屏使用小程序哦",
+            confirmText: "我知道了",
+            showCancel: !1,
+            confirmColor: "#1edd14",
+            success: function (e) {
+                e.confirm && console.log("用户点击确定");
+            }
+        });
+        var o = wx.getUpdateManager();
+        o.onCheckForUpdate(function (e) {
+            console.log(e);
+        }), o.onUpdateReady(function () {
+            o.applyUpdate();
+        }), o.onUpdateFailed(function () {}), wx.setInnerAudioOption && wx.setInnerAudioOption({
+            mixWithOther: !1,
+            obeyMuteSwitch: !1
+        }), wx.setKeepScreenOn && wx.setKeepScreenOn({
+            keepScreenOn: !0
+        }), wx.getSystemInfo({
+            success: function (n) {
+                var o = n.model; -
+                1 == o.search("iPhone X") && -1 == o.search("iPhone 11") && -1 == o.search("iPhone 11 Pro Max") || (e.globalData.isIphonex = !0);
+            }
+        });
+    },
+    globalData: {
+        userInfo: null,
+        isIphonex: !1,
+        base: 'https://api.example.com',
+        token: wx.getStorageSync("token") || '',
+        admin: wx.getStorageSync('admin') || false
+    },
     request(obj) {
-      obj.data = Object.assign(obj.data, {
-          token: this.globalData.token
-      })
-      wx.request(obj)
-  }
-})
-
-
-
-
-
-
-
+        // debugger
+        obj.data = Object.assign(obj.data, {
+            token: this.globalData.token
+        })
+        wx.request(obj)
+    }
+});

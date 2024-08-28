@@ -1,0 +1,65 @@
+<view class="container {{current>=pagelength&&current!=null?'back-image':''}}" wx:if="{{downloadFinish}}">
+    <view class="end-data" wx:if="{{current>=pagelength&&current!=null}}">
+        <image class="user-photo" src="{{usernkphoto}}"></image>
+        <text class="user-nickname">{{usernickname}}</text>
+        <text class="end-tips">{{isCompletedText}}</text>
+        <view class="end-white-box" wx:if="{{false}}">
+            <image class="end-star-image" src="{{end_star}}"></image>
+            <text class="end-score">{{end_score}}分</text>
+            <text class="end-percent">击败全国{{percent}}%的对手</text>
+        </view>
+    </view>
+    <view class="btns-release" wx:if="{{current>=pagelength&&current!=null}}">
+        <button type="default" animation="{{animationData}}" bindtap="releaseActionNew" class="btnrecord green" wx:if="{{!isReleaseSuccess&&!isUploading}}">
+            <text>提交录音</text>
+        </button>
+    </view>
+    <view class="pageShow">
+        <swiper autoplay="{{autoplay}}" bindanimationfinish="animationfinish" bindchange="swiperChange" class="banner" current="{{current}}" duration="{{duration}}" indicatorDots="{{indicatorDots}}" interval="{{interval}}">
+            <swiper-item catchtouchmove="{{swiperMove}}" class="swiper-item-class" wx:if="{{item.id}}" wx:for="{{pagelist}}" wx:key="*this">
+                <view class="pagenumber {{current<pagelength||current==null?'':'hide'}}"> {{currentPage}}/{{pagelength}}</view>
+                <text class='tip'>（滑动翻页）</text>
+                <image class="slide-image" mode="widthFix" src="{{item.pageimg}}"></image>
+                <scroll-view class="pagetext middle {{current<pagelength||current==null?'':'hide'}}" scrollWithAnimation="true" scrollY="true" wx:if="{{lessontype!=1}}">
+                    <text>{{current_text}}</text>
+                </scroll-view>
+            </swiper-item>
+            <swiper-item class="swiper-item-class">
+                <image class="end-image" mode="widthFix"></image>
+            </swiper-item>
+        </swiper>
+    </view>
+    <view class="contentShow">
+        <view class="btns {{isIphonex?'iphonex_btns_bottom':''}}" wx:if="{{current<pagelength||current==null}}">
+            <view bindtap="audioController" class="btnstop">
+                <image src="{{btnstopsrc}}"></image>
+                <text class="notifytext">{{btnstoptext}}</text>
+            </view>
+            <view catchtap="recordController" class="btnrecord " wx:if="{{!flagOriginalSound&&!buttunisgray}}">
+                <recorder bindover="onRecordOver"></recorder>
+            </view>
+            <view class="btnrecord " wx:elif="{{flagOriginalSound||buttunisgray}}">
+                <!-- <view class="btnrecord "> -->
+                <image class="gray {{recording?'recordingbg':''}}" src="{{btnrecordsrc}}"></image>
+            </view>
+            <view bindtap="playbackController" class="btnplayback {{!recording?'':'hide'}}">
+                <image class="score-start-image" src="{{star_image_now==''?pagelist[current].star_image:star_image_now}}" wx:if="{{pagelist[current].score!=undefined||haveScore}}"></image>
+                <image src="{{btnplaybacksrc}}"></image>
+                <text class="notifytext">{{btnplaybacktext}}</text>
+            </view>
+        </view>
+    </view>
+    <view class="record-style {{isIphonex?'iphonex_record_style':''}}" wx:if="{{recording}}">
+        <image src="/static/recordbook-read1.png"></image>
+    </view>
+</view>
+<view catchtap="closepopup" class="back" wx:if="{{showScore}}"></view>
+<view class="score-box" wx:if="{{showScore}}">
+    <view class="score-inner-box">
+        <image src="{{scoreImage}}"></image>
+        <image class="score-box_star" mode="widthFix" src="{{now_star}}"></image>
+        <text class="score" wx:if="{{now_score!=0}}">{{now_score}}</text>
+        <text class="tips_word">{{style_word}}</text>
+    </view>
+</view>
+<downloadmask wx:if="{{!downloadFinish}}" downloadProgress="{{downloadProgress}}"></downloadmask>

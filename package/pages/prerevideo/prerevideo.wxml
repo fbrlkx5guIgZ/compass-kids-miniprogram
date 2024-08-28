@@ -1,0 +1,7 @@
+<view class="container">
+    <video showCastingButton bindcontrolstoggle="toggleshowplaybackRate" bindended="videoend" bindfullscreenchange="fullscrennchange" controls="{{true}}" customCache="{{false}}" enablePlayGesture="true" enableProgressGesture="{{iscanprogress}}" id="prerevideo" objectFit="contain" playBtnPosition="center" showProgress="{{iscanprogress}}" src="{{videourl}}">
+        <cover-view class="ratebox" wx:if="{{showplaybackRate}}">
+            <cover-view catchtap="toggleplaybackRate" class="playbackRate {{playbackRateIndex==index?'rateactive':''}}" data-index="{{index-1}}" wx:for="{{playbackRatelist}}">{{item.name}}</cover-view>
+        </cover-view>
+    </video>
+</view>

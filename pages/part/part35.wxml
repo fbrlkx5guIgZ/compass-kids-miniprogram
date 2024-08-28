@@ -1,0 +1,26 @@
+<view class="part35">
+    <image class="part35-img" mode="widthFix" src="{{url_pre+part.pic}}" wx:if="{{part.pic}}"></image>
+    <block wx:for="{{part.description_p}}">
+        <text>{{item}}</text>
+        <span class="part35-selector-box">
+            <text space catchtap="part35answer" class="underline part35rightanswer" data-index="{{index+1}}" decode="{{true}}" wx:if="{{index<part.questions.length&&part.answer_arr[index]}}">{{part.answer_arr[index]}}</text>
+            <text space catchtap="part35answer" class="underline part35emptyanswer" data-index="{{index+1}}" decode="{{true}}" wx:elif="{{index<part.questions.length&&!part.answer_arr[index]}}">&nbsp;&nbsp;</text>
+            <span class="part35-selector" style="{{part35selector_position}}" wx:if="{{part35index==index+1}}">
+                <text catchtap="part35answerSel" data-answer="{{answer_item}}" data-score="{{part.questions[index].score}}" style="font-size:{{answer_item.length>15?80-(answer_item.length-15)*3:80}}%" wx:for="{{part.questions[index].answer_show}}" wx:for-index="part35answerId" wx:for-item="answer_item">{{answer_item}}</text>
+            </span>
+        </span>
+    </block>
+    <view class="reference_answer_box" wx:if="{{showreferenceans}}">
+        <text>参考答案：</text>
+        <text style="margin-right: 30rpx;" wx:for="{{part.questions}}">{{index+1}}. {{item.right_answer}}</text>
+    </view>
+    <view style="width:100%;height: 600rpx;"></view>
+</view>
+<image catchtap="part35audioController" class="part30-audio-controller {{part35IsListen?'part30-audio-controller-run':'part30-audio-controller-paused'}}" mode="widthFix" src="/static/music.png" wx:if="{{part.audio}}"></image>
+<view catchtap="part35Pre" class="prepart {{part_type==35?'show':'hide'}}">
+    <image mode="widthFix" src="/static/pre.png"></image>
+</view>
+<view catchtap="part35Next" class="nextpart {{part35OK?'show':'hide'}}">
+    <image mode="widthFix" src="/static/next2.png"></image>
+</view>
+

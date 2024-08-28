@@ -1,0 +1,14 @@
+<view class="examtimebox">
+    <view>{{item.time}}</view>
+</view>
+<view class="descriptionpic">
+    <image src="{{url_pre}}{{item.pic}}"></image>
+</view>
+<view class="answerbox">
+    <view class="{{item.right_answer==aid+1?'rightbox':''}}" wx:for="{{item.answers}}" wx:for-index="aid" wx:for-item="answer">
+        <text>{{aid+1}}. {{answer}}</text>
+        <image class="rightpic" src="/static/rightpic.png" wx:if="{{item.right_answer==answer}}"></image>
+        <image class="rightpic" src="/static/wrongpic.png" wx:else></image>
+    </view>
+</view>
+

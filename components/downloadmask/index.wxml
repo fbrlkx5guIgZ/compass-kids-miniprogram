@@ -1,0 +1,10 @@
+<!--components/downloadmask/index.wxml-->
+<view class="downloadmask" downloadProgress>
+    <view class="progressBox">
+        <image src="/static/lessonindex-footer.png" style="left: {{downloadProgress}}\%;"></image>
+        <view class="loadprogress"><progress  percent="{{downloadProgress}}" color="#ffda6b" stroke-width="20rpx" border-radius="5"/></view>
+    </view>
+    <view class="downloadText">
+        <text class="loadText">加载进度{{downloadProgress}}%……完成将自动开始……</text>
+    </view>
+</view>

@@ -1,0 +1,9 @@
+{
+    "backgroundTextStyle": "dark",
+
+    "enablePullDownRefresh": false,
+    "usingComponents": {
+        "recorder": "/components/recorder/index",
+        "downloadmask": "/components/downloadmask"
+    }
+}

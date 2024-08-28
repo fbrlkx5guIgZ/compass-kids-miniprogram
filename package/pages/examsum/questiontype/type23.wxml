@@ -1,0 +1,13 @@
+<view class="examtimebox">
+    <view>{{item.time}}</view>
+    <view class="audio-image">
+        <image hoverClass="none" src="{{audioStopSrc}}" wx:if="{{isListening&&touchid==listid+1}}"></image>
+        <image catchtap="onClickAudio" data-audiosrc="{{item.audio}}" data-touchid="{{listid+1}}" hoverClass="none" src="{{audioSrc}}" wx:else></image>
+    </view>
+</view>
+<view class="answerbox">
+    <view class="iconcomb" wx:for="{{item.right_answer}}" wx:for-index="aid" wx:for-item="answer">
+        <image class="answerpic" mode="widthFix" src="{{url_pre}}{{item.pic[answer-1]}}"></image>
+    </view>
+</view>
+

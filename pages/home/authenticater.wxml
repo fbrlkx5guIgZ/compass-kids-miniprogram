@@ -1,0 +1,13 @@
+<view class="container">
+    <view class="navimg-box">
+        <view class="navimg">
+            <image class="navimg-style" mode="widthFix" src="/static/logo.png"></image>
+        </view>
+    </view>
+    <view class="login-box">
+        <button bindgetuserinfo="authBindTap" class="login-button" openType="getUserInfo" style="position: relative; left: 1rpx; top: 0rpx"> 授权登录 </button>
+    </view>
+    <view bindtap="signupTab" class="signup-box">账号登录</view>
+    <view bindtap="cancelTab" class="signup-box" style="color: #999;background: #f1f1f1;text-decoration: none;">拒绝授权</view>
+</view>
+

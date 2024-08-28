@@ -1,0 +1,9 @@
+<view class="part16-image-box">
+    <image src="{{url_pre}}{{questions.pic}}"></image>
+</view>
+<view class="part16-option">
+    <view catchtap="selectOptionPart2" class="option-item {{myAnswer[0]==index+1?'selected':''}}" data-answer="{{item}}" data-id="{{index+1}}" data-rightanswer="{{questions.right_answer}}" data-score="{{questions.score}}" wx:for="{{questions.answer_show}}">{{item}}</view>
+</view>
+<view style="width:100%;height: 200rpx;"></view>
+<view class="mask" wx:if="{{one_question_over}}"></view>
+

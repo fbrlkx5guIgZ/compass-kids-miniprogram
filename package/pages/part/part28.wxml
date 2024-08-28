@@ -1,0 +1,27 @@
+<view class="part1-top">
+    <view class="part1-question-no">{{index_question}} / {{count_question}}</view>
+    <view class="part1-score">{{score}}<text>分</text>
+    </view>
+</view>
+<view bindtap="audioStart" class="part1-audio-btn" data-audio="{{questions[index_question-1].audio}}">
+    <image src="{{audioStopSrc}}" wx:if="{{isListening&&!isTip}}"></image>
+    <image src="{{audioSrc}}" wx:else></image>
+</view>
+<view class="part7-description">{{questions[index_question-1].description}}</view>
+<view class="part28-option">
+    <block wx:for="{{questions[index_question-1].letter}}">
+        <view class="option-item {{optionstyleWords_arr[index+1]}}" data-answer="{{index+1}}" data-answer_str="{{item}}" data-id="{{index+1}}" data-rightanswer="{{questions[index_question-1].right_answer}}" data-score="{{questions[index_question-1].score}}" wx:if="{{optionstyleWords_arr[index+1]=='green-words'}}">
+            <span>{{answer_no_arr[index]}}.</span>
+            <text>{{item}}</text>
+        </view>
+        <view catchtap="audioRepeat" class="option-item {{optionstyleWords_arr[index+1]}}" wx:elif="{{optionstyleWords_arr[index+1]=='red-words'}}">
+            <span>{{answer_no_arr[index]}}.</span>
+            <text>{{item}}</text>
+        </view>
+        <view bindtap="selectOptionPart23" class="option-item" data-answer="{{index+1}}" data-answer_str="{{item}}" data-id="{{index+1}}" data-rightanswer="{{questions[index_question-1].right_answer}}" data-score="{{questions[index_question-1].score}}" wx:else>
+            <span>{{answer_no_arr[index]}}.</span>
+            <text>{{item}}</text>
+        </view>
+    </block>
+</view>
+

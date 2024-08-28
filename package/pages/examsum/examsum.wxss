@@ -1,0 +1,188 @@
+.page {
+    
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.header,.page {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.header {
+    font-size: 25rpx;
+    margin-top: 2%;
+    padding: 20rpx;
+}
+
+.panel {
+    background: #f5f6f7;
+    padding: 20rpx 0;
+}
+
+.panel,.panel-full {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.panel-full {
+    
+    height: 1200rpx;
+}
+
+.footer-full image {
+    bottom: 0;
+    position: fixed;
+    width: 750rpx;
+}
+
+.footer {
+    background: url("https://api.example.com/huiben/material/exam-footer.png");
+    height: 360rpx;
+}
+
+.footer-txt {
+    font-size: 25rpx;
+    padding: 20rpx;
+}
+
+.examtimebox {
+    align-items: center;
+    color: #a0a0a0;
+    display: flex;
+    flex-direction: row;
+    font-size: 28rpx;
+    margin-left: 5%;
+}
+
+.audio-image {
+    border-radius: 40rpx;
+    margin-left: 60%;
+}
+
+.audio-image,.audio-image>image {
+    height: 80rpx;
+    width: 80rpx;
+}
+
+.answerbox {
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+
+.answerbox,.answerboxtext {
+    display: flex;
+    flex-direction: row;
+    font-size: 30rpx;
+    margin-top: 3%;
+    width: 100%;
+}
+
+.answerboxtext {
+    justify-content: center;
+}
+
+.answerpic {
+    border-radius: 20rpx;
+    width: 640rpx;
+}
+
+.smallanswerpic {
+    width: 120rpx;
+}
+
+.rightpic {
+    height: 60rpx;
+    width: 60rpx;
+}
+
+.description {
+    padding: 5%;
+}
+
+.descriptionpic {
+    text-align: center;
+}
+
+.descriptionpic>image {
+    height: 360rpx;
+    width: 360rpx;
+}
+
+.mksumcard {
+    top: 85%;
+}
+
+.mksumcard,.returnhp {
+    background: #f0f0f0;
+    border-radius: 50%;
+    font-size: 15rpx;
+    height: 100rpx;
+    left: 80%;
+    position: fixed;
+    width: 100rpx;
+}
+
+.returnhp {
+    top: 75%;
+}
+
+.mksumcard>image,.returnhp>image {
+    height: 80%;
+    margin: 10%;
+    width: 80%;
+}
+
+.iconcomb {
+    height: 100rpx;
+    width: 100rpx;
+}
+
+.iconcomb>image {
+    height: 100%;
+    width: 100%;
+}
+
+.toTop {
+    bottom: 30rpx;
+    box-shadow: 3px 3px 20px #2c9ef0;
+}
+
+.toShare,.toTop {
+    background: #fff;
+    border-radius: 50rpx;
+    position: fixed;
+    right: 8rpx;
+    text-align: center;
+    width: 100rpx;
+    z-index: 6;
+}
+
+.toShare {
+    bottom: 148rpx;
+    box-shadow: 3px 3px 20px #93d734;
+}
+
+.to-index-box,.toTop-image {
+    height: 100rpx;
+    width: 100rpx;
+}
+
+.to-index-box {
+    margin: 0 auto;
+}
+
+.to-index-image {
+    height: 50rpx;
+    padding: 10rpx;
+    width: 50rpx;
+}
+
+.to-index-txt {
+    color: silver;
+    font-size: 28rpx;
+    margin-top: -25rpx;
+}

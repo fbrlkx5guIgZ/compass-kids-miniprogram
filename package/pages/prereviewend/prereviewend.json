@@ -1,0 +1,10 @@
+{
+    "navigationBarTitleText": "学习报告",
+    
+    
+    "enablePullDownRefresh": false,
+    "usingComponents": {
+        "canvas-share": "/components/canvas-share/index",
+        "inte-notice": "/components/inte-notice/index"
+    }
+}

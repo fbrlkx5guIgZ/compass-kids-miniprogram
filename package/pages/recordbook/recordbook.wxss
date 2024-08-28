@@ -1,0 +1,742 @@
+page {
+    min-height: 100%;
+    background-color: snow;
+}
+
+.container,
+page {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+}
+
+.container {
+    margin: 0;
+    padding: 0;
+}
+
+.back-image {
+    background: url(https://api.example.com/huiben/material/record-end-back.jpg?v=7.0) no-repeat;
+    background-size: 100% 100%;
+    position: absolute;
+}
+
+.end-data {
+    position: absolute;
+    top: 50rpx;
+}
+
+.end-data .end-image {
+    height: 500rpx;
+    width: 625rpx;
+}
+
+.end-data .user-photo {
+    border: 4rpx solid #fff;
+    border-radius: 50%;
+    display: block;
+    height: 120rpx;
+    margin: 0 auto;
+    width: 120rpx;
+}
+
+.end-data .user-nickname {
+    font-size: 36rpx;
+}
+
+.end-data .end-tips,
+.end-data .user-nickname {
+    color: #6e7275;
+    display: block;
+    text-align: center;
+}
+
+.end-data .end-tips {
+    font-size: 30rpx;
+    margin-top: 10rpx;
+}
+
+.end-data .end-white-box {
+    background: #f5fafc;
+    border-radius: 30rpx;
+    box-shadow: 0rpx 15rpx 5rpx -5rpx #ccc;
+    margin: 80rpx auto;
+    padding-bottom: 30rpx;
+    padding-top: 110rpx;
+    position: relative;
+    width: 690rpx;
+}
+
+.end-data .end-star-image {
+    display: block;
+    height: 134rpx;
+    left: 114rpx;
+    margin: 0 auto;
+    position: absolute;
+    top: -67rpx;
+    width: 462rpx;
+}
+
+.end-data .end-word-image {
+    display: block;
+    height: 134rpx;
+    margin: 100rpx auto 0;
+    width: 462rpx;
+}
+
+.end-data .end-score {
+    color: #ff5b5c;
+    display: block;
+    font-size: 80rpx;
+    text-align: center;
+}
+
+.end-data .end-percent {
+    color: #707070;
+    display: block;
+    font-size: 30rpx;
+    margin: 40rpx 0;
+    text-align: center;
+}
+
+.end-data .book-info {
+    align-items: center;
+    display: flex;
+    margin: 30rpx auto 30rpx 50rpx;
+    width: 640rpx;
+}
+
+.end-data .book-info .book-rcover {
+    height: 233rpx;
+    width: 233rpx;
+}
+
+.end-data .book-info .book-words {
+    color: #707070;
+    font-size: 28rpx;
+    line-height: 2.5;
+    margin-left: 30rpx;
+}
+
+.end-data .book-info .book-words text {
+    display: block;
+}
+
+.top {
+    width: 100%;
+}
+
+.top .title {
+    font-family: "italic 2em Georgia, serif";
+    font-size: 40rpx;
+    margin-top: 10rpx;
+    text-align: center;
+    width: 100%;
+}
+
+.manual-auto {
+    background: #07d;
+    border: 1rpx solid #07d;
+    border-radius: 50rpx;
+    height: 52rpx;
+    position: absolute;
+    right: 12rpx;
+    top: 10rpx;
+    width: 52rpx;
+}
+
+.manual-auto image {
+    display: inline-block;
+    height: 98%;
+    width: 98%;
+}
+
+.pagenumber {
+    background: #ccc;
+    border: 1rpx solid #ccc;
+    border-radius: 30rpx;
+    color: #333;
+    font-size: 30rpx;
+    margin: 0 auto;
+    opacity: .5;
+    padding: 5rpx;
+    /* position: fixed; */
+    right: 150rpx;
+    text-align: center;
+    top: 400rpx;
+    /* width: 10%; */
+    z-index: 3;
+}
+
+.tip {
+    /* background: #ccc; */
+    /* border: 1rpx solid #ccc; */
+    border-radius: 30rpx;
+    color: #333;
+    font-size: 30rpx;
+    margin: 0 auto;
+    opacity: .5;
+    padding: 5rpx;
+    /* position: fixed; */
+    right: 150rpx;
+    text-align: center;
+    top: 400rpx;
+    /* width: 10%; */
+    z-index: 3;
+}
+
+.pageShow {
+    /* margin-top: 10rpx; */
+    position: relative;
+    width: 100%;
+    flex: 1;
+}
+
+.contentShow {
+    /* margin-top: 20rpx; */
+    width: 100%;
+
+}
+
+.pagetext {
+    box-sizing: border-box;
+    font-family: "italic 2em Georgia, serif";
+    font-size: 40rpx;
+    /* height: 450 rpx; */
+    margin: 30rpx 0;
+    overflow-y: auto;
+    /* padding: 0 20rpx; */
+    width: 90%;
+}
+
+.middle {
+    text-align: center;
+}
+
+.left-side {
+    padding-left: 50rpx;
+    text-align: left;
+}
+
+.banner {
+    height: 100%;
+    width: 100%;
+    z-index: 1;
+}
+
+.slide-image {
+    border-radius: 10rpx;
+    display: block;
+    width: 450rpx;
+    /* margin: 40rpx; */
+}
+
+.swiper-item-class {
+    flex-direction: column;
+    justify-content: top;
+    margin: 0 auto;
+}
+
+.swiper-item-class {
+    align-items: center;
+    display: flex;
+}
+
+.btns {
+    justify-content: space-around;
+    /* position: fixed; */
+    width: 100%;
+    z-index: 999;
+    align-items: center;
+    display: flex;
+}
+
+.btns-release {
+    position: absolute;
+    top: 778rpx;
+    z-index: 9;
+}
+
+.btns .btnstop {
+    background: #07d;
+    border-radius: 45rpx;
+    color: #fff;
+    display: inline-block;
+    font-size: 40rpx;
+    height: 90rpx;
+    position: relative;
+    text-align: center;
+    /* top: 5rpx; */
+    width: 200rpx;
+}
+
+.btnstop image {
+    display: inline-block;
+    height: 52rpx;
+    margin-right: 20rpx;
+    position: relative;
+    top: 14rpx;
+    width: 52rpx;
+}
+
+.gray {
+    background: #666;
+}
+
+.blue {
+    background: #07d;
+}
+
+.green {
+    background: #95dd0f;
+    color: #48720e;
+}
+
+.btnrecord {
+    display: flex;
+    /* align-items: center; */
+}
+
+.btnrecord>image {
+    border-radius: 50%;
+    height: 35rpx;
+    padding: 40rpx;
+    /* top: 18rpx; */
+    width: 35rpx;
+}
+
+.btns .btnplayback {
+    background: #07d;
+    border-radius: 45rpx;
+    color: #fff;
+    font-size: 40rpx;
+    height: 90rpx;
+    line-height: 2;
+    text-align: center;
+    top: 5rpx;
+    width: 200rpx;
+}
+
+.btns .btnplayback .vip-tips-image {
+    height: 96rpx;
+    left: -10rpx;
+    margin: 0;
+    position: absolute;
+    top: -90rpx;
+    width: 198rpx;
+}
+
+.btns .btnplayback .score-start-image {
+    height: 48.2rpx;
+    margin: 0;
+    position: absolute;
+    right: 20rpx;
+    top: -50rpx;
+    width: 150rpx;
+}
+
+.btnplayback image {
+    display: inline-block;
+    height: 52rpx;
+    margin-right: 20rpx;
+    position: relative;
+    top: 14rpx;
+    width: 52rpx;
+}
+
+.vertical {
+    height: 740rpx;
+    margin: 0 auto;
+    width: 90%;
+}
+
+.vertical image {
+    height: 740rpx;
+    width: 100%;
+}
+
+.transverse {
+    height: 300rpx;
+    margin: 0 auto;
+    width: 90%;
+}
+
+.transverse image {
+    height: 300rpx;
+    width: 100%;
+}
+
+.end-top {
+    background: #07d;
+    border: 1rpx solid #07d;
+    border-radius: 50rpx;
+    color: #fff;
+    font-size: 30rpx;
+    height: 80rpx;
+    left: 30%;
+    margin: 20rpx;
+    padding: 10rpx;
+    position: relative;
+    top: 4rpx;
+    width: 220rpx;
+}
+
+.end-text {
+    font-size: 100rpx;
+    opacity: 0;
+}
+
+.end-content {
+    position: absolute;
+    top: 150rpx;
+    width: 100%;
+}
+
+.end-content image {
+    display: block;
+    margin: 0 auto;
+    width: 70%;
+}
+
+.end-text-2 {
+    color: #07d;
+    font-family: Verdana;
+    font-size: 100rpx;
+    text-align: center;
+}
+
+.end-top-text {
+    display: inline-block;
+    line-height: 1.3;
+    margin-left: 12rpx;
+    width: 60%;
+}
+
+.end-top-icon {
+    background: #6cc;
+    border: 1px solid #6cc;
+    border-radius: 50rpx;
+    bottom: 20rpx;
+    color: #666;
+    display: inline-block;
+    font-weight: 700;
+    height: 60rpx;
+    line-height: 60rpx;
+    margin-left: 10rpx;
+    position: relative;
+    text-align: center;
+    width: 60rpx;
+}
+
+.end-bottom {
+    bottom: 20rpx;
+    margin-top: 120rpx;
+    position: fixed;
+    width: 100%;
+}
+
+.end-bottom .release {
+    background: gold;
+    border: 1rpx solid gold;
+    border-radius: 40rpx;
+    color: #8b4726;
+    font-size: 40rpx;
+    font-weight: 700;
+    height: 100rpx;
+    line-height: 2;
+    padding: 8rpx;
+    width: 40%;
+}
+
+.release::after {
+    border: 0;
+}
+
+.record-style {
+    bottom: 100rpx;
+    height: 100rpx;
+    left: 60%;
+    position: fixed;
+    width: 50%;
+    z-index: 999;
+}
+
+.record-style image {
+    display: block;
+    height: 100rpx;
+    margin: 0 auto;
+    width: 100rpx;
+}
+
+.share {
+    background: #fff;
+    display: inline-block;
+    line-height: 1;
+    text-align: center;
+    width: 30%;
+}
+
+.share::after {
+    border: 0;
+}
+
+.share image {
+    display: inline-block;
+    height: 100rpx;
+    left: 30rpx;
+    position: relative;
+    top: 10rpx;
+    width: 100rpx;
+}
+
+.back {
+    background: #000;
+    opacity: .5;
+    width: 100%;
+    z-index: 9999;
+}
+
+.back,
+.listen-golds {
+    height: 100%;
+    position: absolute;
+    top: 0;
+}
+
+.listen-golds {
+    width: 750rpx;
+}
+
+.share-box {
+    background: #fff;
+    border-radius: 20rpx;
+    left: 10%;
+    padding: 10rpx;
+    position: absolute;
+    top: 240rpx;
+    width: 80%;
+    z-index: 4;
+}
+
+.share-box text {
+    color: #666;
+    display: block;
+    font-weight: 700;
+    margin: 8px 16px;
+}
+
+.share-box button {
+    background: #f03;
+    color: #fff;
+    margin-bottom: 20rpx;
+    margin-left: 5%;
+    width: 90%;
+}
+
+.notifytext {
+    font-size: 30rpx;
+}
+
+.btnrecord-word {
+    color: #999;
+    display: block;
+    font-size: 24rpx;
+    line-height: 1;
+    text-align: center;
+}
+
+.btns .recordingbg {
+    background: #62c5f1;
+}
+
+.back-transparent {
+    height: 100%;
+    position: absolute;
+    top: 0;
+    width: 750rpx;
+    z-index: 998;
+}
+
+.bubble {
+    background: #fff;
+    border: 4rpx solid #ffdb5b;
+    border-radius: 22rpx;
+    color: #ffdb5b;
+    display: none;
+    font-size: 20rpx;
+    left: 290rpx;
+    padding: 6rpx;
+    position: absolute;
+    text-align: center;
+    top: -60rpx;
+    width: 110rpx;
+}
+
+.bubble::before {
+    border-left: 8rpx solid transparent;
+    border-radius: 4rpx;
+    border-right: 8rpx solid transparent;
+    border-top: 18rpx solid #ffdb5b;
+    left: 52rpx;
+}
+
+.bubble::after,
+.bubble::before {
+    content: "";
+    height: 0;
+    position: absolute;
+    top: 100%;
+    width: 0;
+}
+
+.bubble::after {
+    border-left: 6rpx solid transparent;
+    border-right: 6rpx solid transparent;
+    border-top: 14rpx solid #fff;
+    left: 54rpx;
+}
+
+.lesson-book-return-box {
+    margin: 0 auto;
+    position: relative;
+    top: 0;
+    width: 98%;
+    z-index: 2;
+}
+
+.lesson-book-return {
+    background: #07d;
+    border-radius: 40rpx;
+    color: #fff;
+    font-size: 40rpx;
+    height: 90rpx;
+    line-height: 90rpx;
+    margin: 10rpx auto;
+    text-align: center;
+    width: 279.2rpx;
+}
+
+.hide {
+    opacity: 0;
+}
+
+.score-box {
+    left: 173rpx;
+    position: absolute;
+    top: 300rpx;
+    z-index: 99999;
+}
+
+.score-inner-box {
+    position: relative;
+}
+
+.score-inner-box image {
+    height: 414rpx;
+    width: 404rpx;
+}
+
+.score-inner-box .score {
+    color: #a87c00;
+    left: 77rpx;
+    top: 230rpx;
+    width: 250rpx;
+}
+
+.score-inner-box .score,
+.score-inner-box .tips_word {
+    display: block;
+    font-size: 40rpx;
+    position: absolute;
+    text-align: center;
+}
+
+.score-inner-box .tips_word {
+    bottom: 90rpx;
+    color: #fff;
+    font-weight: 500;
+    left: 60rpx;
+    width: 284rpx;
+}
+
+.downloadmask {
+
+    height: 100%;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 9999;
+}
+
+.progressBox {
+    top: 10%;
+}
+
+.loadImg,
+.progressBox {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.loadImg {
+    border-radius: 400rpx;
+    height: 300rpx;
+    width: 300rpx;
+}
+
+.downloadText {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    font-size: 24rpx;
+    height: 40px;
+    justify-content: space-around;
+    position: relative;
+    top: 15%;
+}
+
+.loadprogress {
+    width: 650rpx;
+}
+
+.next-btn-group {
+    background: #e0e0e0;
+    /* bottom: 0; */
+    display: flex;
+    height: 80rpx;
+    left: 0;
+    /* position: fixed; */
+    width: 100%;
+    z-index: 999;
+}
+
+.nextcanselect {
+    background: gold !important;
+}
+
+.next-btn-confirm {
+    color: #fff;
+    font-size: 30rpx;
+    height: 100%;
+    line-height: 80rpx;
+    text-align: center;
+    width: 100%;
+}
+
+.iphonex_btns_bottom {
+    bottom: 148rpx;
+}
+
+.iphonex_record_style {
+    bottom: 168rpx;
+}
+
+.score-box_star {
+    bottom: 45%;
+    left: 33%;
+    position: absolute;
+    width: 140rpx !important;
+}

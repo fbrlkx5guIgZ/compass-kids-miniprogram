@@ -1,0 +1,15 @@
+<video autoplay="{{true}}" bindtimeupdate="progresschange" controls="{{false}}" id="partvideo" showFullscreenBtn="{{false}}" showPlayBtn="{{false}}" showProgress="{{false}}" src="https://resources.example.com/L5-27-yuxishipin.mp4"></video>
+<view class="video-progress-box">
+    <view class="video-btn-play">
+        <image catchtap="videoPlay" mode="widthFix" src="/static/videopart-play.png" wx:if="{{!isplayvideopart}}"></image>
+        <image catchtap="videoPause" mode="widthFix" src="/static/videopart-pause.png" wx:else></image>
+    </view>
+    <view class="video-progress-out">
+        <view class="video-progress-in" style="width:{{videoprogresswidth+changeprcent}}\%;"></view>
+        <view bindtouchcancel="progresstouchcancel" bindtouchend="progresstouchend" bindtouchmove="dragprogress" bindtouchstart="progresstouchstart" class="video-progress-slider" style="left:{{videoprogresswidth+changeprcent}}\%"></view>
+    </view>
+    <view class="video-btn-full">
+        <image catchtap="videoFullscreen" mode="widthFix" src="/static/videopart-full.png"></image>
+    </view>
+</view>
+

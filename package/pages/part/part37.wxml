@@ -1,0 +1,14 @@
+<image class="part37-img" mode="widthFix" src="{{questions[index_question-1].pic_show[0]}}"></image>
+<view bindtap="audioStart" class="part1-audio-btn" data-audio="{{questions[index_question-1].audio}}">
+    <image src="{{audioStopSrc}}" wx:if="{{isListening&&!isTip}}"></image>
+    <image src="{{audioSrc}}" wx:else></image>
+</view>
+<view class="part37-desc">
+    <text>{{questions[index_question-1].description}}</text>
+</view>
+<view class="btns {{isIphonex?'iphonex_btns_bottom':''}} ">
+    <view catchtap="recordController" class="btnrecord ">
+        <image class="{{isListening?'gray':'blue'}} {{recording?'recordingbg':''}}" src="{{btnrecordsrc}}"></image>
+    </view>
+</view>
+

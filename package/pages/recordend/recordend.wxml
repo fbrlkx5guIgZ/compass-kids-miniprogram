@@ -1,0 +1,21 @@
+<view class="container">
+    <navigator appId="wx4f54040a682ffda4" class="top" extraData="" openType="navigate" path="/pages/course/tykcourse/tykcourse" target="miniProgram" version="release">
+        <image class="tutor-image" src="{{tutorImage}}"></image>
+    </navigator>
+    <view class="middle">
+        <view class="white-box">
+            <image class="tutor-photo" src="{{user_info.photo}}"></image>
+            <navigator appId="wx4f54040a682ffda4" class="book-cover-box" extraData="" openType="navigate" path="/pages/showopus/showopus?opusid={{opus_info.id}}" target="miniProgram" version="release">
+                <image class="book-cover" src="{{opus_info.rcover}}"></image>
+                <image class="listen-icon" data-opusid="{{opus_info.id}}" src="{{listenIcon}}"></image>
+            </navigator>
+            <view class="score {{wordscolor}}" wx:if="{{user_power&2&&score!=null}}">{{score}}分</view>
+            <view catchtap="shareIframeShow" class="share-button">炫耀一下</view>
+        </view>
+    </view>
+    <view catchtap="closeIframe" class="back" wx:if="{{isshareIframeShow||isGold}}"></view>
+    <view class="" wx:if="{{isshareIframeShow}}">
+        <!-- <include src="/pages/shareiframe/shareiframe.wxml"></include> -->
+    </view>
+</view>
+
