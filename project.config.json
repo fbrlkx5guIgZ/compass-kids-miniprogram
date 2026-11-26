@@ -1,5 +1,5 @@
 {
-    "appid": "touristappid",
+    "appid": "wxa640c17dc201ab63",
     "projectname": "Compass Kids",
     "compileType": "miniprogram",
     "libVersion": "2.25.4",
@@ -20,7 +20,19 @@
             "ignore": [],
             "disablePlugins": [],
             "outputPath": ""
-        }
+        },
+        "compileWorklet": false,
+        "uglifyFileName": false,
+        "uploadWithSourceMap": true,
+        "packNpmManually": false,
+        "minifyWXSS": true,
+        "minifyWXML": true,
+        "localPlugins": false,
+        "disableUseStrict": false,
+        "useCompilerPlugins": false,
+        "condition": false,
+        "swc": false,
+        "disableSWC": true
     },
     "condition": {
         "miniprogram": {
@@ -38,5 +50,6 @@
     "editorSetting": {
         "tabIndent": "insertSpaces",
         "tabSize": 4
-    }
+    },
+    "simulatorPluginLibVersion": {}
 }
