@@ -1,0 +1,174 @@
+<official-account></official-account>
+<view class="container" wx:if="{{showPage}}">
+    <view class="top_4" wx:if="{{book_info.type==4}}">
+        <block wx:for="{{book_source}}">
+            <view class="tbook-img">
+                <image class="dialogbox-faceimg" src="{{user_img}}"></image>
+                <image class="slide-image" mode="widthFix" src="{{item.pageimg}}"></image>
+            </view>
+            <view class="dialogbox">
+                <view class="dialogbox-info">
+                    <image class="dialogbox-faceimg" src="{{user_img}}"></image>
+                    <view catchtap="audioController" class="dialogbox-audio dialog-left" data-index="{{index}}" data-url="{{item.pageaudio_original}}">
+                        <image class="dialogbox-audio-img" src="{{item.btnstopsrc}}"></image>
+                    </view>
+                </view>
+                <view class="dialogbox-info flex-right">
+                    <view catchtap="playbackController" class="dialogbox-audio dialog-right" data-index="{{index}}" data-url="{{item.pageaudio}}">
+                        <image class="dialogbox-audio-img margin-" src="{{item.btnplaybacksrc}}"></image>
+                    </view>
+                    <image class="dialogbox-faceimg" src="{{user_info.photo}}"></image>
+                </view>
+            </view>
+        </block>
+    </view>
+    <view class="top" wx:if="{{book_info.type!=4}}">
+        <scroll-view scrollY style="height:760rpx;">
+            <swiper circular autoplay="{{audioplay}}" bindchange="swiperChange" class="swiper-style" current="{{current}}" duration="1000" interval="1000">
+                <swiper-item wx:for="{{book_source}}">
+                    <view catchtap="startOrEnd" class="page-img-box">
+                        <image class="page-img" mode="aspectFit" src="{{item.pageimg}}"></image>
+                        <view class="image-back"></view>
+                    </view>
+                </swiper-item>
+            </swiper>
+            <view class="view-num">
+                <image src="{{viewImage}}"></image>
+                <text>&nbsp;{{opus_info.views}}</text>
+            </view>
+            <text class="page-text {{current_text_length<34?'side-center':'side-left'}}">{{current_text}}</text>
+            <view catchtap="startOrEnd" class="start-end" wx:if="{{isShowController}}">
+                <image src="{{audioImage}}"></image>
+            </view>
+            <view class="slider-box">
+                <view class="now">{{current+1}}</view>
+                <slider disabled activeColor="#2c9ef0" backgroundColor="rgba(200,200,200,0.5)" blockColor="#2c9ef0" blockSize="20" class="progress-bar" max="100" min="0" value="{{current_percent}}"></slider>
+                <view class="end">{{book_source.length}}</view>
+            </view>
+        </scroll-view>
+    </view>
+    <view class="middle">
+        <view class="user-info">
+            <image class="user-photo" data-userid="{{user_info.id}}" src="{{user_info.photo}}"></image>
+            <view class="user-right">
+                <text class="user-nickname">{{user_info.nickname}}</text>
+                <view class="flower-view">
+                    <view class="flower-num">
+                        <text decode class="score-show" wx:if="{{opus_info.score!=null&&opus_info.score!=0}}">{{opus_info.score}}分&nbsp;&nbsp;</text>
+                        <image src="{{flowerImage}}"></image>
+                        <text>{{opus_info.likes}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="flower">
+            <view class="title-button-box">
+                <text class="title">红花榜</text>
+                <text catchtap="jumpFlowerList" class="all" wx:if="{{flower_list.length>5}}">完整榜单</text>
+                <view catchtap="sendOut" class="button">送花</view>
+            </view>
+            <view class="flower-list">
+                <view class="flower-item" wx:for="{{empty_flower_list}}">
+                    <block wx:if="{{item.count==undefined||item.count==''}}">
+                        <image class="user-photo" src="{{item.photo}}"></image>
+                        <text>{{item.text}}</text>
+                    </block>
+                    <block wx:else>
+                        <image class="user-photo" data-userid="{{item.id}}" src="{{item.photo}}"></image>
+                        <text>{{item.count}}朵</text>
+                    </block>
+                    <image class="crown" src="{{item.crown}}"></image>
+                </view>
+            </view>
+        </view>
+        <view class="comment">
+            <text class="title">评论 {{comment_list.length}}</text>
+            <view class="comment-list">
+                <block wx:if="{{comment_list.length>0}}">
+                    <view class="comment-item" wx:for="{{comment_list}}">
+                        <view bindtouchend="commentMoveEnd" bindtouchmove="commentMove" bindtouchstart="commentMoveStart" class="comment-info" data-index="{{index}}" style="{{item.txtStyle}}" wx:if="{{cur_userid==user_info.id}}">
+                            <image catchtap="jumpOtherOpus" class="photo" data-userid="{{item.userid}}" src="{{item.photo}}"></image>
+                            <view class="right">
+                                <view class="nickname-time">
+                                    <text class="nickname">{{item.nickname}}</text>
+                                    <text class="time">{{item.creattime_str}}</text>
+                                </view>
+                                <text class="content">{{item.content}}</text>
+                            </view>
+                        </view>
+                        <view class="comment-info" wx:else>
+                            <image catchtap="jumpOtherOpus" class="photo" data-userid="{{item.userid}}" src="{{item.photo}}"></image>
+                            <view class="right">
+                                <view class="nickname-time">
+                                    <text class="nickname">{{item.nickname}}</text>
+                                    <text class="time">{{item.creattime_str}}</text>
+                                </view>
+                                <text class="content">{{item.content}}</text>
+                            </view>
+                        </view>
+                        <view catchtap="deleteComment" class="delete-button" data-id="{{item.id}}">删除</view>
+                    </view>
+                </block>
+                <view catchtap="commentShow" class="comment-empty" wx:else>
+                    <image src="{{commentEmptyImage}}"></image>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="bottom {{isIphonex?'iphonex_bottom':''}}" wx:if="{{!isCommentShow}}">
+        <view>
+            <image class="bottom-logo" mode="widthFix" src="/static/logo-row.png"></image>
+        </view>
+        <view catchtap="commentShow" class="bottom-comment" wx:if="{{cur_userid}}">
+            <text>评论</text>
+        </view>
+        <view catchtap="bookUserPower" class="bottom-comment" data-id="{{opus_info.bookid}}" wx:else>
+            <text>报名体验</text>
+        </view>
+    </view>
+    <view class="give-flower" wx:if="{{giveFlowerAction}}">
+        <view class="top">
+            <view class="gold-num">
+                <image src="{{glodImage}}"></image>
+                <text decode space>&nbsp;&nbsp;余额&nbsp;{{user_info_cur.readgc}}</text>
+            </view>
+            <view catchtap="closeGiveGift" class="give-flower-close">×</view>
+        </view>
+        <view class="give-flowe-middle">
+            <view class="gift-list">
+                <view catchtap="giftChange" class="gift-item {{item.active?'active':''}}" data-id="{{index}}" wx:for="{{giftList}}">
+                    <image class="gift-image" src="{{item.image}}"></image>
+                    <view class="gold-num">
+                        <text>{{item.value}}朵&nbsp;</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="give-flower-bottom">
+            <text class="tips">{{giftList[cur_gift_id].text}}</text>
+            <view catchtap="sendOut" class="give-button">送出</view>
+        </view>
+    </view>
+    <view class="comment-box" wx:if="{{isCommentShow}}">
+        <input focus bindconfirm="commentSuccess" cursorSpacing="10" placeholder="觉得我的配音怎么样"></input>
+    </view>
+</view>
+<view class="big-flower" wx:if="{{giveFlowerSuccess}}">
+    <view class="flowe-box">
+        <image class="cur-gift-image-back" src="{{cur_gift_image_back}}"></image>
+        <image class="cur-gift-image" src="{{cur_gift_image}}"></image>
+    </view>
+    <view catchtap="closeIframe" class="give-know">我知道了</view>
+</view>
+<view catchtap="closeIframe" class="back" wx:if="{{giveFlowerSuccess||isCommentShow||isshareIframeShow}}"></view>
+<view class="to-index-box" openType="share">
+    <button class="button-share" openType="share"></button>
+    <image class="to-index-image" src="{{toIndexImage}}"></image>
+    <view class="to-index-txt">分享</view>
+</view>
+<view class="frame-box" wx:if="{{noPower&&(beVip||beStu)}}">
+    <include src="/pages/powertips/powertips.wxml"></include>
+</view>
+<view class="" wx:if="{{isshareIframeShow}}">
+    <!-- <include src="/pages/shareiframe/shareiframe.wxml"></include> -->
+</view>

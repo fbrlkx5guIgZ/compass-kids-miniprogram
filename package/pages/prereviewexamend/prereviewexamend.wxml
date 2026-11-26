@@ -1,0 +1,27 @@
+<view class="container paved">
+    <view class="white-box">
+        <view class="imgLabel">
+            <image mode="widthFix" src="{{imgLabel}}" wx:if="{{thisPartInfo.type==2}}"></image>
+            <image mode="widthFix" src="{{excellentUrl}}" wx:else></image>
+        </view>
+        <view class="headphoto">
+            <image class="headphoto-image" mode="aspectFill" src="{{headphoto}}"></image>
+        </view>
+        <view class="tips-text">
+            <text class="nickname">{{nickname}}</text>
+            <text class="tips {{wordscolor}}" wx:if="{{(thisPartInfo.type==2||thisPartInfo.type==4)&&score>=80}}">得分{{score}}</text>
+            <text class="tips green" wx:else>已完成</text>
+        </view>
+        <view class="trophy">
+            <image bindload="imageLoad" src="{{trophy_img}}" wx:if="{{thisPartInfo.type==2}}"></image>
+            <image bindload="imageLoad" src="{{trophy_success}}" wx:else></image>
+        </view>
+        <view class="score-show {{wordscolor}}">
+            <text class="words">得分</text>
+            <text class="score">{{score}}</text>
+        </view>
+        <view bindtap="goToNextPart" class="next-part-btn" wx:if="{{wordscolor!='red'||thisPartInfo.type==4}}">下一关</view>
+        <view catchtap="againPart" class="part-again">重新闯关</view>
+    </view>
+    <view class="btn-group"></view>
+</view>

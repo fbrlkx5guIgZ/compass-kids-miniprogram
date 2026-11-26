@@ -1,0 +1,112 @@
+page {
+    background: url(https://www.compass-kids.com/huiben/material/record-end-back.jpg?v=7.0) no-repeat;
+    background-size: 100% auto;
+}
+
+.container {
+    background: transparent;
+    margin: 0;
+    padding: 0;
+}
+
+.top {
+    position: relative;
+    width: 100%;
+}
+
+.top .tutor-image {
+    height: 159rpx;
+    left: 500rpx;
+    position: relative;
+    width: 251rpx;
+}
+
+.middle {
+    margin-bottom: 80rpx;
+    margin-top: 40rpx;
+    width: 100%;
+}
+
+.white-box {
+    background: #fff;
+    border-radius: 30rpx;
+    margin: 0 auto;
+    padding-bottom: 20rpx;
+    position: relative;
+    width: 550rpx;
+}
+
+.white-box .tutor-photo {
+    border: 2rpx solid #35747d;
+    border-radius: 76rpx;
+    height: 150rpx;
+    left: 200rpx;
+    position: absolute;
+    top: -110rpx;
+    width: 150rpx;
+    z-index: 2;
+}
+
+.book-cover-box {
+    border-bottom: 1rpx solid #e5e5e5;
+    margin: 0 auto;
+    padding: 80rpx 0 30rpx;
+    position: relative;
+    width: 540rpx;
+}
+
+.book-cover-box .book-cover {
+    border: 0.2rpx solid #bbb;
+    border-radius: 40rpx;
+    box-shadow: 5rpx 5rpx 10rpx 5rpx #f3f3f3;
+    display: block;
+    height: 340rpx;
+    margin: 0 auto;
+    width: 340rpx;
+}
+
+.book-cover-box .listen-icon {
+    border: 4rpx solid #fff;
+    border-radius: 50%;
+    height: 80rpx;
+    left: 230rpx;
+    position: absolute;
+    top: 203rpx;
+    width: 80rpx;
+}
+
+.score {
+    font-size: 50rpx;
+    margin-top: 10rpx;
+    text-align: center;
+}
+
+.green {
+    color: #09cd32;
+}
+
+.red {
+    color: #f33;
+}
+
+.share-button {
+    background: #fe6601;
+    border-radius: 44rpx;
+    color: #fff;
+    font-size: 36rpx;
+    margin: 40rpx auto;
+    padding: 20rpx 0;
+    text-align: center;
+    width: 400rpx;
+}
+
+.gold-image-box {
+    position: fixed;
+    top: 300rpx;
+    z-index: 1000;
+}
+
+.gold-image-box image {
+    height: 250rpx;
+    width: 500rpx;
+}

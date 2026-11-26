@@ -1,0 +1,15 @@
+/* components/recorder/index.wxss */
+
+.serac_img {
+    display: flex;
+    align-items: center;
+}
+
+.serac_img>image {
+    border-radius: 50%;
+    height: 35rpx;
+    padding: 40rpx;
+    /* top: 18rpx; */
+    width: 35rpx;
+    background-color: #07d;
+}

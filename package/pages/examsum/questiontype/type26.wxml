@@ -1,0 +1,10 @@
+<view class="examtimebox">
+    <view>{{item.time}}</view>
+</view>
+<view class="description">{{item.description}}</view>
+<view style="margin-left:5%;">正确答案：</view>
+<view class="answerbox">
+    <view wx:for="{{item.right_answer}}" wx:for-index="aid" wx:for-item="answer">
+        <view> {{aid+1}}. {{item.letter[answer-1]||answer}}</view>
+    </view>
+</view>

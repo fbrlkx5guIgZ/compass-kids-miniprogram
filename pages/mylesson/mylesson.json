@@ -1,0 +1,7 @@
+{
+    "enablePullDownRefresh": true,
+    "navigationBarTitleText": "闯关训练",
+    "usingComponents": {
+        "calendar": "/components/v2/index"
+    }
+}

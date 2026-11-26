@@ -1,0 +1,36 @@
+<view class="part1-top">
+    <view class="part1-question-no">{{index_question}} / {{count_question}}</view>
+    <view class="part1-score">{{score}}<text>分</text>
+    </view>
+</view>
+<view bindtap="audioStart" class="part1-audio-btn" data-audio="{{questions[index_question-1].audio}}" wx:if="{{questions[index_question-1].audio}}">
+    <image src="{{audioStopSrc}}" wx:if="{{isListening&&!isTip}}"></image>
+    <image src="{{audioSrc}}" wx:else></image>
+</view>
+<view class="part29-image-box" wx:if="{{questions[index_question-1].pic}}">
+    <image catchtap="part29ImgPreview" data-url="{{url_pre+questions[index_question-1].pic}}" src="{{url_pre+questions[index_question-1].pic}}"></image>
+</view>
+<view class="part7-description" wx:if="{{questions[index_question-1].description}}">
+    <block wx:if="{{confirmDesStrArr.length>0}}">
+        <block wx:for="{{confirmDesStrArr}}">
+            <text space class="underline" decode="{{true}}" wx:if="{{item.underline==1&&!item.answer}}">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</text>
+            <text space class="underline" decode="{{true}}" wx:if="{{item.underline==1&&item.answer}}">{{item.answer}}</text>
+            <text wx:elif="{{item.underline!=1}}">{{item}}</text>
+        </block>
+    </block>
+</view>
+<view class="part23-answer-box" wx:else>
+    <text class="part24-answer-item" decode="{{true}}" wx:for="{{confirmStrArr}}">&nbsp;{{item}}&nbsp;</text>
+    <text class="part24-answer-item" decode="{{true}}" style="width:130rpx;" wx:for="{{right_answer_show}}">&nbsp;</text>
+</view>
+<view class="part23-answer-option">
+    <block wx:for="{{questions[index_question-1].letter}}">
+        <view catchtap="selectOptionPart23" class="part24-option-item {{optionstyleWords_arr[index+1]}}" data-answer="{{index+1}}" data-answer_str="{{item}}" data-id="{{index+1}}" data-score="{{questions[index_question-1].score}}" wx:if="{{clickanswer==index+1&&optionstyleWords!='red-words'}}">{{item}}</view>
+        <block wx:elif="{{optionstyleWords_arr[index+1]=='red-words'}}">
+            <view catchtap="audioRepeat" class="part24-option-item {{optionstyleWords_arr[index+1]}}" wx:if="{{!isWrong}}">{{item}}</view>
+            <view class="part24-option-item {{optionstyleWords_arr[index+1]}}" wx:else>{{item}}</view>
+        </block>
+        <view catchtap="selectOptionPart23" class="part24-option-item" data-answer="{{index+1}}" data-answer_str="{{item}}" data-id="{{index+1}}" data-score="{{questions[index_question-1].score}}" wx:else>{{item}}</view>
+    </block>
+</view>
+<view class="mask" wx:if="{{isTip&&one_question_over}}"></view>

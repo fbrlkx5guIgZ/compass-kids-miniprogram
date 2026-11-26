@@ -1,0 +1,11 @@
+<view class="part14-option-box">
+    <view catchtap="selectOptionPart14" class="part14-option {{item.status==1?'show':'hide'}}" data-answer="{{questions.answer_show[index].con}}" data-id="{{index+1}}" wx:for="{{questions.answer_show}}">{{item.con}}</view>
+</view>
+<view catchtap="deleteOptionPart14" class="part14-answer-box" wx:if="{{part14answerArr.length>0}}" wx:for="{{part14answerArr}}">
+    <text>{{item}}</text>
+</view>
+<view class="part14-answer-box" wx:if="{{part14answerArr.length==0}}">
+    <text></text>
+</view>
+<view style="width:100%;height: 200rpx;"></view>
+<view class="mask" wx:if="{{one_question_over}}"></view>

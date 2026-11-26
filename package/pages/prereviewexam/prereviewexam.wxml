@@ -1,0 +1,20 @@
+<view class="container" wx:if="{{downloadFinish}}">
+    <include src="../part/part25.wxml" wx:if="{{part_type==25}}"></include>
+    <include src="../part/part26.wxml" wx:elif="{{part_type==26}}"></include>
+    <include src="../part/part27.wxml" wx:elif="{{part_type==27}}"></include>
+    <include src="../part/part23.wxml" wx:elif="{{part_type==23}}"></include>
+    <include src="../part/part24.wxml" wx:elif="{{part_type==24}}"></include>
+    <include src="../part/part28.wxml" wx:elif="{{part_type==28}}"></include>
+    <include src="../part/part29.wxml" wx:elif="{{part_type==29}}"></include>
+    <include src="../part/part31.wxml" wx:elif="{{part_type==31}}"></include>
+    <include src="../part/part32.wxml" wx:elif="{{part_type==32}}"></include>
+    <include src="../part/part33.wxml" wx:elif="{{part_type==33}}"></include>
+    <include src="../part/part34.wxml" wx:elif="{{part_type==34}}"></include>
+    <include src="../part/part30.wxml" wx:elif="{{part_type==30}}"></include>
+    <include src="../part/part35.wxml" wx:elif="{{part_type==35}}"></include>
+    <include src="../part/part37.wxml" wx:elif="{{part_type==37}}"></include>
+</view>
+<view catchtap="resetAll" class="reset {{resetshow?'resetshow':'resethide'}}" wx:if="{{havereset}}">
+    <image src="/static/reset.png"></image>
+</view>
+<downloadmask wx:if="{{!downloadFinish}}" downloadProgress="{{downloadProgress}}"></downloadmask>

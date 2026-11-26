@@ -1,0 +1,97 @@
+<view class="container">
+    <canvas-share bindclose="close" userInfo="{{canvasInfo}}" visible="{{visible}}"></canvas-share>
+    <inte-notice bindclose="inteClose" inte="{{inte}}" inteNotice="{{inteNotice}}"></inte-notice>
+    <view class="top flex_col">
+        <view class="flex_row">
+            <view class="head_face">
+                <!-- <image mode="aspectFill" src="{{userinfo.photo}}"></image> -->
+                <image mode="aspectFill" src="/static/nologin.png"></image>
+            </view>
+            <view class="flex_col head_text">
+                <text>{{userinfo.nickname}}</text>
+                <text>恭喜完成{{lessontypeText}}</text>
+            </view>
+        </view>
+        <view class="flex_col score_options">
+            <image class="score_star" mode="widthFix" src="{{totalstar}}"></image>
+            <text class="score_option">综合得分</text>
+        </view>
+        <view class="flex_row lessonname">
+            <text>完成{{lessontypeText}} ·《{{lessoninfo.lessonname}}》</text>
+        </view>
+    </view>
+    <view class="flex_col options_box">
+        <view class="option flex_row" wx:for="{{partList}}">
+            <view class="sun">
+                <image mode="widthFix" src="/static/sun.png"></image>
+            </view>
+            <view class="flex_col option_content">
+                <view class="text_40">{{item.title}}</view>
+                <view class="text_36 {{item.scorestyle}}">{{item.score}}分</view>
+                <view class="text_24">超过全国{{item.percent}}%的用户</view>
+            </view>
+        </view>
+        <view class="option flex_row" wx:if="{{opus}}">
+            <view class="sun">
+                <image mode="widthFix" src="/static/sun.png"></image>
+            </view>
+            <view class="flex_col option_content">
+                <view class="text_40">{{opustitle}}</view>
+                <view class="text_36 {{opus.scorestyle}}">{{opus.score}}分</view>
+                <view class="text_24">超过全国{{opus.percent}}%的用户</view>
+            </view>
+        </view>
+    </view>
+    <view class="content" wx:if="{{opus.id||topus.id||picpart.length}}">
+        <view class="myworks_pic">
+            <image mode="widthFix" src="/static/my.png"></image>
+        </view>
+        <view catchtap="gotoMyopus" class="myworks" data-opusid="{{opus.id}}" wx:if="{{opus.id}}">
+            <view class="homework-type-mark">绘本配音</view>
+            <view class="work_pic">
+                <image mode="center" src="{{opus.rcover}}"></image>
+            </view>
+            <view class="btn-play">
+                <image mode="widthFix" src="https://www.compass-kids.com/huiben/material/opus-kaishi.png"></image>
+            </view>
+        </view>
+        <view catchtap="gotoMyopus" class="myworks" data-opusid="{{topus.id}}" wx:if="{{topus.id}}">
+            <view class="homework-type-mark">看图对话</view>
+            <view class="work_pic">
+                <image mode="center" src="{{topus.rcover}}"></image>
+            </view>
+            <view class="btn-play">
+                <image mode="widthFix" src="https://www.compass-kids.com/huiben/material/opus-kaishi.png"></image>
+            </view>
+        </view>
+        <view catchtap="checkpicpart" class="myworks" data-url="{{item}}" wx:if="{{item}}" wx:for="{{picpart}}">
+            <view class="homework-type-mark">作业拍照</view>
+            <view class="work_pic">
+                <image mode="aspectFill" src="{{item}}"></image>
+            </view>
+        </view>
+    </view>
+    <view style="height: 200rpx;"></view>
+    <view class="input-box" wx:if="{{showLearnxd}}">
+        <view class="input-box-title">
+            <text>学习心得</text>
+            <text catchtap="learnxdCancal">X</text>
+        </view>
+        <view class="input-box-input">
+            <textarea bindinput="learnxdInput" fixed="{{true}}" maxlength="200" placeholder="有什么学习心得,赶紧分享给小伙伴吧,限200字以内……" placeholderClass="tstext" value="{{learnxd}}"></textarea>
+        </view>
+        <view class="input-box-btn">
+            <view catchtap="learnxdCancal" class="input-box-btn-cancel">取消</view>
+            <view catchtap="learnxdConfirm" class="input-box-btn-confirm">确定</view>
+        </view>
+    </view>
+    <view class="btn-group" wx:if="{{!loading}}">
+        <view catchtap="makeimage" class="btn-success" data-bookid="{{opus.bookid}}" wx:if="{{lessontype==2&&isshowBtn}}">保存海报</view>
+        <view catchtap="gotoHwall" class="btn-sign {{pflg==1?'ydk':''}}" wx:if="{{lessontype==2&&isshowBtn}}">
+            <text>{{pflg==1?'已打卡':'打卡'}}</text>
+        </view>
+        <view catchtap="prereviewSign" class="btn-sign {{pflg==1?'ydk':''}}" wx:if="{{lessontype==1&&isshowBtn}}">
+            <text>{{pflg==1?'已打卡':'打卡'}}</text>
+        </view>
+    </view>
+</view>

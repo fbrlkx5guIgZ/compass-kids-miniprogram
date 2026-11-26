@@ -1,0 +1,51 @@
+<view class="container">
+    <view catchtap="gotoUserEdit" class="faceimg">
+        <!-- <image mode="aspectFill" src="{{portrait}}"></image> -->
+        <image mode="aspectFill" src="/static/nologin.png"></image>
+    </view>
+    <view class="form-box">
+        <view class="form-text">学号</view>
+        <view class="form-item">
+            <view class="form-text">1{{uid}}</view>
+        </view>
+        <view class="form-text">宝贝中文名</view>
+        <view class="form-item">
+            <input bindinput="usernameInputEvent" disabled="{{true}}" maxlength="10" placeholder="请输入中文名" placeholderClass="phstyle" type="text" value="{{username}}"></input>
+        </view>
+        <view class="form-text">宝贝英文名</view>
+        <view class="form-item">
+            <input bindinput="userennameInputEvent" disabled="{{true}}" maxlength="10" placeholder="请输入英文名" placeholderClass="phstyle" type="text" value="{{userenname}}"></input>
+        </view>
+        <view class="form-text">宝贝生日</view>
+        <view class="form-item">
+            <picker end="{{birthdayend}}" mode="date" start="{{birthdaystart}}" model:value="{{birthday}}">
+                <view>{{birthday}}</view>
+            </picker>
+        </view>
+        <view class="form-text">邮寄地址</view>
+        <view class="form-item">
+            <view bindtap="selectDistrict" style="padding-bottom:20rpx;font-size: 27rpx;">{{areaInfo}}</view>
+            <input bindinput="dizhidetailInputEvent" disabled="{{true}}" maxlength="30" placeholder="请输入地址" placeholderClass="phstyle" type="text" value="{{dizhidetail}}"></input>
+        </view>
+    </view>
+    <view class="tip">基本信息修改请联系班主任或课程顾问修改。</view>
+    <view bindtap="logoutTab" class="logout-box">退出登录</view>
+</view>
+<view bindtap="hideCitySelected" class="dialog-mask " style="z-index:11;visibility:{{addressMenuIsShow?'visible':'hidden'}}"></view>
+<view animation="{{animationAddressMenu}}" class="picker-view" style="visibility:{{addressMenuIsShow?'visible':'hidden'}}">
+    <view style="border: 2rpx solid #D8D8D8;height:10% ;width:100%;margin-top:10rpx;background-color: #fff;padding: 25rpx 25rpx;">
+        <text catchtap="cityCancel" style="margin-left:50rpx;">取消</text>
+        <text catchtap="citySure" style="margin-right:50rpx;float: right;color:green">确定</text>
+    </view>
+    <picker-view bindchange="cityChange" style="width: 100%; height: 300px;" value="{{value}}">
+        <picker-view-column>
+            <view class="picker-item" wx:for="{{provinces}}" wx:key="item.id"> {{item.name}}</view>
+        </picker-view-column>
+        <picker-view-column>
+            <view class="picker-item" wx:for="{{citys}}" wx:key="item.id"> {{item.name}}</view>
+        </picker-view-column>
+        <picker-view-column>
+            <view class="picker-item" wx:for="{{areas}}" wx:key="item.id"> {{item.name}}</view>
+        </picker-view-column>
+    </picker-view>
+</view>

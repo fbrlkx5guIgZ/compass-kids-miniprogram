@@ -1,0 +1,20 @@
+<view class="part1-top">
+    <view class="part1-question-no">{{index_question}} / {{count_question}}</view>
+</view>
+<view bindtap="audioStart" class="part1-audio-btn" data-audio="{{questions[index_question-1].audio}}" wx:if="{{questions[index_question-1].audio}}">
+    <image src="{{audioStopSrc}}" wx:if="{{isListening&&!isTip}}"></image>
+    <image src="{{audioSrc}}" wx:else></image>
+</view>
+<view class="part33-description" wx:if="questions[index_question - 1].description">{{questions[index_question-1].description}}</view>
+<view class="part33-image-box">
+    <image catchtap="part29ImgPreview" data-url="{{url_pre+questions[index_question-1].pic_show}}" mode="widthFix" src="{{url_pre+questions[index_question-1].pic_show}}"></image>
+</view>
+<view class="part33-btn-group {{part33cannext?'part33cannext':''}} {{isIphonex?'iphonex_bottom':''}}">
+    <view catchtap="part33Answer" class="part33-btn-pictrue">
+        <image mode="widthFix" src="/static/part33-pictrue.png"></image>
+    </view>
+    <view catchtap="part33Next" class="part33-btn-confirm">OK</view>
+    <view class="part33-btn-mypictrue">
+        <image catchtap="part33MyAnswer" mode="widthFix" src="/static/part33-my.png"></image>
+    </view>
+</view>

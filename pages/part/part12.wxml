@@ -1,0 +1,12 @@
+<view class="part16-image-box">
+    <image src="{{url_pre+questions.pic_show}}"></image>
+</view>
+<view class="part12-des-box">
+    <text decode="{{true}}">{{questions.description}}</text>
+    <view class="part12-answer-box">{{questions.answer_show[myAnswer[0]-1]}}</view>
+</view>
+<view class="part12-options-box">
+    <view bindtap="selectOptionPart2" class="part12-option" data-answer="{{index+1}}" data-id="{{index+1}}" wx:for="{{questions.answer_show}}">{{item}}</view>
+</view>
+<view style="width:100%;height: 200rpx;"></view>
+<view class="mask" wx:if="{{one_question_over}}"></view>

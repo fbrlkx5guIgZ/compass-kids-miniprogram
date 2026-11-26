@@ -1,0 +1,27 @@
+<view bindtap="audioStart" class="part1-audio-btn" data-audio="{{questions.audio}}" wx:if="{{questions.audio}}">
+    <image src="{{audioStopSrc}}" wx:if="{{isListening&&!isTip}}"></image>
+    <image src="{{audioSrc}}" wx:else></image>
+</view>
+<view class="part16-image-box" wx:if="{{questions.pic}}">
+    <image src="{{url_pre+questions.pic_show}}"></image>
+</view>
+<view class="part7-description {{questions.descriptionorg.length>20?'text_left':''}}">
+    <block wx:if="{{confirmDesStrArr.length>0}}">
+        <block wx:for="{{confirmDesStrArr}}">
+            <text space class="underline" decode="{{true}}" wx:if="{{item.underline==1}}">&nbsp;&nbsp;&nbsp;{{item.answer}}&nbsp;&nbsp;&nbsp;</text>
+            <text wx:else>{{item}}</text>
+        </block>
+    </block>
+</view>
+<view class="part28-option">
+    <view bindtap="selectOptionPart2" class="option-item {{myAnswer[0]==index+1?'selected':''}}" data-answer="{{index+1}}" data-answer_str="{{item}}" data-id="{{index+1}}" data-rightanswer="{{questions.right_answer}}" data-score="{{questions.score}}" wx:for="{{questions.answer_show}}">
+        <span style="width:10%;">{{answer_no_arr[index]}}.</span>
+        <text>{{item}}</text>
+    </view>
+</view>
+<view class="reference_answer_box" wx:if="{{showreferenceans}}">
+    <text>参考答案：</text>
+    <text style="margin-left: 20rpx;">{{questions.right_answer}}</text>
+</view>
+<view style="width:100%;height: 200rpx;"></view>
+<view class="mask" wx:if="{{one_question_over}}"></view>

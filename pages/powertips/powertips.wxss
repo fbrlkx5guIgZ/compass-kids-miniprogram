@@ -1,0 +1,51 @@
+.frame-box .back {
+    background: rgba(0,0,0,.2);
+    height: 100%;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1;
+}
+
+.tips-frame {
+    background: #fff;
+    border-radius: 40rpx;
+    left: 75rpx;
+    margin: 0 auto;
+    padding: 40rpx 0;
+    position: fixed;
+    top: 200rpx;
+    width: 600rpx;
+    z-index: 999;
+}
+
+.tips-frame image {
+    height: 200rpx;
+    width: 100%;
+}
+
+.tips-frame text {
+    display: block;
+    font-size: 26rpx;
+    margin: 10rpx auto;
+    width: 540rpx;
+}
+
+.tips-frame .button {
+    background: #2c9ef0;
+    border-radius: 30rpx;
+    color: #fff;
+    margin: 40rpx auto 20rpx;
+    padding: 10rpx 20rpx;
+    text-align: center;
+    width: 260rpx;
+}
+
+.close {
+    height: 70rpx;
+    left: 325rpx;
+    position: fixed;
+    top: 720rpx;
+    width: 70rpx;
+    z-index: 4;
+}

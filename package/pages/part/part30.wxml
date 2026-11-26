@@ -1,0 +1,14 @@
+<scroll-view scrollY class="part30" scrollIntoView="text{{index_question-1}}" style="height:{{client_height}}px;">
+    <block wx:for="{{questions}}">
+        <view id="text{{index}}"></view>
+        <image class="part30-img {{index_question-1==index?'nowimg':''}}" mode="widthFix" src="{{url_pre}}{{item.pic_show[0]}}" wx:if="{{item.pic_show[0]}}"></image>
+        <view class="part30-description">
+            <text class="{{index_question-1==index?'font-color-30':''}}">{{item.description}}</text>
+        </view>
+    </block>
+    <view style="width:100%;height:300rpx;"></view>
+</scroll-view>
+<image catchtap="part30audioController" class="part30-audio-controller {{isListening?'part30-audio-controller-run':'part30-audio-controller-paused'}}" mode="widthFix" src="/static/music.png"></image>
+<view class="part30-btn {{isIphonex?'iphonex_bottom':''}}">
+    <view catchtap="part30replay" class="part30-pre" style="background:{{part30replay}}" wx:if="{{part.title!=='课堂说明'}}">REPLAY</view>
+</view>

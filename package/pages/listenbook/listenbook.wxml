@@ -1,0 +1,24 @@
+<view class="container" wx:if="{{downloadFinish}}">
+    <swiper autoplay="{{autoplay}}" bindanimationfinish="animationfinish" bindchange="swiperChange" class="banner" duration="{{duration}}" indicatorDots="{{indicatorDots}}" interval="{{interval}}">
+        <swiper-item catchtouchmove="swiperMove" class="swiper-item-class" wx:if="{{item.id}}" wx:for="{{pagelist}}">
+            <view class="pagenumber"> {{currentPage}}/{{pagelength}} </view>
+            <image class="slide-image" src="{{item.pageimg}}"></image>
+            <scroll-view class="pagetext {{current_text_length<26?'middle':'left-side'}} {{current<pagelength||current==null?'':'hide'}}" scrollWithAnimation="true" scrollY="true" style="height:{{windowHeight-425}}px" wx:if="{{classlevel>5}}">
+                <text>{{current_text}}</text>
+            </scroll-view>
+        </swiper-item>
+    </swiper>
+    <view class="contentShow">
+        <view bindtap="audioController" class="pagebtn">
+            <image class="user_img" src="{{user_img}}"></image>
+            <image src="{{pagebtnsrc}}"></image>
+        </view>
+    </view>
+</view>
+<view class="share-box" wx:if="{{ispunch}}">
+    <text class="notifytext">分享至家长群：</text>
+    <button class="sharefriend" openType="share">分享</button>
+    <text class="notifytext">分享至朋友圈:</text>
+    <button catchtap="Savephoto" class="sharefriend">保存图片</button>
+</view>
+<downloadmask wx:if="{{!downloadFinish}}" downloadProgress="{{downloadProgress}}"></downloadmask>

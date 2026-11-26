@@ -1,0 +1,74 @@
+<view class="part1-top">
+    <view class="part1-question-no">{{index_question}} / {{count_question}}</view>
+    <view class="part1-score">{{score}}<text>分</text>
+    </view>
+</view>
+<view bindtap="audioStart" class="part1-audio-btn" data-audio="{{questions[index_question-1].audio}}">
+    <image src="{{audioStopSrc}}" wx:if="{{isListening&&!isTip}}"></image>
+    <image src="{{audioSrc}}" wx:else></image>
+</view>
+<view class="part23-answer-box">
+    <view catchtap="part23cancelOne" class="part23-answer-item {{selectstyle[index]}}" data-id="{{index}}" wx:for="{{confirmArr}}">
+        <image src="{{questions[index_question-1].pic_show[item-1]}}" wx:if="{{item!=0}}"></image>
+    </view>
+    <view class="part23-answer-item" wx:for="{{right_answer_show}}"></view>
+</view>
+<view class="part23-answer-option">
+    <block wx:for="{{questions[index_question-1].pic_show}}">
+        <block wx:if="{{clickanswer==index+1&&optionstyle_arr[index+1]!='wrong'}}">
+            <view bindtap="selectOption23" class="part23-option-item {{optionstyle_arr[index+1]}}" data-answer="{{index+1}}" data-id="{{index+1}}" data-score="{{questions[index_question-1].score}}" wx:if="{{questions[index_question-1].pic_show.length%4!=0}}">
+                <image class="part23_item_img" src="{{item}}"></image>
+                <view class="selctedmask" wx:if="{{part23isselected[index]}}"></view>
+                <image class="audioLock23" mode="widthFix" src="/static/lock_red.png" wx:if="{{islock}}"></image>
+            </view>
+            <view bindtap="selectOption23" class="part23-option-item4 {{optionstyle_arr[index+1]}}" data-answer="{{index+1}}" data-id="{{index+1}}" data-score="{{questions[index_question-1].score}}" wx:else>
+                <image class="part23_item_img" src="{{item}}"></image>
+                <view class="selctedmask" wx:if="{{part23isselected[index]}}"></view>
+                <image class="audioLock23" mode="widthFix" src="/static/lock_red.png" wx:if="{{islock}}"></image>
+            </view>
+        </block>
+        <block wx:elif="{{optionstyle_arr[index+1]=='wrong'}}">
+            <block wx:if="{{questions[index_question-1].pic_show.length%4!=0}}">
+                <view catchtap="audioRepeat" class="part23-option-item {{optionstyle_arr[index+1]}}" data-answer="{{index+1}}" wx:if="{{!isWrong}}">
+                    <image class="part23_item_img" src="{{item}}"></image>
+                    <view class="selctedmask" wx:if="{{part23isselected[index]}}"></view>
+                    <image class="audioLock23" mode="widthFix" src="/static/lock_red.png" wx:if="{{islock}}"></image>
+                </view>
+                <view class="part23-option-item {{optionstyle_arr[index+1]}}" data-answer="{{index+1}}" wx:else>
+                    <image class="part23_item_img" src="{{item}}"></image>
+                    <view class="selctedmask" wx:if="{{part23isselected[index]}}"></view>
+                    <image class="audioLock23" mode="widthFix" src="/static/lock_red.png" wx:if="{{islock}}"></image>
+                </view>
+            </block>
+            <block wx:else>
+                <view catchtap="audioRepeat" class="part23-option-item4 {{optionstyle_arr[index+1]}}" data-answer="{{index+1}}" data-id="{{index+1}}" wx:if="{{!isWrong}}">
+                    <image class="part23_item_img" src="{{item}}"></image>
+                    <view class="selctedmask" wx:if="{{part23isselected[index]}}"></view>
+                    <image class="audioLock23" mode="widthFix" src="/static/lock_red.png" wx:if="{{islock}}"></image>
+                </view>
+                <view class="part23-option-item4 {{optionstyle_arr[index+1]}}" data-answer="{{index+1}}" wx:else>
+                    <image class="part23_item_img" src="{{item}}"></image>
+                    <view class="selctedmask" wx:if="{{part23isselected[index]}}"></view>
+                    <image class="audioLock23" mode="widthFix" src="/static/lock_red.png" wx:if="{{islock}}"></image>
+                </view>
+            </block>
+        </block>
+        <block wx:else>
+            <view bindtap="selectOption23" class="part23-option-item" data-answer="{{index+1}}" data-id="{{index+1}}" data-score="{{questions[index_question-1].score}}" wx:if="{{questions[index_question-1].pic_show.length%4!=0}}">
+                <image class="part23_item_img" src="{{item}}"></image>
+                <view class="selctedmask" wx:if="{{part23isselected[index]}}"></view>
+                <image class="audioLock23" mode="widthFix" src="/static/lock_red.png" wx:if="{{islock}}"></image>
+            </view>
+            <view bindtap="selectOption23" class="part23-option-item4" data-answer="{{index+1}}" data-id="{{index+1}}" data-score="{{questions[index_question-1].score}}" wx:else>
+                <image class="part23_item_img" src="{{item}}"></image>
+                <view class="selctedmask" wx:if="{{part23isselected[index]}}"></view>
+                <image class="audioLock23" mode="widthFix" src="/static/lock_red.png" wx:if="{{islock}}"></image>
+            </view>
+        </block>
+    </block>
+</view>
+<view class="part23-btn-group {{isIphonex?'iphonex_bottom':''}}" style="background:{{part23okbgc}}">
+    <view catchtap="part23confirm" class="part23-btn-confirm" wx:if="{{part23act}}">OK</view>
+    <view class="part23-btn-confirm" wx:else>OK</view>
+</view>
+<view class="lockmask" wx:if="{{islock}}"></view>

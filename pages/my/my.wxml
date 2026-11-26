@@ -1,0 +1,47 @@
+<view class="container">
+    <view class="header-back"></view>
+    <view class="viewcard">
+        <view catchtap="gotoUser" class="user-edit">
+            <image mode="widthFix" src="/static/user-edit.png"></image> 设置
+        </view>
+        <view class="user">
+            <view catchtap="gotoUser" class="faceimg">
+                <image mode="aspectFill" src="{{portrait?portrait:'/static/nologin.png'}}"></image>
+            </view>
+            <view class="nickname">
+                <text>{{username||'点击头像登录'}}</text>
+                <text class="font-30">{{session.level_str}}</text>
+            </view>
+        </view>
+        <view class="assets">
+            <view catchtap="gotoMlleft" class="assets-item">
+                <text class="color-orange-50">{{session.mlleft?session.mlleft:0}}</text>
+                <text class="font-30-g">剩余</text>
+            </view>
+            <view catchtap="gotoInterecord" class="assets-item">
+                <text class="color-orange-50">{{session.integral?session.integral:0}}</text>
+                <text class="font-30-g">积分</text>
+            </view>
+        </view>
+    </view>
+    <view class="header">
+        <text class="font-45">我的应用</text>
+    </view>
+    <view class="mynavigate">
+        <block wx:if="{{admin}}">
+            <button type="warn" bindtap="onAdd">添加学员</button>
+            <button type="warn" bindtap="onDelete">删除学员</button>
+            <button type="warn" bindtap="onRecover">恢复学员</button>
+        </block>
+    </view>
+</view>
+
+<view class="commontipmask" wx:if="{{isDelete}}" bindtap="onDelete">
+    <view class="comtipbox" wx:if="{{isDelete}}">
+        <view class="lesson-search">
+            <input placeholder="输入学员名字" model:value="{{name}}" />
+            <icon catchtap="confirmname" color="green" size="20" type="success" class="confirm"></icon>
+            <icon catchtap="cancelname" color="red" size="23" type="cancel" class="confirm"></icon>
+        </view>
+    </view>
+</view>

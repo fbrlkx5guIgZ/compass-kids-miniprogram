@@ -1,0 +1,4 @@
+<!--components/recorder/index.wxml-->
+<view class='serac_img'  bindlongpress="handleRecordStart" bindtouchmove="handleTouchMove" bindtouchend="handleRecordStop" bindtap="tip">
+    <image src='/static/recordbook-read.png' mode="widthFix"></image>
+</view>

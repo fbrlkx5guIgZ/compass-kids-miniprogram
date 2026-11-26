@@ -1,0 +1,205 @@
+.container {
+    background: transparent;
+    margin: 0;
+    padding: 0;
+}
+
+.white-box {
+    background: #fff;
+    border-radius: 40rpx;
+    margin: 100rpx auto;
+    position: relative;
+    width: 88%;
+}
+
+.imgLabel {
+    position: absolute;
+    right: -8rpx;
+    top: -8rpx;
+    width: 20%;
+}
+
+.imgLabel image {
+    width: 100%;
+}
+
+.tips-text {
+    display: flex;
+    font-size: 40rpx;
+    justify-content: center;
+    letter-spacing: 4rpx;
+    margin: 100rpx 0 40rpx;
+}
+
+.tips-text .nickname {
+    color: #fc0;
+}
+
+.tips-text .tips {
+    margin-left: 16rpx;
+}
+
+.headphoto {
+    border: 8rpx solid #fc3;
+    left: 243rpx;
+    position: absolute;
+    top: -99rpx;
+}
+
+.headphoto,.headphoto-image {
+    border-radius: 50%;
+    height: 158rpx;
+    width: 158rpx;
+}
+
+.headphoto-image {
+    display: inline-block;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.trophy image {
+    display: block;
+    height: 406.5rpx;
+    margin: 0 auto;
+    width: 576rpx;
+}
+
+.score-show {
+    display: flex;
+    font-size: 60rpx;
+    font-weight: 700;
+    justify-content: center;
+    margin: 60rpx 0;
+    opacity: 0;
+}
+
+.score-show .score {
+    margin-left: 20rpx;
+}
+
+.next-part-btn {
+    background: #fc3;
+    border-radius: 38rpx;
+    bottom: 60rpx;
+    font-size: 36rpx;
+    left: 25%;
+    padding: 10rpx 0;
+    position: absolute;
+    text-align: center;
+    width: 50%;
+}
+
+.next-part-btn::before {
+    background: #f93;
+    content: "";
+    height: 100%;
+    left: 0;
+    top: 10rpx;
+    width: 100%;
+    z-index: -1;
+}
+
+.next-part-btn::before,.part-again {
+    border-radius: 38rpx;
+    position: absolute;
+}
+
+.part-again {
+    background: #fc3;
+    bottom: -40rpx;
+    font-size: 36rpx;
+    left: 25%;
+    padding: 10rpx 0;
+    text-align: center;
+    width: 330rpx;
+}
+
+.btn-group {
+    bottom: 80rpx;
+    margin: 10rpx auto 0;
+    position: relative;
+    width: 90%;
+}
+
+.btn-group,.btn-group .make-image {
+    display: flex;
+    justify-content: center;
+}
+
+.btn-group .make-image {
+    align-items: center;
+    background: #fc0;
+    border: 4rpx solid #f93;
+    border-radius: 90rpx;
+    height: 90rpx;
+    width: 90rpx;
+}
+
+.make-image image {
+    height: 60rpx;
+    width: 60rpx;
+}
+
+.btn-group .part-again {
+    background: #fc3;
+    border-radius: 38rpx;
+    font-size: 36rpx;
+    height: 56rpx;
+    line-height: 56rpx;
+    margin: 0 80rpx;
+    padding: 10rpx 0;
+    position: relative;
+    text-align: center;
+    width: 330rpx;
+}
+
+.btn-group .part-again::after {
+    background: #f93;
+    border-radius: 38rpx;
+    content: "";
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 10rpx;
+    width: 100%;
+    z-index: -1;
+}
+
+.btn-group .share {
+    background: #fc0;
+    border: 4rpx solid #f93;
+    border-radius: 94rpx;
+    height: 94rpx;
+    position: relative;
+    width: 94rpx;
+}
+
+.btn-group .share::after,.btn-group .share::before {
+    border: none;
+}
+
+.btn-group .share image {
+    height: 64rpx;
+    left: 15rpx;
+    position: absolute;
+    top: 15rpx;
+    width: 64rpx;
+}
+
+.green {
+    color: #09cd32;
+}
+
+.red {
+    color: #f33;
+}
+
+.paved {
+    height: 100vh;
+}
+
+.not-paved,.paved {
+    
+    background-size: 100% 100%;
+}

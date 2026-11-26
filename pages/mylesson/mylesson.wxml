@@ -1,0 +1,251 @@
+<view class="container">
+    <view class="header" wx:if="{{!issharePage}}">
+        <view catchtap="gotointerecord" class="icontext" wx:if="{{false}}">
+            <!-- <image mode="widthFix" src="/static/integral.png"></image> -->
+            <text class="icontext-text">{{myintegral}}</text>
+            <text class="icon">积分</text>
+        </view>
+        <view>
+            <text catchtap="showWhickKidSelecter" class="headertext admin" wx:if="{{admin}}">学员课程管理</text>
+            <text catchtap="showdksm" class="headertext">打卡说明</text>
+        </view>
+        <view>
+            <text catchtap="scroll" class="headertext em">回到顶部</text>
+        </view>
+        <view catchtap="onShowDateSelector" class="icon-box">
+            <text>课表</text>
+        </view>
+    </view>
+    <view class="lesson-search firstviewcard" wx:if="{{!issharePage}}">
+        <input bindconfirm="searchConfirm" bindinput="searchInput" confirmType="search" placeholder="请输入筛选条件:级别,课节" value="{{searchString}}"></input>
+        <icon catchtap="searchConfirm" color="green" size="23" type="search"></icon>
+    </view>
+    <view class="commontipmask" catchtap="showWhickKidSelecter" wx:if="{{whickKidSelecter}}">
+    </view>
+    <view class="comtipbox" wx:if="{{whickKidSelecter}}">
+        <view class="lesson-search">
+            <input placeholder="输入学员名字" model:value="{{name}}" />
+            <icon catchtap="confirmname" color="green" size="20" type="success" class="confirm"></icon>
+            <icon catchtap="cancelname" color="red" size="23" type="cancel" class="confirm"></icon>
+        </view>
+    </view>
+    <block wx:for="{{sllist}}">
+        <view catchtap="gotoCheckPoint" class="viewcard" data-cclassid="{{item.cclassid}}" data-classid="{{item.classid}}" data-classlevel="{{item.classlevel}}" data-classtype="{{item.classtype}}" data-clessonid="{{item.clessonid}}" data-displayidx="1" data-id="{{index}}" data-isprelesson="1" data-lessonid="{{item.lessonid}}" data-lessonno="{{item.lessonno}}" data-lessontype="1" data-precomplete="0" data-starttime="{{item.starttime}}" data-version="{{item.version}}" data-lock="{{item.lock}}">
+            <view class="viewcard-header">
+                <view wx:if="{{item.lessonday+item.lessonweek==today}}">今天 {{item.lessonweek}} {{item.lessontime}}</view>
+                <view wx:elif="{{item.lessonday+item.lessonweek==tomorrow}}">明天 {{item.lessonweek}} {{item.lessontime}}</view>
+                <view wx:else>{{item.lessonday}} {{item.lessonweek}} {{item.lessontime}}</view>
+                <view>
+                    <view class="viewcard-header-level" wx:if="{{item.classtype==0}}">体验闯关</view>
+                    <view class="viewcard-header-level" wx:if="{{item.classtype==1}}">测评闯关</view>
+                    <view class="viewcard-header-level" wx:elif="{{item.classtype==2}}">伴学闯关</view>
+                    <view class="viewcard-header-level" wx:elif="{{item.classtype==8}}">拓展闯关</view>
+                </view>
+            </view>
+            <view class="viewcard-content">
+                <!-- {{item.lock}} -->
+                <image class="complete_icon" mode="widthFix" src="/static/comp_yiwancheng.png" wx:if="{{item.lock=='0'&&item.complete=='1'&&!issharePage}}"></image>
+                <image class="complete_icon" mode="widthFix" src="/static/comp_weiwancheng.png" wx:elif="{{item.lock=='0'&&item.complete=='0'&&!issharePage}}"></image>
+                <!-- <image class="complete_icon" mode="widthFix" src="/static/lock_red.png" wx:elif="{{item.lock=='1'&&!issharePage}}"></image> -->
+                <icon class="complete_icon" type="waiting" size="80rpx" color="silver" wx:elif="{{item.lock=='1'&&!issharePage}}"></icon>
+                <image src="{{item.lessoncover}}"></image>
+                <view class="lesson-info">
+                    <text>{{item.lessonname}}</text>
+                    <block wx:if="{{!issharePage}}">
+                        <view class="lesson-star">
+                            <image src="/static/lesson-star.png"></image>
+                            <image src="/static/lesson-star.png"></image>
+                            <image src="/static/lesson-star.png"></image>
+                        </view>
+                        <text style="font-size:25rpx;color:#a1a2a3;">基础关 {{item.ycompnum?item.ycompnum:'0'}} 次，提升关 {{item.compnum?item.compnum:'0'}} 次</text>
+                    </block>
+                </view>
+            </view>
+        </view>
+        <block wx:if="{{false}}">
+            <view catchtap="gotoVirLesson" class="viewcard" data-classlevel="{{item.childLesson.classlevel}}" data-classtype="{{item.childLesson.classtype}}" data-ishwurl="{{item.childLesson.ishwurl}}" data-lessonid="{{item.childLesson.lessonid}}" data-lessonname="{{item.childLesson.lessonname}}" data-lessonno="{{item.childLesson.lessonno}}" data-lessontype="3" data-pflg="{{item.childLesson.pflg}}" data-starttime="{{item.childLesson.starttime}}" data-taskid="{{item.childLesson.taskid}}" data-version="{{item.childLesson.version}}" wx:if="{{item.childLesson}}">
+                <view class="viewcard-header">
+                    <view wx:if="{{item.lessonday+item.lessonweek==today}}">今天 {{item.lessonweek}} {{item.childLesson.lessontime}}</view>
+                    <view wx:elif="{{item.lessonday+item.lessonweek==tomorrow}}">明天 {{item.lessonweek}} {{item.childLesson.lessontime}}</view>
+                    <view wx:else>{{item.lessonday}} {{item.lessonweek}} {{item.childLesson.lessontime}}</view>
+                    <view>
+                        <view class="viewcard-header-level">{{item.childLesson.title}}</view>
+                    </view>
+                </view>
+                <view class="viewcard-content">
+                    <image class="complete_icon" mode="widthFix" src="/static/comp_yiwancheng.png" wx:if="{{item.childLesson.zjflg=='1'}}"></image>
+                    <image class="complete_icon" mode="widthFix" src="/static/comp_weiwancheng.png" wx:elif="{{item.childLesson.zjflg=='0'}}"></image>
+                    <image mode="widthFix" src="{{item.childLesson.lessoncover}}"></image>
+                    <view class="lesson-info">
+                        <text>{{item.childLesson.lessonname}}</text>
+                        <view class="lesson-star">
+                            <image src="/static/lesson-star.png"></image>
+                            <image src="/static/lesson-star.png"></image>
+                            <image src="/static/lesson-star.png"></image>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </block>
+    </block>
+    <view class="line-time" wx:if="{{today!=null}}"> —— 今天是{{today}} (下拉刷新列表) —— </view>
+    <block wx:for="{{ellist}}">
+        <block wx:if="{{false}}">
+            <view catchtap="gotoVirLesson" class="viewcard" data-classlevel="{{item.childLesson.classlevel}}" data-classtype="{{item.childLesson.classtype}}" data-ishwurl="{{item.childLesson.ishwurl}}" data-lessonid="{{item.childLesson.lessonid}}" data-lessonname="{{item.childLesson.lessonname}}" data-lessonno="{{item.childLesson.lessonno}}" data-lessontype="3" data-pflg="{{item.childLesson.pflg}}" data-starttime="{{item.childLesson.starttime}}" data-taskid="{{item.childLesson.taskid}}" data-version="{{item.childLesson.version}}" wx:if="{{item.childLesson}}">
+                <view class="viewcard-header">
+                    <view wx:if="{{item.lessonday+item.lessonweek==today}}">今天 {{item.lessonweek}} {{item.childLesson.lessontime}}</view>
+                    <view wx:elif="{{item.lessonday+item.lessonweek==tomorrow}}">明天 {{item.lessonweek}} {{item.childLesson.lessontime}}</view>
+                    <view wx:else>{{item.lessonday}} {{item.lessonweek}} {{item.childLesson.lessontime}}</view>
+                    <view>
+                        <view class="viewcard-header-level">{{item.childLesson.title}}</view>
+                    </view>
+                </view>
+                <view class="viewcard-content">
+                    <image class="complete_icon" mode="widthFix" src="/static/comp_yiwancheng.png" wx:if="{{item.childLesson.zjflg=='1'}}"></image>
+                    <image class="complete_icon" mode="widthFix" src="/static/comp_weiwancheng.png" wx:elif="{{item.childLesson.zjflg=='0'}}"></image>
+                    <image mode="widthFix" src="{{item.childLesson.lessoncover}}"></image>
+                    <view class="lesson-info">
+                        <text>{{item.childLesson.lessonname}}</text>
+                        <view class="lesson-star">
+                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.childLesson.zjflg=='1'}}"></image>
+                            <image src="/static/lesson-star.png" wx:else></image>
+                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.childLesson.zjflg=='1'}}"></image>
+                            <image src="/static/lesson-star.png" wx:else></image>
+                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.childLesson.zjflg=='1'}}"></image>
+                            <image src="/static/lesson-star.png" wx:else></image>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </block>
+        <view catchtap="gotoCheckPoint" class="viewcard _{{item.starttime}}" data-cclassid="{{item.cclassid}}" data-classid="{{item.classid}}" data-classlevel="{{item.classlevel}}" data-classtype="{{item.classtype}}" data-clessonid="{{item.clessonid}}" data-displayidx="{{item.displayidx || 1}}" data-id="{{index}}" data-isprelesson="0" data-lessonid="{{item.lessonid}}" data-lessonno="{{item.lessonno}}" data-lessontype="1" data-precomplete="{{item.precomplete}}" mark:data-starttime="{{item.starttime}}" data-version="{{item.version}}" data-lock="{{item.lock}}">
+            <view class="viewcard-header">
+                <view>
+                    <text class="admin" catchtap="set_time" wx:if="{{admin}}">调课</text>
+                    <view catchtap="book" class="viewcard-header-level" wx:if="{{item.lock=='1'&&!issharePage}}">订阅</view>
+                    <text class="viewcard-header-time">{{item.date}}</text>
+                </view>
+
+                <view>
+                    <view class="viewcard-header-level" wx:if="{{item.classtype==0}}">体验闯关</view>
+                    <view class="viewcard-header-level" wx:if="{{item.classtype==1}}">测评闯关</view>
+                    <view class="viewcard-header-level" wx:elif="{{item.classtype==2}}">伴学闯关</view>
+                    <view class="viewcard-header-level" wx:elif="{{item.classtype==8}}">拓展闯关</view>
+                </view>
+            </view>
+            <view class="viewcard-content">
+                <!-- {{item.lock}} -->
+                <icon class="complete_icon" type="waiting" size="80rpx" color="silver" wx:if="{{item.lock=='1'&&!issharePage}}"></icon>
+                <image class="complete_icon" mode="widthFix" src="/static/comp_yiwancheng.png" wx:elif="{{item.complete=='1'&&item.precomplete=='1'&&item.resetcomplete=='1'&&!issharePage}}"></image>
+                <image class="complete_icon" mode="widthFix" src="/static/comp_yichongzhi.png" wx:elif="{{item.resetcomplete=='0'&&!issharePage}}"></image>
+                <image class="complete_icon" mode="widthFix" src="/static/comp_weiwancheng.png" wx:elif="{{!issharePage}}"></image>
+
+                <image mode="heightFix" class="cover" src="{{item.lessoncover}}"></image>
+                <view class="lesson-info">
+                    <text>{{item.lessonname}}</text>
+                    <block wx:if="{{!issharePage}}">
+                        <view class="lesson-star">
+                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.total>0||item.total==null&&item.complete==1}}"></image>
+                            <image src="/static/lesson-star.png" wx:else></image>
+                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.total>=60||item.total==null&&item.complete==1}}"></image>
+                            <image src="/static/lesson-star.png" wx:else></image>
+                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.total>=80||item.total==null&&item.complete==1}}"></image>
+                            <image src="/static/lesson-star.png" wx:else></image>
+                        </view>
+                        <text style="font-size:25rpx;color:#a1a2a3;margin-bottom:0;margin-top:10rpx;">基础关 {{item.ycompnum||0}} 次，提升关 {{item.compnum||0}} 次</text>
+                    </block>
+                </view>
+            </view>
+        </view>
+        <block wx:if="{{!issharePage}}">
+            <view catchtap="gotoEntAssLesson" class="viewcard" data-compflg="{{item.EntAssLesson.compflg}}" data-id="{{item.EntAssLesson.id}}" data-state="{{item.EntAssLesson.state}}" wx:if="{{item.EntAssLesson}}">
+                <view class="viewcard-header">
+                    <view wx:if="{{item.EntAssLesson.examday+item.EntAssLesson.lessonweek==today}}">今天 {{item.EntAssLesson.lessonweek}}</view>
+                    <view wx:elif="{{item.EntAssLesson.examday+item.EntAssLesson.lessonweek==tomorrow}}">明天 {{item.EntAssLesson.lessonweek}}</view>
+                    <view wx:else>{{item.EntAssLesson.examday}} {{item.EntAssLesson.lessonweek}}</view>
+                    <view>
+                        <view class="viewcard-header-level">{{item.EntAssLesson.title}}</view>
+                    </view>
+                </view>
+                <view class="viewcard-content">
+                    <image class="complete_icon" mode="widthFix" src="/static/comp_yiwancheng.png" wx:if="{{item.EntAssLesson.state>1}}"></image>
+                    <image class="complete_icon" mode="widthFix" src="/static/comp_weiwancheng.png" wx:elif="{{item.EntAssLesson.state==1}}"></image>
+                    <image mode="widthFix" src="{{item.EntAssLesson.lessoncover}}"></image>
+                    <view class="lesson-info">
+                        <text>{{item.EntAssLesson.lessonname}}</text>
+                        <view class="lesson-star">
+                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.EntAssLesson.score>1}}"></image>
+                            <image src="/static/lesson-star.png" wx:else></image>
+                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.EntAssLesson.score>4}}"></image>
+                            <image src="/static/lesson-star.png" wx:else></image>
+                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.EntAssLesson.score>6}}"></image>
+                            <image src="/static/lesson-star.png" wx:else></image>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </block>
+        <block wx:if="{{false}}">
+            <view catchtap="gotoExamLesson" class="viewcard" data-compflg="{{item.examLesson.compflg}}" data-examday="{{item.examLesson.examday}}" data-examid="{{item.examLesson.examid}}" data-examresultid="{{item.examLesson.examresultid}}" data-lessonid="{{item.examLesson.lessonid}}" wx:if="{{item.examLesson}}">
+                <view class="viewcard-header">
+                    <view wx:if="{{item.examLesson.lessonday+item.examLesson.lessonweek==today}}">今天 {{item.examLesson.lessonweek}}</view>
+                    <view wx:elif="{{item.examLesson.lessonday+item.examLesson.lessonweek==tomorrow}}">明天 {{item.examLesson.lessonweek}}</view>
+                    <view wx:else>{{item.examLesson.lessonday}} {{item.examLesson.lessonweek}}</view>
+                    <view>
+                        <view class="viewcard-header-level">{{item.examLesson.title}}</view>
+                    </view>
+                </view>
+                <view class="viewcard-content">
+                    <image class="complete_icon" mode="widthFix" src="/static/comp_yiwancheng.png" wx:if="{{item.examLesson.ismake=='1'}}"></image>
+                    <image class="complete_icon" mode="widthFix" src="/static/comp_weiwancheng.png" wx:elif="{{item.examLesson.ismake=='0'}}"></image>
+                    <image mode="widthFix" src="{{item.examLesson.lessoncover}}"></image>
+                    <view class="lesson-info">
+                        <text>{{item.examLesson.lessonname}}</text>
+                        <view class="lesson-star">
+                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.examLesson.score>60}}"></image>
+                            <image src="/static/lesson-star.png" wx:else></image>
+                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.examLesson.score>70}}"></image>
+                            <image src="/static/lesson-star.png" wx:else></image>
+                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.examLesson.score>85}}"></image>
+                            <image src="/static/lesson-star.png" wx:else></image>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </block>
+    </block>
+    <view class="emptyclass" wx:if="{{false && !ellist.length && !sllist.length}}">
+        暂无闯关
+    </view>
+    <view class="line-time" wx:if="{{isEmpty}}"> —— 没有更多 —— </view>
+</view>
+<view class="comtipbox" wx:if="{{showDksm}}">
+    <view class="comtipheader">打卡说明</view>
+    <view class="comtipcontent">
+        <text>1.完成基础关并打卡，奖励2积分。提升关开放后完成基础关并打卡，奖励1积分。</text>
+        <text>2.提升关开放4天内，完成并打卡，奖励2积分。超过4天后完成提升关并打卡，奖励1积分。</text>
+        <text>3.基础关和提升关都完成打卡后，可进行重置关卡，重新闯关。</text>
+        <text>4.重置后书写类和成长任务关卡将隐藏，重新闯关完成打卡后再显示。</text>
+        <text>5.重置无次数限制，重置前三次重做完成并打卡可以获得1个积分，超过3次后不奖励积分。</text>
+        <text>6.学习报告为最近一次闯关的完成情况，重置后并完成闯关才可以刷新分数。</text>
+    </view>
+    <view class="comtipfooter">
+        <image catchtap="showdksm" mode="widthFix" src="/static/close.png"></image>
+    </view>
+</view>
+<view catchtap="showdksm" class="commontipmask" wx:if="{{showDksm}}"></view>
+<view catchtouchmove="preventSwipe" catchtap="onShowDateSelector" class="commontipmask" wx:if="{{showDateSelector}}"></view>
+<view class="pageCommonBox" hidden="{{!showDateSelector}}">
+    <view class="pageCommonBox-header">
+        <text wx:if="{{showTimesetter}}">调整课程时间到</text>
+        <text wx:else="" style="width: 70%;text-align: center;font-size: 35rpx;">跳转到选定课节</text>
+        <image catchtap="onShowDateSelector" mode="widthFix" src="/static/close.png"></image>
+    </view>
+    <view class="pageCommonBox-body">
+        <calendar id='calendar' bind:afterCalendarRender="afterCalendarRender" bind:afterTapDay="afterTapDay" bind:onSwipe="onSwipe" bind:onTapDay="onTapDay" bind:whenChangeMonth="whenChangeMonth" bind:whenChangeWeek="whenChangeWeek" config="{{calendarConfig}}"></calendar>
+    </view>
+    <view class="pageCommonBox-footer">
+        <text catchtap="dateSelectorToday" style="width: 50%;text-align: center;font-size: 35rpx;color: #fff;">今天</text>
+        <text catchtap="compDateSeletor" style="width: 50%;text-align: center;font-size: 35rpx;color: #fff;">确认</text>
+    </view>
+</view>

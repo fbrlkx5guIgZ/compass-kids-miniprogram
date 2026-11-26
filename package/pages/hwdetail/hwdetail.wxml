@@ -1,0 +1,60 @@
+<view class="container">
+    <view class="top">
+        <view class="userinfo">
+            <view class="userinfo-face">
+                <image src="{{hw.photo}}"></image>
+            </view>
+            <view class="userinfo-name">
+                <text>{{hw.nickname}}</text>
+            </view>
+            <view class="userinfo-date">
+                <text>{{hw.ctime}}</text>
+            </view>
+        </view>
+        <view class="homework-info">
+            <view class="homework-info-img">
+                <image src="{{lessoninfo.lessoncover}}"></image>
+                <view class="cover-mb">
+                    <image mode="widthFix" src="/static/comment-play.png"></image>
+                </view>
+            </view>
+            <view class="homework-info-text">
+                <text>{{lessoninfo.lessonname}}</text>
+                <view class="homework-star">
+                    <image src="/static/lesson-star-ligth.png"></image>
+                    <image src="/static/lesson-star-ligth.png"></image>
+                    <image src="/static/lesson-star.png"></image>
+                </view>
+            </view>
+        </view>
+        <view class="like-items">
+            <image src="/static/comment-zan-s.png"></image>
+            <text>{{hw.likes.length}}</text>
+        </view>
+        <view class="like-users">
+            <view class="like-users-items" wx:for="{{hw.likes_show}}">
+                <image src="{{item.photo}}"></image>
+            </view>
+            <view class="like-users-more" wx:if="{{hw.count_likes>4}}">
+                <image src="/static/hw-more.png"></image>
+            </view>
+        </view>
+    </view>
+    <view class="foot">
+        <view class="tassess" wx:if="{{hw.comment.length==0&&hwcflg!=1&&hw.userid!=userid}}">
+            <text>暂无老师点评</text>
+        </view>
+        <view class="homework-comment" wx:if="{{hw.comment.length}}">
+            <view class="comment-title">老师点评</view>
+            <block wx:for="{{hw.comment}}" wx:for-item="comment">
+                <view class="comment-content" wx:if="{{comment.audiourl}}">
+                    <view catchtap="playCommentAudio" class="comment-audio" data-audiourl="{{comment.audiourl}}">
+                        <image class="audio-icon" mode="widthFix" src="/static/comment-audio.png"></image>
+                    </view>
+                    <text wx:if="{{comment.audiourl}}">{{comment.duration}}"</text>
+                </view>
+                <text class="comment-text">{{comment.content}}</text>
+            </block>
+        </view>
+    </view>
+</view>

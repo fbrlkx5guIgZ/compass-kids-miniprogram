@@ -1,0 +1,32 @@
+<view class="part-30-content">
+    <view class="part-30-image" wx:if="{{questions.pic}}">
+        <image mode="widthFix" src="{{url_pre+questions.pic}}"></image>
+    </view>
+    <view class="part-30-des" wx:if="{{questions.description}}">
+        <text>{{questions.description}}</text>
+    </view>
+</view>
+<cover-view class="recorderController">
+    <cover-view bindtap="audioStart" class="btn-oblong" data-audio="{{questions.audio}}">
+        <cover-image src="/static/listenbook-listen.png" wx:if="{{!flagOriginalSound}}"></cover-image>
+        <cover-image src="/static/listenbook-stop.png" wx:else></cover-image>
+        <cover-view class="notifytext">原声</cover-view>
+    </cover-view>
+    <cover-view catchtap="recordController" class="btn-round" wx:if="{{recording}}">
+        <cover-image class="blue recording" src="/static/record-stop-white.png"></cover-image>
+        <cover-view class="notifytext btnrecord-word">结束配音</cover-view>
+    </cover-view>
+    <cover-view catchtap="recordController" class="btn-round" wx:else>
+        <cover-image class="blue {{flagOriginalSound?'gray':''}}" src="/static/recordbook-read.png"></cover-image>
+        <cover-view class="notifytext btnrecord-word">点击配音</cover-view>
+    </cover-view>
+    <cover-view catchtap="playbackController" class="btn-oblong align-right {{isplayback&&!recording?'':'hide'}}">
+        <cover-image src="/static/recordbook-playback.png" wx:if="{{!flagSoundRecording}}"></cover-image>
+        <cover-image src="/static/recordbook-stop.png" wx:else></cover-image>
+        <cover-view class="notifytext">我的</cover-view>
+    </cover-view>
+    <cover-view class="record-style" wx:if="{{recording}}">
+        <cover-image src="/static/recordbook-read1.png"></cover-image>
+    </cover-view>
+</cover-view>
+<view class="mask" wx:if="{{one_question_over}}"></view>

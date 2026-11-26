@@ -1,0 +1,209 @@
+page {
+    background: snow;
+    height: 100%;
+}
+
+.container {
+    height: auto;
+    margin: 0;
+    padding: 0;
+}
+
+.top {
+    background-size: 100% 100%;
+    width: 100%;
+}
+
+.top image {
+    display: block;
+    height: 132rpx;
+    width: 100%;
+}
+
+.top .user-info {
+    margin-left: 30rpx;
+    overflow: hidden;
+    padding: 10rpx 0;
+}
+
+.user-info .userinfo-avatar {
+    border: 8rpx solid #62c5f1;
+    border-radius: 50%;
+    float: left;
+    height: 170rpx;
+    overflow: hidden;
+    width: 170rpx;
+}
+
+.user-info-text {
+    display: flex;
+    flex-direction: column;
+    float: left;
+    margin: 20rpx;
+}
+
+.user-info-text view {
+    margin: 10rpx 0;
+}
+
+.statistics {
+    width: 100%;
+}
+
+.statistics-top {
+    align-items: center;
+    background: #62c5f1;
+    color: #fff;
+    display: flex;
+    flex-direction: row;
+    font-size: 28rpx;
+    justify-content: space-around;
+    width: 100%;
+}
+
+.statistics-top view {
+    padding: 20rpx 0;
+    text-align: center;
+}
+
+.statistics-top view text {
+    display: block;
+}
+
+.tips {
+    color: red;
+    font-size: 26rpx;
+    margin-top: 10rpx;
+    text-align: left;
+    width: 100%;
+}
+
+.list {
+    background: #fff;
+    margin-top: 20rpx;
+    padding: 5px;
+}
+
+.list .title {
+    color: #999;
+    font-size: 23rpx;
+    font-weight: 700;
+}
+
+.item text,.list .title text {
+    display: inline-block;
+    text-align: center;
+}
+
+.item-bok {
+    height: 1000rpx;
+}
+
+::-webkit-scrollbar {
+    color: transparent;
+    height: 0;
+    width: 0;
+}
+
+.item {
+    color: #666;
+    font-size: 23rpx;
+    margin: 28rpx 0;
+}
+
+.footer {
+    background: #fff;
+    height: 100%;
+}
+
+.baseline-text {
+    color: #999;
+    font-size: 30rpx;
+    text-align: center;
+}
+
+.right-border {
+    border-right: 4rpx solid #e9e4ea;
+    height: 50rpx;
+}
+
+.marginTop {
+    border-bottom-left-radius: 25rpx;
+    border-bottom-right-radius: 25rpx;
+}
+
+.width-100 {
+    width: 100rpx;
+}
+
+.width-150 {
+    width: 150rpx;
+}
+
+.width-180 {
+    width: 180rpx;
+}
+
+.width-190 {
+    width: 190rpx;
+}
+
+.q-and-a .question-list {
+    background: #fff;
+    color: #666;
+    line-height: 1.4;
+    padding-top: 30rpx;
+    width: 100%;
+    box-shadow: 0 0 10rpx 0 white;
+}
+
+.gold-ranking {
+    background: #fff;
+    color: #666;
+    margin-top: 20rpx;
+    width: 100%;
+}
+
+.gold-ranking .title {
+    display: block;
+    font-size: 36rpx;
+    padding: 20rpx 40rpx;
+}
+
+.gold-ranking .ranking-type {
+    border-bottom: 1rpx solid #e4e4e4;
+    border-top: 1rpx solid #e4e4e4;
+    padding: 20rpx 0;
+    width: 100%;
+}
+
+.question-list .question {
+    display: block;
+    font-size: 32rpx;
+    padding: 0 40rpx;
+}
+
+.question-list .answer {
+    border-bottom: 1rpx solid #e4e4e4;
+    display: block;
+    font-size: 28rpx;
+    padding: 30rpx 40rpx;
+}
+
+.answer-item {
+    display: block;
+}
+
+.question-list .answer .answer-item .blue-dot {
+    color: #2c9ef0;
+    font-size: 40rpx;
+}
+
+.heading {
+    color: red;
+    text-align: right;
+}
+
+.heading-content {
+    font-size: 18rpx;
+}

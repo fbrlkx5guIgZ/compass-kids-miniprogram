@@ -1,0 +1,80 @@
+{
+    "pages": [
+        "pages/mylesson/mylesson",
+        "pages/lessonindex/lessonindex",
+        "pages/login/login",
+        "pages/register/register",
+        "pages/home/authenticater",
+        "pages/useredit/useredit",
+        "pages/lessonStatistics/lessonStatistics",
+        "pages/powertips/powertips",
+        "pages/my/my",
+        "pages/comwebview/comwebview"
+    ],
+    "window": {
+        "backgroundTextStyle": "light",
+        "navigationBarBackgroundColor": "#62c5f1",
+        "navigationBarTitleText": "",
+        "navigationBarTextStyle": "white"
+    },
+    "tabBar": {
+        "color": "#a8a8a8",
+        "selectedColor": "#ffda6b",
+        "borderStyle": "white",
+        "backgroundColor": "#ffffff",
+        "list": [{
+                "pagePath": "pages/mylesson/mylesson",
+                "text": "闯关训练",
+                "iconPath": "/static/mylesson-g.png",
+                "selectedIconPath": "/static/mylesson_selected.png"
+            },
+            {
+                "pagePath": "pages/my/my",
+                "text": "我的",
+                "iconPath": "/static/my-g.png",
+                "selectedIconPath": "/static/my_selected.png"
+            }
+        ]
+    },
+    "networkTimeout": {
+        "request": 12000
+    },
+    "subPackages": [{
+        "root": "package/",
+        "pages": [
+            "pages/prerevideo/prerevideo",
+            "pages/prereviewexam/prereviewexam",
+            "pages/prereviewexamend/prereviewexamend",
+            "pages/listenbook/listenbook",
+            "pages/recordbook/recordbook",
+            "pages/recordend/recordend",
+            "pages/prerepage/prerepage",
+            "pages/talkbook/talkbook",
+            "pages/prereviewend/prereviewend",
+            "pages/examsum/examsum",
+            "pages/showopus/showopus",
+            "pages/checkpointlist/checkpointlist",
+            "pages/videopart/videopart",
+            "pages/homeworkwall/homeworkwall",
+            "pages/hwdetail/hwdetail",
+            "pages/prereview/prereview"
+        ]
+    }],
+    "plugins": {},
+    "resizable": true,
+    "preloadRule": {
+        "pages/mylesson/mylesson": {
+            "network": "all",
+            "packages": [
+                "package/"
+            ]
+        }
+    },
+    "requiredBackgroundModes": [
+        "audio"
+    ],
+    "requiredPrivateInfos": [
+
+    ],
+    "lazyCodeLoading": "requiredComponents"
+}

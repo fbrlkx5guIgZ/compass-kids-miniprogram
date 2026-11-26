@@ -1,0 +1,43 @@
+<view class="container">
+    <view class="title">
+        <view class="title_text">{{titleText}}</view>
+        <text class="count">共{{count}}部分</text>
+        <view catchtap="gotoWrongPart" class="exam-sum-ok">易错题</view>
+        <view catchtap="gotoSign" class="exam-sum-ok" wx:if="{{lessontype==2}}">学习报告</view>
+        <view catchtap="gotoSign" class="exam-sum-ok" wx:if="{{lessontype==1}}">学习报告</view>
+    </view>
+    <view class="part-list">
+        <scroll-view bindscroll="scroll" class="scroll-box" scrollLeft="{{scrollLeft}}" scrollX="true">
+            <view class="big-part-box" wx:for="{{partList}}" wx:key="id">
+                <view bindtap="goAnwser" class="part-box {{index+1===sign?'animate':'normal'}}" data-bookid="{{item.bookid}}" data-examid="{{item.examid}}" data-id="{{index}}" data-iscanprogress="{{item.iscanprogress}}" data-isfull="{{item.isfull}}" data-islesson="{{item.islesson}}" data-isnew="{{item.isnew}}" data-partid="{{item.partid}}" data-srctype="{{item.srctype}}" data-taskid="{{item.teskid}}" data-type="{{item.type}}" data-url="{{item.url}}">
+                    <view class="scorestyle {{item.scorestyle}}-image" wx:if="{{item.score}}"></view>
+                    <view class="scorestyle excellent-image" wx:elif="{{lock[index]==0&&(lock[index+1]==0||lock.length==index)}}"></view>
+                    <view class="part-no" wx:if="{{index+1<10}}">0{{index+1}}</view>
+                    <view class="part-no" wx:else>{{index+1}}</view>
+                    <view class="part-title">{{item.title}}</view>
+                    <view class="part-image">
+                        <image mode="widthFix" src="/static/manual.png"></image>
+                    </view>
+                    <view class="part-score {{item.scorestyle}}" wx:if="{{item.score}}">得分{{item.score}}</view>
+                    <view class="part-score excellent" wx:elif="{{lock[index]==0&&(lock[index+1]==0||lock.length==index)&&item.type==5}}">已查看</view>
+                    <view class="part-score excellent" wx:elif="{{lock[index]==0&&(lock[index+1]==0||lock.length==index)&&item.type!=5}}">已完成</view>
+                    <view class="part-score {{item.scorestyle}}" wx:else>　</view>
+                    <view class="part-btn">开始闯关</view>
+                    <view catchtap="cannotGo" class="mask" wx:if="{{lock[index]}}">
+                        <view class="lock-img-box">
+                            <image src="/static/lock.png"></image>
+                        </view>
+                        <view class="lock-tip">
+                            <text decode="{{true}}">前面的关卡闯关成功后,</text>
+                            <text>才可以到达这一关卡哦。</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+    <view class="mask-video" wx:if="{{prerevideo_play}}">
+        <image catchtap="closevideo" class="close-video" src="/static/close.png"></image>
+        <video autoplay="{{true}}" bindended="videoend" class="prerevideo" controls="{{true}}" enablePlayGesture="{{true}}" enableProgressGesture="{{false}}" id="prerevideo" showProgress="{{false}}" src="{{videourl}}" wx:if="{{prerevideo_play}}"></video>
+    </view>
+</view>

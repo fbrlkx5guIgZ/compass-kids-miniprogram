@@ -1,0 +1,8 @@
+{
+    "backgroundTextStyle": "dark",
+    "navigationBarTitleText": "闯关错题集",
+    
+    
+    "enablePullDownRefresh": false,
+    "usingComponents": {}
+}

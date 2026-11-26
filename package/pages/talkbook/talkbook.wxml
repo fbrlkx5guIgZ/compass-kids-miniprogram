@@ -1,0 +1,64 @@
+<view class="container {{current>=pagelength&&current!=null?'back-image':''}}" wx:if="{{downloadFinish}}">
+    <view class="end-data" wx:if="{{current>=pagelength&&current!=null}}">
+        <!-- <image class="user-photo" src="{{usernkphoto}}"></image> -->
+        <image class="user-photo" src="/static/nologin.png"></image>
+        <text class="user-nickname">{{usernickname}}</text>
+        <text class="end-tips">{{isCompletedText}}</text>
+    </view>
+    <view class="btns-release" wx:if="{{current>=pagelength&&current!=null}}">
+        <button type="default" animation="{{animationData}}" bindtap="releaseActionNew" class="green" wx:if="{{!isReleaseSuccess&&!isUploading}}">
+            <text>保存作业</text>
+        </button>
+    </view>
+    <view class="pageShow">
+        <view class="pagenumber {{current<pagelength||current==null?'':'hide'}}"> {{currentPage}}/{{pagelength}}</view>
+        <text class="tip {{current<pagelength||current==null?'':'hide'}}">（滑动翻页）</text>
+        <swiper autoplay="{{autoplay}}" bindanimationfinish="animationfinish" bindchange="swiperChange" class="banner" current="{{current}}" duration="{{duration}}" indicatorDots="{{indicatorDots}}" interval="{{interval}}" style="height:950rpx">
+            <swiper-item class="swiper-item-class" wx:if="{{item.id}}" wx:for="{{pagelist}}" wx:key="*this">
+                <view class="tbook-img">
+                    <image class="dialogbox-faceimg" src="{{user_img}}"></image>
+                    <image class="slide-image" mode="widthFix" src="{{item.pageimg}}"></image>
+                </view>
+                <view class="dialogbox">
+                    <view class="dialogbox-info">
+                        <image class="dialogbox-faceimg" src="{{user_img}}"></image>
+                        <view bindtap="audioController" class="dialogbox-audio dialog-left">
+                            <image class="dialogbox-audio-img" src="{{btnstopsrc}}"></image>
+                        </view>
+                    </view>
+                    <view class="dialogbox-info flex-right" wx:if="{{isplayback}}">
+                        <view bindtap="playbackController" class="dialogbox-audio dialog-right">
+                            <image class="dialogbox-audio-img margin-" src="{{btnplaybacksrc}}"></image>
+                        </view>
+                        <image class="dialogbox-faceimg" src="{{usernkphoto}}"></image>
+                    </view>
+                </view>
+            </swiper-item>
+            <swiper-item class="swiper-item-class">
+                <image class="end-image" mode="widthFix"></image>
+            </swiper-item>
+        </swiper>
+    </view>
+    <view class="btns {{isIphonex?'iphonex_btns_bottom':''}} " wx:if="{{current<pagelength||current==null}}">
+        <view class="btnrecord " wx:if="{{!flagOriginalSound&&!buttunisgray}}">
+            <!-- <image class="blue {{recording?'recordingbg':''}}" src="{{btnrecordsrc}}"></image> -->
+            <recorder bindover="onRecordOver"></recorder>
+        </view>
+        <!-- <view class="btnrecord "> -->
+        <view class="btnrecord " wx:elif="{{flagOriginalSound||buttunisgray}}">
+            <image class="gray {{recording?'recordingbg':''}}" src="{{btnrecordsrc}}"></image>
+        </view>
+    </view>
+</view>
+<!-- <view class="next-btn-group {{isIphonex?'iphonex_bottom':''}} " style="background:{{nextokbgc}}" wx:if="{{current<pagelength||current==null}}">
+    <view catchtap="swiperBtnChange" class="next-btn-confirm">NEXT</view>
+</view> -->
+<view catchtap="closepopup" class="back" wx:if="{{showScore}}"></view>
+<view class="score-box" wx:if="{{showScore}}">
+    <view class="score-inner-box">
+        <image src="{{scoreImage}}"></image>
+        <image class="score-box_star" mode="widthFix" src="{{now_star}}"></image>
+        <text class="tips_word">{{style_word}}</text>
+    </view>
+</view>
+<downloadmask wx:if="{{!downloadFinish}}" downloadProgress="{{downloadProgress}}"></downloadmask>

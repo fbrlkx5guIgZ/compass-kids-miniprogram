@@ -1,0 +1,111 @@
+<view class="container">
+    <inte-notice bindclose="inteClose" inte="{{inte}}" inteNotice="{{inteNotice}}" inteText="{{inteText}}"></inte-notice>
+    <swiper autoplay="{{autoplay}}" circular="{{circular}}" class="img_autoplay" duration="{{duration}}" indicatorActiveColor="{{indicatoractivecolor}}" indicatorColor="{{indicatorcolor}}" indicatorDots="{{indicatorDots}}" interval="{{interval}}">
+        <swiper-item catchtap="clickNavimg" data-id="{{item.id}}" data-title="{{item.title}}" data-type="{{item.urltype}}" data-url="{{item.url}}" wx:for="{{imgUrls}}">
+            <image class="slide-image" src="{{item.navimg}}"></image>
+        </swiper-item>
+    </swiper>
+    <block wx:if="{{isstu}}">
+        <view class="header">
+            <view style="position:relative;">
+                <text class="font-45">每日输入</text>
+                <text style="color:#bfbfbf;font-size: 20rpx;margin-left: 10rpx;">今日{{dailydata.sumData.times}}分钟 累计{{dailydata.sumData.sumtimes}}小时</text>
+            </view>
+            <view catchtap="gotoTaskDetail" style="display: flex;align-items: center;align-self: flex-end;">
+                <image mode="widthFix" src="/static/muen.png" style="width:30rpx;"></image>
+                <text style="color: #bfbfbf;font-size: 24rpx;margin-left: 10rpx;">输入详情</text>
+            </view>
+        </view>
+        <view class="task_box" wx:if="{{false}}">
+            <view catchtap="gotoComVideoPlay" class="box_item" data-type="1" wx:if="{{dailydata.wData}}">
+                <view class="box_content_completed" style="color: #34699D;">今日已看{{dailydata.wData.times}}分钟</view>
+                <image mode="widthFix" src="http://img.nicekid.com/minPro_look.png" style="width: 100%;"></image>
+                <view class="box_content_abolute">
+                    <view style="width: 100rpx;height: 100rpx;" wx:if="{{dailydata.wData.inteflg==1}}">
+                        <image alt="" mode="widthFix" src="http://img.nicekid.com/minPro_ylq.png" style="width:100%;"></image>
+                    </view>
+                    <view catchtap="getInte" data-status="{{dailydata.wstatusCode}}" data-type="1" style="width: 100rpx;height: 100rpx;" wx:else>
+                        <image alt="" mode="widthFix" src="http://img.nicekid.com/minPro_wlq.png" style="width:100%;"></image>
+                    </view>
+                </view>
+            </view>
+            <view catchtap="gotoComVideoPlay" class="box_item" data-type="2">
+                <view class="box_content_completed" style="color: #34699D;">今日已读{{dailydata.rData.times}}分钟</view>
+                <image mode="widthFix" src="http://img.nicekid.com/minPro_read.png" style="width: 100%;"></image>
+                <view class="box_content_abolute">
+                    <view style="width: 100rpx;height: 100rpx;" wx:if="{{dailydata.rData.inteflg==1}}">
+                        <image alt="" mode="widthFix" src="http://img.nicekid.com/minPro_ylq.png" style="width:100%;"></image>
+                    </view>
+                    <view catchtap="getInte" data-status="{{dailydata.rstatusCode}}" data-type="2" style="width: 100rpx;height: 100rpx;" wx:else>
+                        <image alt="" mode="widthFix" src="http://img.nicekid.com/minPro_wlq.png" style="width:100%;"></image>
+                    </view>
+                </view>
+            </view>
+            <view catchtap="gotoFMPlay" class="box_item">
+                <view class="box_content_completed" style="color: #34699D;">今日已听{{dailydata.lData.times}}分钟</view>
+                <image mode="widthFix" src="http://img.nicekid.com/minPro_listen.png" style="width: 100%;"></image>
+                <view class="box_content_abolute">
+                    <view style="width: 100rpx;height: 100rpx;" wx:if="{{dailydata.lData.inteflg==1}}">
+                        <image alt="" mode="widthFix" src="http://img.nicekid.com/minPro_ylq.png" style="width:100%;"></image>
+                    </view>
+                    <view catchtap="getInte" data-status="{{dailydata.lstatusCode}}" data-type="3" style="width: 100rpx;height: 100rpx;" wx:else>
+                        <image alt="" mode="widthFix" src="http://img.nicekid.com/minPro_wlq.png" style="width:100%;"></image>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <text class="nocontent" wx:else>暂无</text>
+        <block wx:if="{{dailydata.videolist.length>0}}">
+            <view class="header">
+                <view style="position:relative;">
+                    <text class="font-45">动画图书馆</text>
+                    <text style="color:#bfbfbf;font-size: 20rpx;margin-left: 10rpx;">今日{{dailydata.vData.times}}分钟 累计{{dailydata.vData.sumtimes}}小时</text>
+                </view>
+                <view catchtap="getVideoListRand" style="display: flex;align-items: center;align-self: flex-end;">
+                    <image mode="widthFix" src="/static/muen.png" style="width:30rpx;"></image>
+                    <text style="color: #bfbfbf;font-size: 24rpx;margin-left: 10rpx;">获取更多</text>
+                </view>
+            </view>
+            <view class="video_box" wx:if="{{false}}">
+                <view catchtap="gotoVideoLibrary" class="box_item" data-index="{{index}}" data-pid="{{item.id}}" style="margin-bottom: 20rpx;" wx:for="{{dailydata.videolist}}">
+                    <image mode="aspectFill" src="{{item.poster}}" style="width: 100%;border-radius: 10rpx;height:220rpx;"></image>
+                    <view class="videotag" wx:if="{{item.atype}}">{{item.atype}}</view>
+                    <view class="box_content">
+                        <view class="box_content_name" style="color: #888;">{{item.name}}</view>
+                        <view class="box_content_cname" style="color: #888;">{{item.cname}}</view>
+                    </view>
+                </view>
+            </view>
+            <text class="nocontent" wx:else>暂无</text>
+        </block>
+    </block>
+    <block wx:if="{{articledata.length>0}}">
+        <view class="header">
+            <text class="font-45">学习之星</text>
+        </view>
+        <view catchtap="gotoarticle" class="viewcard mynavigate" data-id="{{item.id}}" wx:for="{{articledata}}">
+            <view class="viewcard-img">
+                <image src="{{item.cover}}"></image>
+            </view>
+            <view class="viewcontent">
+                <view class="viewcontent-title">{{item.title}}</view>
+                <view class="viewcontent-date">{{item.ctime}}</view>
+            </view>
+        </view>
+    </block>
+    <view class="lessonindex-footer">
+        <view>
+            <image mode="widthFix" src="/static/lessonindex-footer.png"></image>
+        </view>
+        <text>——Compass Kids——</text>
+    </view>
+</view>
+<view class="viewmodal_mask" wx:if="{{showViewModalMask}}"></view>
+<view class="viewmodal" wx:if="{{modalData.state&&showViewModal}}">
+    <view catchtap="tapModalContent" class="viewmodal_content">
+        <image alt="" mode="widthFix" src="{{modalData.img}}" wx:if="{{modalData.img}}"></image>
+    </view>
+    <view catchtap="closeModal" class="viewmodal_close" wx:if="{{modalData.susstate==0}}">
+        <image alt="" mode="widthFix" src="/static/close.png"></image>
+    </view>
+</view>

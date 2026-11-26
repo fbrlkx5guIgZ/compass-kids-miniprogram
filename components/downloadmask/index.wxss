@@ -1,0 +1,61 @@
+/* components/downloadmask/index.wxss */
+.downloadmask {
+    position: fixed;
+    width: 100%;
+}
+
+.downloadmask {
+    height: 100vh;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    background-color: snow;
+}
+
+.progressBox {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    width: 800rpx;
+    flex-direction: column;
+    position: relative;
+}
+
+@keyframes walk {
+    0% {
+        bottom: -10%;
+    }
+    100% {
+        bottom: 10%;
+    }
+}
+
+.progressBox>image {
+    width: 150rpx;
+    height: 150rpx;
+    position: absolute;
+    animation-name: walk;
+    animation-duration: .1s;
+    animation-iteration-count: infinite;
+    transform: rotateY(180deg);
+}
+
+.downloadText {
+    /* position: absolute; */
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    font-size: smaller;
+    /* font-weight: bold; */
+    height: 40px;
+    justify-content: space-around;
+}
+
+.loadprogress {
+    width: 650rpx;
+    /* transform: rotateY(180deg); */
+}

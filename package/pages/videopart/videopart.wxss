@@ -1,0 +1,54 @@
+video {
+    height: 1205rpx;
+    width: 100%;
+}
+
+.video-progress-box {
+    align-items: center;
+    bottom: 20rpx;
+    display: flex;
+    justify-content: space-around;
+    position: absolute;
+    width: 100%;
+    z-index: 99;
+}
+
+.video-btn-play {
+    width: 60rpx;
+}
+
+.video-btn-play image {
+    width: 100%;
+}
+
+.video-btn-full {
+    width: 60rpx;
+}
+
+.video-btn-full image {
+    width: 100%;
+}
+
+.video-progress-out {
+    background: #fff;
+    border: 1rpx solid #f3701c;
+    border-radius: 10rpx;
+    height: 20rpx;
+    overflow: hidden;
+    position: relative;
+    width: 480rpx;
+}
+
+.video-progress-in {
+    background: #f3701c;
+    height: 100%;
+}
+
+.video-progress-slider {
+    background: #f3701c;
+    border-radius: 0 10rpx 10rpx 0;
+    height: 20rpx;
+    position: absolute;
+    top: 0;
+    width: 20rpx;
+}
