@@ -16,7 +16,7 @@
         <view class="assets">
             <view catchtap="gotoMlleft" class="assets-item">
                 <text class="color-orange-50">{{session.mlleft?session.mlleft:0}}</text>
-                <text class="font-30-g">剩余</text>
+                <text class="font-30-g">课时</text>
             </view>
             <view catchtap="gotoInterecord" class="assets-item">
                 <text class="color-orange-50">{{session.integral?session.integral:0}}</text>
