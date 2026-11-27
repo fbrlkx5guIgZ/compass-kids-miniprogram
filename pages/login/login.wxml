@@ -6,16 +6,15 @@
     </view>
     <view class="login-box">
         <view class="login-item">
-            <input bindinput="userInputEvent" placeholder="请输入账号" placeholderClass="phstyle" type="number"></input>
+            <input bindinput="userInputEvent" placeholder="请输入账号" placeholderClass="phstyle" type="text"></input>
         </view>
         <view class="login-item">
             <input bindinput="passInputEvent" placeholder="请输入密码" placeholderClass="phstyle" type="password"></input>
         </view>
         <view class="helper">
-            <view bindtap="forgottenTab" class="login-forgotten">微信验证登录</view>
             <view bindtap="forgottenTab" class="login-forgotten">忘记密码</view>
         </view>
-        <button bindtap="loginTab" class="login-button" openType="getUserInfo">登录</button>
+        <button bindtap="loginTab" class="login-button" disabled="{{loggingIn}}">{{loggingIn ? '登录中…' : '登录'}}</button>
     </view>
     <view class="after">
         <view bindtap="signupTab" class="signup-box" wx:if="{{forgotten!=1}}">还没有账号?注册</view>

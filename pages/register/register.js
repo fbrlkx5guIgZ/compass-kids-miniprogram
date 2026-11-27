@@ -5,12 +5,10 @@ Page({
         sendVerifyUrl: "https://www.compass-kids.com/Vapp/User/sendVerifyAction",
         resetUserUrl: "https://www.compass-kids.com/Vapp/User/resetUserAction",
         regUserUrl: "https://www.compass-kids.com/Vapp/User/regUserAction",
-        BindWxUrl: "https://www.compass-kids.com/Vapp/User/BindWx",
         navimgurl: "/static/slider.jpg",
         user: "",
         phone: NaN,
         email: "",
-        openid: "",
         passwd: "",
         code: "",
 
@@ -19,45 +17,11 @@ Page({
         ageindex: 0,
         z: "验证",
         currentTime: 61,
-        disabled: !1
+        disabled: !1,
+        showUnfinishedFeatures: wx.getAccountInfoSync().miniProgram.envVersion !== 'release'
     },
     getPhoneNumber(e) {
         console.log(e.detail.code)
-    },
-    wxlogin() {
-        const that = this
-        wx.login({
-            success: function (a) {
-                // debugger
-                var o = a.code;
-                o && console.log("获取用户登录凭证：" + o), app.request({
-                    url: that.data.BindWxUrl,
-                    data: {
-                        code: o
-                    },
-                    success: function (e) {
-                        // debugger
-                        switch (e.statusCode) {
-                            case 200:
-                                that.setData({
-                                    openid: e.data
-                                })
-                                break;
-
-                            default:
-                                wx.showToast({
-                                    title: e.data,
-                                    icon: "none",
-                                    duration: 5 * 1000
-                                });
-                        }
-                    }
-                });
-            },
-            fail: function (e) {
-                console.log("获取登录态失败：" + e.errMsg);
-            }
-        })
     },
     genEnCode(length, hasNum, hasChar, hasSymbol, caseSense, lowerCase) {
         var m = "";
@@ -131,7 +95,6 @@ Page({
     },
     onLoad: function (e) {
         this.setData({
-            forgotten: e.forgotten,
             user: e.user
         }), wx.setNavigationBarTitle({
             title: "Compass Kids"
@@ -153,6 +116,11 @@ Page({
     verifyInputEvent: function (e) {
         this.setData({
             verifycode: e.detail.value
+        });
+    },
+    passInputEvent: function (e) {
+        this.setData({
+            passwd: e.detail.value
         });
     },
     signupTab: function () {
@@ -308,13 +276,26 @@ Page({
     registerUserTap: function () {
         // debugger
         var e = this,
-            s = this.data.user
+            s = this.data.user.trim()
+        if (!s) {
+            wx.showToast({
+                title: '请设置账号',
+                icon: 'none'
+            })
+            return
+        }
+        if (!this.data.passwd) {
+            wx.showToast({
+                title: '请设置密码',
+                icon: 'none'
+            })
+            return
+        }
         const url = this.data.code ? this.data.resetUserUrl : this.data.regUserUrl
         const data = {
             user: s,
             phone: e.data.phone,
             email: e.data.email,
-            openid: e.data.openid,
             passwd: e.data.passwd,
             code: e.data.code
         }
