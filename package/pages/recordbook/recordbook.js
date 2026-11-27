@@ -69,7 +69,29 @@ Page({
     },
     onRecordOver(event) {
         this.setData({
-            tempFilePath: event.detail.tempFilePath
+            tempFilePath: event.detail.tempFilePath,
+            recording: false
+        })
+    },
+    onRecordStart() {
+        this.innerAudioContext && this.innerAudioContext.stop()
+        this.playbackinnerAudioContext && this.playbackinnerAudioContext.stop()
+        this.hintinnerAudioContext && this.hintinnerAudioContext.stop()
+        this.setData({
+            recording: true,
+            flagOriginalSound: false,
+            flagSoundRecording: false
+        })
+    },
+    onRecordStop() {
+        this.setData({
+            recording: false
+        })
+    },
+    showAudioBusyTip() {
+        wx.showToast({
+            title: this.data.flagOriginalSound || this.data.flagSoundRecording ? "请先停止播放" : "请稍候再录音",
+            icon: "none"
         })
     },
     onLoad: function (t) {
@@ -586,6 +608,13 @@ Page({
         }), this.recorderManager.onFrameRecorded(function (t) {});
     },
     playbackController: function () {
+        if (this.data.recording) {
+            wx.showToast({
+                title: "请先结束录音",
+                icon: "none"
+            })
+            return
+        }
         var t = this.data.pagelist,
             e = this.data.current ? this.data.current : 0,
             a = this.data.flagOriginalSound,
@@ -1062,3 +1091,4 @@ Page({
         }) : wx.showLoading());
     }
 });
+
