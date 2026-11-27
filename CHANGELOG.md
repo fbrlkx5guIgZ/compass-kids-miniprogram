@@ -1,5 +1,7 @@
 # Changelog
 
+版本格式为 `MAJOR.MINOR.PATCH`。开发预览不代表正式发布；只有完成检查、提交、上传状态和阻塞项记录后，版本才算发布。
+
 ## Unreleased
 
 ### Authentication
@@ -35,3 +37,12 @@
 - The backend must exchange the WeChat phone authorization code before password reset can work in production.
 - Authentication response validation and password policy still need a backend-aligned pass.
 - The UI is being migrated toward a shared design system; existing learning pages still contain legacy styles.
+
+## Release records
+
+| Version | Date | Commit | Preview | Experience | Production | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2.11 | 线上基线 | `origin/main` before local reconstruction | N/A | N/A | Existing online version | Current production reference supplied by the owner. |
+| 2.11-local | 2026-11-27 | `b2ecb44` | Sent | Not uploaded | Not published | Local reconstruction and fixes; phone authorization still requires backend support. |
+
+`2.11-local` is a development tracking label, not a production version. Before an experience upload, replace it with the approved `MAJOR.MINOR.PATCH` version and move the relevant `Unreleased` entries into that dated release section.

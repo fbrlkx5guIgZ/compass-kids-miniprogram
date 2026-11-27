@@ -17,6 +17,23 @@ This repository is a WeChat Mini Program. Keep changes small, preserve existing 
 - For changed templates or styles, run the corresponding WeChat `compile_wxml` or `compile_wxss` check when available.
 - After a functional change, send a development preview. Do not upload an experience version or publish production unless explicitly requested.
 
+## Change and release records
+
+Every functional change must update `CHANGELOG.md` under `Unreleased` before it is committed. Update `README.md` when the developer workflow, project structure, API contract, configuration, or release process changes; routine bug fixes do not need a README edit.
+
+Use this order:
+
+1. Implement the smallest functional change.
+2. Add a concise entry to `CHANGELOG.md` with the user-visible behavior and any backend dependency.
+3. Run checks and send a development preview.
+4. Commit the functional change with one Conventional Commit message.
+5. If the change is approved for a release, choose the next version and move the relevant `Unreleased` entries into a dated version section.
+6. Record the version, date, commit, preview/experience status, and known blockers in the release table.
+
+Version numbers use `MAJOR.MINOR.PATCH`: MAJOR for incompatible product/API changes, MINOR for new compatible features, and PATCH for fixes. The WeChat upload version must match the release record. A development preview does not increment the release version.
+
+Do not call a version released until the code is committed, checks pass, the requested preview or experience upload succeeds, and the release record is complete.
+
 ## Commit rules
 
 Use one functional topic per commit and Conventional Commit prefixes:
