@@ -57,7 +57,7 @@ page {
 .helper {
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: flex-end;
     width: 60%;
     position: ab;
 }
@@ -98,3 +98,4 @@ page {
     justify-content: center;
     align-items: center;
 }
+

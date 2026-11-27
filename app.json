@@ -4,7 +4,7 @@
         "pages/lessonindex/lessonindex",
         "pages/login/login",
         "pages/register/register",
-        "pages/home/authenticater",
+        "pages/resetpassword/resetpassword",
         "pages/useredit/useredit",
         "pages/lessonStatistics/lessonStatistics",
         "pages/powertips/powertips",
@@ -78,3 +78,4 @@
     ],
     "lazyCodeLoading": "requiredComponents"
 }
+
