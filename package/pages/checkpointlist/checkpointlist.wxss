@@ -101,8 +101,10 @@
 
 .checkpointlist {
   background: #fff;
+  box-sizing: border-box;
   flex-direction: column;
-  min-height: 826rpx;
+  min-height: calc(100vh - 400rpx);
+  padding-bottom: calc(32rpx + env(safe-area-inset-bottom));
   width: 100%;
 }
 
@@ -120,7 +122,7 @@
 }
 
 .checkpoint-item:last-child {
-  margin-bottom: 140rpx;
+  margin-bottom: 0;
 }
 
 .point {
@@ -261,3 +263,4 @@
 .hidepage {
   opacity: 0;
 }
+

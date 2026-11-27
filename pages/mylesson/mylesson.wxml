@@ -29,6 +29,7 @@
             <icon catchtap="cancelname" color="red" size="23" type="cancel" class="confirm"></icon>
         </view>
     </view>
+    <view id="lesson-list-top"></view>
     <block wx:for="{{sllist}}">
         <view catchtap="gotoCheckPoint" class="viewcard" data-cclassid="{{item.cclassid}}" data-classid="{{item.classid}}" data-classlevel="{{item.classlevel}}" data-classtype="{{item.classtype}}" data-clessonid="{{item.clessonid}}" data-displayidx="1" data-id="{{index}}" data-isprelesson="1" data-lessonid="{{item.lessonid}}" data-lessonno="{{item.lessonno}}" data-lessontype="1" data-precomplete="0" data-starttime="{{item.starttime}}" data-version="{{item.version}}" data-lock="{{item.lock}}">
             <view class="viewcard-header">
@@ -121,7 +122,7 @@
         <view catchtap="gotoCheckPoint" class="viewcard _{{item.starttime}}" data-cclassid="{{item.cclassid}}" data-classid="{{item.classid}}" data-classlevel="{{item.classlevel}}" data-classtype="{{item.classtype}}" data-clessonid="{{item.clessonid}}" data-displayidx="{{item.displayidx || 1}}" data-id="{{index}}" data-isprelesson="0" data-lessonid="{{item.lessonid}}" data-lessonno="{{item.lessonno}}" data-lessontype="1" data-precomplete="{{item.precomplete}}" mark:data-starttime="{{item.starttime}}" data-version="{{item.version}}" data-lock="{{item.lock}}">
             <view class="viewcard-header">
                 <view>
-                    <text class="admin" catchtap="set_time" wx:if="{{admin}}">调课</text>
+                    <text class="admin" catchtap="set_time" wx:if="{{admin && name}}">调课</text>
                     <view catchtap="book" class="viewcard-header-level" wx:if="{{item.lock=='1'&&!issharePage}}">订阅</view>
                     <text class="viewcard-header-time">{{item.date}}</text>
                 </view>
@@ -136,8 +137,8 @@
             <view class="viewcard-content">
                 <!-- {{item.lock}} -->
                 <icon class="complete_icon" type="waiting" size="80rpx" color="silver" wx:if="{{item.lock=='1'&&!issharePage}}"></icon>
-                <image class="complete_icon" mode="widthFix" src="/static/comp_yiwancheng.png" wx:elif="{{item.complete=='1'&&item.precomplete=='1'&&item.resetcomplete=='1'&&!issharePage}}"></image>
                 <image class="complete_icon" mode="widthFix" src="/static/comp_yichongzhi.png" wx:elif="{{item.resetcomplete=='0'&&!issharePage}}"></image>
+                <image class="complete_icon" mode="widthFix" src="/static/comp_yiwancheng.png" wx:elif="{{item.isCompleted&&!issharePage}}"></image>
                 <image class="complete_icon" mode="widthFix" src="/static/comp_weiwancheng.png" wx:elif="{{!issharePage}}"></image>
 
                 <image mode="heightFix" class="cover" src="{{item.lessoncover}}"></image>
@@ -145,11 +146,11 @@
                     <text>{{item.lessonname}}</text>
                     <block wx:if="{{!issharePage}}">
                         <view class="lesson-star">
-                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.total>0||item.total==null&&item.complete==1}}"></image>
+                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.starScore>0}}"></image>
                             <image src="/static/lesson-star.png" wx:else></image>
-                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.total>=60||item.total==null&&item.complete==1}}"></image>
+                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.starScore>=60}}"></image>
                             <image src="/static/lesson-star.png" wx:else></image>
-                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.total>=80||item.total==null&&item.complete==1}}"></image>
+                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.starScore>=80}}"></image>
                             <image src="/static/lesson-star.png" wx:else></image>
                         </view>
                         <text style="font-size:25rpx;color:#a1a2a3;margin-bottom:0;margin-top:10rpx;">基础关 {{item.ycompnum||0}} 次，提升关 {{item.compnum||0}} 次</text>
@@ -249,3 +250,4 @@
         <text catchtap="compDateSeletor" style="width: 50%;text-align: center;font-size: 35rpx;color: #fff;">确认</text>
     </view>
 </view>
+

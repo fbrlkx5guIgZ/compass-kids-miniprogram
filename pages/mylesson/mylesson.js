@@ -9,6 +9,46 @@ plugin
     .use(todo)
     .use(selectable)
 
+function getLocalDateParts(timestamp) {
+    const date = new Date(timestamp)
+    const year = date.getFullYear()
+    const month = date.getMonth() + 1
+    const day = date.getDate()
+    return {
+        year,
+        month,
+        date: day,
+        text: `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+    }
+}
+
+function filterLessons(lessons, query) {
+    const keyword = String(query || '').trim().toLowerCase()
+    if (!keyword) {
+        return lessons
+    }
+    return lessons.filter(item => [
+        item.lessonname,
+        item.classlevel,
+        item.lessonno,
+        item.lessonweek,
+        item.lessontime,
+        item.date
+    ].some(value => value !== undefined && value !== null && String(value).toLowerCase().includes(keyword)))
+}
+
+function mergeLessons(existing, incoming) {
+    const seen = new Set(existing.map(item => [item.lessonid, item.starttime, item.classid, item.cclassid].join('|')))
+    return existing.concat(incoming.filter(item => {
+        const key = [item.lessonid, item.starttime, item.classid, item.cclassid].join('|')
+        if (seen.has(key)) {
+            return false
+        }
+        seen.add(key)
+        return true
+    }))
+}
+
 const app = getApp();
 // app.globalData.token = 'admin'
 
@@ -20,6 +60,7 @@ Page({
         setTimeAPI: 'https://api.example.com/setTime',
         sllist: [],
         ellist: [],
+        allEllist: [],
         ellistflg: !1,
         loadflg: !1,
         isEmpty: !1,
@@ -61,11 +102,14 @@ Page({
         earliestDate: NaN
     },
     onLoad: function () {
+        this._loadGeneration = (this._loadGeneration || 0) + 1
+        this._loadingLessons = false
         // debugger
         this.setData({
             page: 1,
             isEmpty: false,
             ellist: [],
+            allEllist: [],
             searchString: "",
             admin: app.globalData.admin,
             earliestDate: NaN
@@ -79,18 +123,22 @@ Page({
         });
     },
     load() {
+        if (this._loadingLessons) {
+            return
+        }
+        this._loadingLessons = true
+        const loadGeneration = this._loadGeneration
         // debugger
         var e = this,
             t = this.data.ellistflg,
             s = this.data.isEmpty,
-            a = this.data.ellist,
-            i = this.data.searchString,
+            a = this.data.allEllist,
             n = app.globalData.token,
             o = this.data.selecteddate;
         // debugger
         const data = {
             token: app.globalData.token,
-            searchString: i,
+            searchString: this.data.searchString,
             selecteddate: o,
             limit: 1,
             page: this.data.page,
@@ -110,6 +158,9 @@ Page({
             url: this.data.getElListApi,
             data,
             success(t) {
+                if (loadGeneration !== e._loadGeneration) {
+                    return
+                }
                 wx.hideLoading()
                 wx.stopPullDownRefresh()
                 // debugger
@@ -122,12 +173,16 @@ Page({
                         // debugger
                         try {
                             const start_time = new Date(item.starttime * 1000)
-                            const [year, month, date] = start_time.toLocaleDateString().match(/\d+/g)
+                            const { year, month, date, text } = getLocalDateParts(item.starttime * 1000)
                             earliestDate = earliestDate < start_time ? earliestDate : start_time
-                            item.date = start_time.toLocaleDateString().replace(/\//g, '-')
+                            item.date = text
                             if (new Date() < start_time) {
                                 item.lock = true
                             }
+                            const hasScore = item.total !== undefined && item.total !== null && item.total !== ""
+                            const score = Number(item.total)
+                            item.isCompleted = Number(item.complete) === 1
+                            item.starScore = hasScore && Number.isFinite(score) ? score : (item.isCompleted ? 100 : 0)
                             // debugger
                             e.calendar.setTodos({
                                 // 待办点标记设置
@@ -146,16 +201,20 @@ Page({
                             console.log('set')
                         } catch (error) {}
                     }
-                    a = a.concat(s)
+                    a = mergeLessons(a, s)
                     e.setData({
-                        ellist: a,
+                        allEllist: a,
+                        ellist: filterLessons(a, e.data.searchString),
+                        isEmpty: !s.length,
                         earliestDate
                     });
                     // debugger
-                    if (e.data.scheduleDate && e.data.earliestDate > e.data.scheduleDate) {
+                    const hasSearchResult = filterLessons(a, e.data.searchString).length > 0
+                    if ((e.data.scheduleDate && e.data.earliestDate > e.data.scheduleDate) ||
+                        (s.length > 0 && e.data.searchString && !hasSearchResult)) {
                         e.loadmore()
                     } else {
-                        const [year, month] = earliestDate.toLocaleDateString().match(/\d+/g).map(value => Number(value))
+                        const { year, month } = getLocalDateParts(earliestDate.getTime())
                         // debugger
                         e.calendar.jump({
                             year,
@@ -179,10 +238,23 @@ Page({
                         })
                     }
                 }
+            },
+            fail() {
+                if (loadGeneration === e._loadGeneration) {
+                    wx.hideLoading()
+                }
+            },
+            complete() {
+                if (loadGeneration === e._loadGeneration) {
+                    e._loadingLessons = false
+                }
             }
         })
     },
     loadmore() {
+        if (this._loadingLessons) {
+            return
+        }
         const page = this.data.page + 1
         this.setData({
             page
@@ -208,7 +280,7 @@ Page({
     },
     gotoCheckPoint: function (e) {
         // debugger
-        if (!this.data.issharePage && !e.currentTarget.dataset.lock) {
+        if (!this.data.issharePage && (!e.currentTarget.dataset.lock || this.data.admin)) {
             wx.showLoading({
                 title: "加载中……",
                 mask: !0
@@ -273,8 +345,7 @@ Page({
         }
     },
     set_time(e) {
-        const lesson_date = new Date(e.mark['data-starttime'] * 1000)
-        const [year, month, date] = lesson_date.toLocaleDateString().match(/\d+/g).map(value => Number(value))
+        const { year, month, date } = getLocalDateParts(e.mark['data-starttime'] * 1000)
         this.setData({
             showTimesetter: true,
             showDateSelector: true
@@ -311,10 +382,12 @@ Page({
         })
     },
     onPullDownRefresh: function () {
-        // debugger
+        this._loadGeneration = (this._loadGeneration || 0) + 1
+        this._loadingLessons = false
         this.setData({
             page: 1,
             ellist: [],
+            allEllist: [],
             isEmpty: false
         })
         this.load()
@@ -328,15 +401,17 @@ Page({
         };
     },
     searchInput: function (e) {
-        var t = e.detail.value;
         this.setData({
-            searchString: t
+            searchString: e.detail.value
         });
     },
     searchConfirm: function () {
+        this._loadGeneration = (this._loadGeneration || 0) + 1
+        this._loadingLessons = false
         this.setData({
-            ellist: [],
             page: 1,
+            ellist: [],
+            allEllist: [],
             isEmpty: false
         })
         this.load()
@@ -443,11 +518,31 @@ Page({
         });
     },
     scroll(start_time) {
-        // debugger
-        wx.pageScrollTo({
-            selector: Number(start_time) ? '._'.concat(start_time) : '.viewcard',
-            duration: 100,
-            offsetTop: -50
+        const timestamp = Number(start_time)
+        if (timestamp) {
+            wx.pageScrollTo({
+                selector: '._'.concat(timestamp),
+                duration: 100,
+                offsetTop: -50
+            })
+            return
+        }
+        const query = wx.createSelectorQuery()
+        query.select('#lesson-list-top').boundingClientRect()
+        query.select('.header').boundingClientRect()
+        query.selectViewport().scrollOffset()
+        query.exec(function (result) {
+            const anchor = result[0]
+            const header = result[1]
+            const viewport = result[2]
+            if (!anchor || !header || !viewport) {
+                return
+            }
+            const searchShadowBottom = wx.getSystemInfoSync().windowWidth * 10 / 750
+            wx.pageScrollTo({
+                scrollTop: viewport.scrollTop + anchor.top + searchShadowBottom - header.height,
+                duration: 100
+            })
         })
 
     },
@@ -567,7 +662,7 @@ Page({
     dateSelectorToday: function () {
         //debugger
         this.calendar.jump();
-        const [year, month, date] = new Date().toLocaleDateString().match(/\d+/g)
+        const { year, month, date } = getLocalDateParts(Date.now())
         this.calendar.cancelSelectedDates()
         this.calendar.setSelectedDates([{
             year,
@@ -588,3 +683,4 @@ Page({
         // console.log(this.data.scheduleDate)
     }
 });
+

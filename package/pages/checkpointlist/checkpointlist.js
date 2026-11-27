@@ -27,7 +27,8 @@ Page({
         yxresetflg: 0,
         fxresetflg: 0,
         base: app.globalData.base,
-        nowindex: 0
+        nowindex: 0,
+        admin: false
     },
     onLoad: function (e) {
         // debugger
@@ -50,6 +51,7 @@ Page({
                 w = e.isprelesson,
                 h = e.displayidx;
             this.setData({
+                admin: app.globalData.admin,
                 classtype: s,
                 classlevel: o,
                 lessonno: n,
@@ -144,7 +146,7 @@ Page({
             u = this.data.pflg,
             p = this.data.starttime;
         // debugger
-        if (a <= this.data.nowindex || a == 0) {
+        if (this.data.admin || a <= this.data.nowindex || a == 0) {
             // if (true) {
             if (1 == e.currentTarget.dataset.type || null == e.currentTarget.dataset.type || 36 == e.currentTarget.dataset.parttype)
                 if (e.currentTarget.dataset.isnew) {
@@ -501,7 +503,7 @@ Page({
                 this.data.isprelesson, i = this.data.starttime, Date.parse(new Date()), this.data.ycompnum),
             h = this.data.yxresetflg;
         this.data.pflg;
-        if (n >= 2 && w > 0 && h < 1) wx.showToast({
+        if (!this.data.admin && n >= 2 && w > 0 && h < 1) wx.showToast({
             icon: "none",
             title: "先完成基础关打卡后再来做提升关吧",
             duration: 3e3
@@ -766,3 +768,4 @@ Page({
         }
     }
 });
+
