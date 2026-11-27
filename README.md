@@ -37,5 +37,22 @@ wechatide auto_preview --project <project>
 
 开发预览、体验版上传和正式发布是三个不同动作。默认只发送开发预览；上传体验版或发布生产需要单独确认。
 
-每个功能完成后应先更新 `CHANGELOG.md`，再按功能拆分提交。提交前必须确认没有把 token、私钥、`project.private.config.json` 或本地调试地址加入版本库。
+### 更新流程
+
+每个功能完成后按以下顺序处理：
+
+1. 在 `CHANGELOG.md` 的 `Unreleased` 下记录用户可见变化、接口依赖和已知限制。
+2. 运行 JavaScript、WXML/WXSS 和 `git diff --check` 检查。
+3. 发送开发预览；开发预览不代表体验版或生产版。
+4. 按单一功能提交 Git，提交信息使用 `fix:`、`feat:`、`refactor:`、`docs:` 或 `chore:`。
+5. 用户确认发布后，递增版本号，将 `Unreleased` 移到带日期的版本章节。
+6. 在 CHANGELOG 的发布记录表中填写提交号、预览/体验版/生产状态和阻塞项。
+
+README 只在项目结构、开发命令、接口约定、配置方式或发布流程变化时更新；普通 bug 修复只更新 CHANGELOG。
+
+### 版本规则
+
+版本号采用 `MAJOR.MINOR.PATCH`：不兼容变更递增 MAJOR，新功能递增 MINOR，兼容性修复递增 PATCH。开发预览不递增正式版本号，微信上传版本必须与发布记录一致。
+
+发布前必须确认没有把 token、私钥、`project.private.config.json` 或本地调试地址加入版本库。
 
