@@ -35,10 +35,10 @@
                 <image src="{{btnstopsrc}}"></image>
                 <text class="notifytext">{{btnstoptext}}</text>
             </view>
-            <view catchtap="recordController" class="btnrecord " wx:if="{{!flagOriginalSound&&!buttunisgray}}">
-                <recorder bindover="onRecordOver"></recorder>
+            <view class="btnrecord " wx:if="{{!flagOriginalSound&&!flagSoundRecording&&!buttunisgray}}">
+                <recorder bindover="onRecordOver" bindstart="onRecordStart" bindstop="onRecordStop"></recorder>
             </view>
-            <view class="btnrecord " wx:elif="{{flagOriginalSound||buttunisgray}}">
+            <view catchtap="showAudioBusyTip" class="btnrecord " wx:elif="{{flagOriginalSound||flagSoundRecording||buttunisgray}}">
                 <!-- <view class="btnrecord "> -->
                 <image class="gray {{recording?'recordingbg':''}}" src="{{btnrecordsrc}}"></image>
             </view>
@@ -51,6 +51,12 @@
     </view>
     <view class="record-style {{isIphonex?'iphonex_record_style':''}}" wx:if="{{recording}}">
         <image src="/static/recordbook-read1.png"></image>
+    </view>
+    <view class="recording-mask" wx:if="{{recording}}">
+        <view class="recording-notice">
+            <text class="recording-title">正在录音</text>
+            <text>请朗读当前内容，松手结束录音</text>
+        </view>
     </view>
 </view>
 <view catchtap="closepopup" class="back" wx:if="{{showScore}}"></view>

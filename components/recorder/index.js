@@ -41,6 +41,7 @@ Component({
                 is_clock: true, //长按时应设置为true，为可发送状态
                 startPoint: e.touches[0], //记录触摸点的坐标信息
             })
+            this.triggerEvent('start')
             this.recording()
             //设置录音参数
             const options = {
@@ -55,6 +56,7 @@ Component({
         },
         handleRecordStop: function (e) {
             recorderManager.stop() //结束录音
+            this.triggerEvent('stop')
             wx.hideToast()
             //此时先判断是否需要发送录音
             if (this.data.is_clock == true) {

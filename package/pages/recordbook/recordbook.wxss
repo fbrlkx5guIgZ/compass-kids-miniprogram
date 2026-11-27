@@ -469,6 +469,39 @@ page {
     width: 100rpx;
 }
 
+.recording-mask {
+    align-items: flex-start;
+    background: transparent;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    left: 0;
+    pointer-events: none;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 998;
+}
+
+.recording-notice {
+    align-items: center;
+    background: rgba(255, 255, 255, .94);
+    box-shadow: 0 4rpx 18rpx rgba(0, 0, 0, .18);
+    border-radius: 16rpx;
+    color: #555;
+    display: flex;
+    flex-direction: column;
+    margin-top: calc(24rpx + env(safe-area-inset-top));
+    padding: 18rpx 36rpx;
+}
+
+.recording-title {
+    color: #e24a3b;
+    font-size: 36rpx;
+    font-weight: 600;
+    margin-bottom: 12rpx;
+}
+
 .share {
     background: #fff;
     display: inline-block;
