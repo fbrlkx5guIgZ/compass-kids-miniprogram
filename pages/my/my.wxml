@@ -28,7 +28,7 @@
         <text class="font-45">我的应用</text>
     </view>
     <view class="mynavigate">
-        <block wx:if="{{admin}}">
+        <block wx:if="{{admin && showStudentTools}}">
             <button type="warn" bindtap="onAdd">添加学员</button>
             <button type="warn" bindtap="onDelete">删除学员</button>
             <button type="warn" bindtap="onRecover">恢复学员</button>
@@ -36,12 +36,12 @@
     </view>
 </view>
 
-<view class="commontipmask" wx:if="{{isDelete}}" bindtap="onDelete">
-    <view class="comtipbox" wx:if="{{isDelete}}">
+<view class="commontipmask" wx:if="{{isDelete}}" bindtap="closeDelete">
+    <view class="comtipbox" catchtap="stopPropagation">
         <view class="lesson-search">
-            <input placeholder="输入学员名字" model:value="{{name}}" />
-            <icon catchtap="confirmname" color="green" size="20" type="success" class="confirm"></icon>
-            <icon catchtap="cancelname" color="red" size="23" type="cancel" class="confirm"></icon>
+            <input placeholder="输入学员名字" model:value="{{nameToDelete}}" />
+            <icon catchtap="confirmDelete" color="green" size="20" type="success" class="confirm"></icon>
+            <icon catchtap="cancelDelete" color="red" size="23" type="cancel" class="confirm"></icon>
         </view>
     </view>
 </view>

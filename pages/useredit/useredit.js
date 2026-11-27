@@ -7,15 +7,18 @@ Page({
     data: {
         getUserInfoApi: "https://www.compass-kids.com/Vapp/User/getUserInfo",
         setUserInfoApi: "https://www.compass-kids.com/Vapp/User/exitUserInfo",
-        session: !1,
+        session: {},
+        uid: "",
+        portrait: "/static/nologin.png",
         navimgurl: "/static/header.jpg",
         birthdaystart: "1970-01-01",
         birthdayend: "",
         username: "",
         userenname: "",
-        birthday: "",
+        birthday: "未设置",
         dizhi: "",
         dizhidetail: "",
+        addressDisplay: "未设置",
         notifylongterm: !0,
         notifyelse: !0,
         menuType: 0,
@@ -37,17 +40,10 @@ Page({
     },
     onLoad: function () {
         var n = this;
-        console.log(e.globalData.userInfo);
-        var i = app.globalData.token || [];
-        console.log(i), 0 != i.length && this.setData({
-            session: i
-        });
         var o = new Date(),
             r = o.getFullYear() + "-" + ("0" + (o.getMonth() + 1)).slice(-2) + "-" + ("0" + o.getDate()).slice(-2);
-        console.log(r), this.setData({
+        this.setData({
             birthdayend: r
-        }), this.setData({
-            birthday: r
         });
         var l = wx.createAnimation({
             duration: 500,
@@ -56,37 +52,40 @@ Page({
         });
         this.animation = l, app.request({
             url: this.data.getUserInfoApi,
-            data: {
-                token: app.globalData.token,
-                token: this.data.uid
-            },
-            success: function (e) {
-                if (console.log("服务器返回status：" + e.statusCode), 200 == e.statusCode) {
-                    console.log("服务器返回data：" + e.data.data);
-                    var s = new Array();
-                    e.data.dizhi && (s = e.data.dizhi.split(","));
-                    var i = 0;
-                    var d = 0;
-                    console.log(n.data.value);
-                    var l = e.data.dizhi;
-                    s[3] && 0 != s[3].length && (l = s[3]);
-                    var u = e.data.wechat,
+            data: {},
+            success: function (res) {
+                if (200 == res.statusCode) {
+                    var user = res.data.data || res.data;
+                    var address = String(user.dizhi || "").split(",");
+                    var addressDisplay = address.filter(Boolean).join(" ") || "未设置";
+                    var u = user.wechat,
                         c = !0,
                         h = !0;
                     0 == u ? (c = !1, h = !1) : 1 == u ? (c = !0, h = !1) : 2 == u ? (c = !1, h = !0) : 9 == u && (c = !0,
                         h = !0), n.setData({
-                        username: e.data.cname,
-                        userenname: e.data.cname_en,
-                        birthday: e.data.day,
-                        dizhidetail: l,
+                        uid: user.uid || user.id || "未设置",
+                        portrait: user.photo || user.portrait || "/static/nologin.png",
+                        username: user.cname || user.name || "未设置",
+                        userenname: user.cname_en || user.enname || "未设置",
+                        birthday: user.day || "未设置",
+                        areaInfo: address.slice(0, 3).filter(Boolean).join(" "),
+                        dizhidetail: address.slice(3).filter(Boolean).join(","),
+                        addressDisplay: addressDisplay,
                         notifylongterm: c,
                         notifyelse: h
                     })
-                    var g = n.data.provinces[n.data.value[0]].name + "," + n.data.citys[n.data.value[1]].name + "," + n.data.areas[n.data.value[2]].name;
-                    n.setData({
-                        areaInfo: g
-                    });
+                } else {
+                    wx.showToast({
+                        title: "基本信息加载失败",
+                        icon: "none"
+                    })
                 }
+            },
+            fail: function () {
+                wx.showToast({
+                    title: "基本信息加载失败",
+                    icon: "none"
+                })
             }
         }), wx.setNavigationBarTitle({
             title: "基本信息修改"

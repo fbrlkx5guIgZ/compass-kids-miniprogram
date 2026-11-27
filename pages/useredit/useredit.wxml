@@ -1,12 +1,11 @@
 <view class="container">
     <view catchtap="gotoUserEdit" class="faceimg">
-        <!-- <image mode="aspectFill" src="{{portrait}}"></image> -->
-        <image mode="aspectFill" src="/static/nologin.png"></image>
+        <image mode="aspectFill" src="{{portrait}}"></image>
     </view>
     <view class="form-box">
         <view class="form-text">学号</view>
         <view class="form-item">
-            <view class="form-text">1{{uid}}</view>
+            <view class="form-text">{{uid}}</view>
         </view>
         <view class="form-text">宝贝中文名</view>
         <view class="form-item">
@@ -24,8 +23,7 @@
         </view>
         <view class="form-text">邮寄地址</view>
         <view class="form-item">
-            <view bindtap="selectDistrict" style="padding-bottom:20rpx;font-size: 27rpx;">{{areaInfo}}</view>
-            <input bindinput="dizhidetailInputEvent" disabled="{{true}}" maxlength="30" placeholder="请输入地址" placeholderClass="phstyle" type="text" value="{{dizhidetail}}"></input>
+            <view style="font-size: 27rpx;">{{addressDisplay}}</view>
         </view>
     </view>
     <view class="tip">基本信息修改请联系班主任或课程顾问修改。</view>

@@ -7,18 +7,22 @@ Page({
         userBindAPI: "https://www.compass-kids.com/Vapp/User/userBindAction",
         refreshUserAPI: "https://www.compass-kids.com/Vapp/User/refreshUserAction",
         navimgurl: "https://www.compass-kids.com/huiben/material/vapp/videobg.jpg",
+        studentsAPI: app.url("/api/students"),
         userInfo: {},
         hasUserInfo: !1,
         admin: false,
         sflag: !1,
         pages: [],
         showBindUser: !0,
-        isDelete: false
+        isDelete: false,
+        nameToDelete: "",
+        showStudentTools: false,
     },
     onLoad() {
         if (app.globalData.admin) {
             this.setData({
-                admin: true
+                admin: true,
+                showStudentTools: wx.getAccountInfoSync().miniProgram.envVersion === "develop"
             })
         }
     },
@@ -104,8 +108,8 @@ Page({
         return {
             title: "Compass Kids-个人中心",
             path: "/pages/my/my",
-            success: function (e) {},
-            fail: function (e) {}
+            success: function (e) { },
+            fail: function (e) { }
         };
     },
     gotoUserEdit: function () {
@@ -183,12 +187,103 @@ Page({
             url: "/pages/interecord/interecord"
         }));
     },
-    onAdd(){
+    onAdd() {
 
     },
-    onDelete(){
+    onDelete() {
         this.setData({
-            isDelete: !this.data.isDelete
-        })
-    }
+            isDelete: true
+        });
+    },
+    closeDelete: function () {
+        this.setData({
+            isDelete: false,
+            nameToDelete: ""
+        });
+    },
+    stopPropagation: function () {
+    },
+    confirmDelete: function () {
+        const that = this;
+        const name = that.data.nameToDelete.trim();
+        if (!name) {
+            wx.showToast({
+                title: "请输入学员姓名",
+                icon: "none"
+            });
+            return;
+        }
+        wx.showLoading({
+            title: "查询中",
+            mask: true
+        });
+        app.request({
+            url: that.data.studentsAPI,
+            data: {
+                keyword: name,
+                page: 1,
+                pageSize: 100
+            },
+            success: function (res) {
+                if (res.statusCode !== 200 || res.data.code !== 0) {
+                    wx.hideLoading();
+                    wx.showToast({
+                        title: res.data.message || "查询失败",
+                        icon: "none"
+                    });
+                    return;
+                }
+                const matches = res.data.data.items.filter(function (student) {
+                    return !student.isAdmin && student.name === name;
+                });
+                if (matches.length !== 1) {
+                    wx.hideLoading();
+                    wx.showToast({
+                        title: matches.length ? "存在同名学员，无法删除" : "未找到该学员",
+                        icon: "none"
+                    });
+                    return;
+                }
+                app.request({
+                    url: that.data.studentsAPI + "/" + matches[0].id,
+                    method: "DELETE",
+                    data: {
+                        confirmName: name
+                    },
+                    success: function (deleteRes) {
+                        wx.hideLoading();
+                        if (deleteRes.statusCode !== 200 || deleteRes.data.code !== 0) {
+                            wx.showToast({
+                                title: deleteRes.data.message || "删除失败",
+                                icon: "none"
+                            });
+                            return;
+                        }
+                        wx.showToast({
+                            title: "删除成功",
+                            icon: "success"
+                        });
+                        that.closeDelete();
+                    },
+                    fail: function () {
+                        wx.hideLoading();
+                        wx.showToast({
+                            title: "网络请求失败",
+                            icon: "none"
+                        });
+                    }
+                });
+            },
+            fail: function () {
+                wx.hideLoading();
+                wx.showToast({
+                    title: "网络请求失败",
+                    icon: "none"
+                });
+            }
+        });
+    },
+    cancelDelete: function () {
+        this.closeDelete();
+    },
 });
