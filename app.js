@@ -50,11 +50,32 @@ App({
         token: wx.getStorageSync("token") || '',
         admin: wx.getStorageSync('admin') || false
     },
+    getAuthToken() {
+        const token = this.globalData.token
+        if (typeof token === 'string') return token
+        if (token && typeof token === 'object') return token.token || token.sessionid || ''
+        return ''
+    },
+    setAuthToken(token) {
+        const normalized = typeof token === 'string' ? token : token && (token.token || token.sessionid) || ''
+        this.globalData.token = normalized
+        if (normalized) wx.setStorageSync('token', normalized)
+        else wx.removeStorageSync('token')
+        return normalized
+    },
+    clearAuth() {
+        this.globalData.token = ''
+        this.globalData.admin = false
+        wx.removeStorageSync('token')
+        wx.removeStorageSync('admin')
+        wx.removeStorageSync('session')
+        wx.removeStorageSync('zread_userid')
+    },
     request(obj) {
-        // debugger
-        obj.data = Object.assign(obj.data, {
-            token: this.globalData.token
+        obj.data = Object.assign({}, obj.data, {
+            token: this.getAuthToken()
         })
         wx.request(obj)
     }
 });
+

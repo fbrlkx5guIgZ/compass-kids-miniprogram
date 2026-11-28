@@ -33,6 +33,7 @@ wechatide auto_preview --project <project>
 ## 认证说明
 
 - 账号密码登录写入本地 `token`，课程接口通过 `app.request` 自动携带 token。
+- 认证 token 统一通过 `app.getAuthToken()`、`app.setAuthToken()` 和 `app.clearAuth()` 读取、写入和清理；页面不应直接把 `globalData.token` 当作用户对象。
 - 注册与忘记密码是两个独立页面。
 - 忘记密码使用微信手机号授权 `getPhoneNumber`，前端将一次性 `phoneCode` 交给后端换取手机号；后端接口必须支持该字段。
 - 微信授权登录和微信绑定功能已移除。
