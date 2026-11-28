@@ -2,6 +2,7 @@ const app = getApp()
 Page({
     data: {
         isOver: !1,
+        page: 0,
         lessonhislist: []
     },
     onLoad: function(s) {
@@ -55,14 +56,15 @@ Page({
             method: "POST",
             success: function(a) {
                 if (200 == a.statusCode) {
-                    var n = t.data.lessonsts ? t.data.lessonsts : a.data.lessonsts, o = parseInt(n.mlleft) + parseInt(n.mlexpend), i = parseInt(n.clleft) + parseInt(n.clexpend), l = parseInt(n.rlleft) + parseInt(n.rlexpend), d = e.data.lessonhislist;
-                    d = d.concat(a.data.lessonhislist), e.setData({
+                    var data = a.data || {}, n = t.data.lessonsts || data.lessonsts || {}, history = Array.isArray(data.lessonhislist) ? data.lessonhislist : [], o = (parseInt(n.mlleft) || 0) + (parseInt(n.mlexpend) || 0), i = (parseInt(n.clleft) || 0) + (parseInt(n.clexpend) || 0), l = (parseInt(n.rlleft) || 0) + (parseInt(n.rlexpend) || 0), d = e.data.lessonhislist.concat(history);
+                    e.setData({
                         lessonsts: n,
                         main_all: o,
                         cl_all: i,
                         read_all: l,
                         lessonhislist: d,
-                        page: s
+                        page: s,
+                        isOver: history.length === 0
                     });
                 } else wx.showToast({
                     title: a.data.message,
