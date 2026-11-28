@@ -192,7 +192,7 @@ Page({
                         switch (console.log("服务器返回status：" + e.statusCode), e.statusCode) {
                             case "0":
                                 console.log("服务器返回userid：" + e.data.userid), console.log("服务器返回sessionid：" + e.data.sessionid),
-                                    console.log("服务器返回data：" + e.data), wx.setStorage({
+                                    console.log("服务器返回data：" + e.data), app.setAuthToken(e.data.userid), wx.setStorage({
                                         key: "session",
                                         data: {
                                             user: s,
