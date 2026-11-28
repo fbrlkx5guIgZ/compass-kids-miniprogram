@@ -172,15 +172,9 @@ Page({
         });
     },
     gotoMlleft: function () {
-        if (this.data.sflag) {
-            var e = app.globalData.token || [];
-            console.log(e), 0 == e.length || null == e.photo ? (wx.clearStorage(), this.setData({
-                session: e,
-                sflag: !1
-            })) : 1 != e.visualflg && wx.navigateTo({
-                url: "/pages/lessonStatistics/lessonStatistics"
-            });
-        }
+        if (this.data.sflag && app.getAuthToken()) wx.navigateTo({
+            url: "/pages/lessonStatistics/lessonStatistics"
+        });
     },
     gotoInterecord: function () {
         this.data.sflag && (app.globalData.token || !1 || wx.navigateTo({
