@@ -192,29 +192,11 @@ Page({
                         switch (console.log("服务器返回status：" + e.statusCode), e.statusCode) {
                             case "0":
                                 console.log("服务器返回userid：" + e.data.userid), console.log("服务器返回sessionid：" + e.data.sessionid),
-                                    console.log("服务器返回data：" + e.data), app.setAuthToken(e.data.userid), wx.setStorage({
-                                        key: "session",
-                                        data: {
-                                            user: s,
-                                            token: e.data.userid,
-                                            userstatus: e.data.userstatus,
-                                            userenname: e.data.enname,
-                                            userage: e.data.age,
-                                            level: e.data.level,
-                                            ccid: e.data.ccid,
-                                            classid: e.data.classid,
-                                            classadmin: e.data.classadmin,
-                                            sessionid: e.data.sessionid,
-                                            bindcode: e.data.bindcode
-                                        },
+                                    console.log("服务器返回data：" + e.data), app.setAuthToken(e.data.userid), wx.switchTab({
+                                        url: "/pages/lessonindex/lessonindex",
                                         success: function (e) {
-                                            console.log(e), wx.switchTab({
-                                                url: "/pages/lessonindex/lessonindex",
-                                                success: function (e) {
-                                                    var s = getCurrentPages().slice(-1)[0];
-                                                    null != s && null != s && s.onLoad();
-                                                }
-                                            });
+                                            var s = getCurrentPages().slice(-1)[0];
+                                            null != s && null != s && s.onLoad();
                                         }
                                     });
                                 break;
