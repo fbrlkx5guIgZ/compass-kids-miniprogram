@@ -73,13 +73,20 @@ page {
 }
 
 .pagebtn {
-    /* background: #f5f6f7; */
-    bottom: 5rpx;
-    font-size: 42rpx;
-    height: 140rpx;
+    align-items: center;
+    background: #3ba7cf;
+    border-radius: 48rpx;
+    bottom: 24rpx;
+    color: #fff;
+    display: flex;
+    font-size: 32rpx;
+    height: 108rpx;
+    justify-content: center;
+    left: 6%;
+    overflow: hidden;
     position: fixed;
-    text-align: center;
-    width: 100%;
+    box-shadow: 0 6rpx 18rpx rgba(31, 65, 79, .16);
+    width: 88%;
 }
 
 .pagebtn::after {
@@ -88,11 +95,13 @@ page {
 
 .pagebtn image {
     display: inline-block;
-    height: 100rpx;
-    margin-right: 20rpx;
-    position: relative;
-    top: 14rpx;
-    width: 100rpx;
+    height: 64rpx;
+    margin-right: 16rpx;
+    width: 64rpx;
+}
+
+.pagebtn image:not(.user_img) {
+    border-radius: 50%;
 }
 
 .pagebtn .pagebtn-img-box {
@@ -108,10 +117,10 @@ page {
 }
 
 .pagebtn .user_img {
-    border: 2rpx solid #930;
+    border: 2rpx solid #eaf7fb;
     border-radius: 61rpx;
-    height: 110rpx;
-    width: 110rpx;
+    height: 64rpx;
+    width: 64rpx;
 }
 
 .banner {
@@ -498,3 +507,4 @@ button {
 .loadprogress {
     width: 650rpx;
 }
+

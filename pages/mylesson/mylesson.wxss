@@ -1,7 +1,7 @@
 .header {
-    background: #62c5f1;
-    box-shadow: 0px 0 10rpx black;
-    border-radius: 0 0 10px 10px;
+    background: #3ba7cf;
+    box-shadow: 0 4rpx 16rpx rgba(31, 65, 79, .16);
+    border-radius: 0 0 12rpx 12rpx;
     -webkit-justify-content: space-between;
     justify-content: space-between;
     padding: 5px 5%;
@@ -47,12 +47,15 @@
 }
 
 .em {
-    color: #ffda6b;
+    color: #eaf7fb;
 }
 
 .admin {
-    color: white;
-    background-color: red;
+    color: #b85b4c;
+    background-color: #fff4f2;
+    border: 1rpx solid #f0c7bf;
+    border-radius: 8rpx;
+    padding: 4rpx 10rpx;
 }
 
 .whichKidMask {
@@ -65,11 +68,11 @@
 
 .lesson-search {
     background: white;
-    border-radius: 20rpx;
-    box-shadow: 0px 5rpx 5rpx black;
+    border: 1rpx solid #cfe0e7;
+    border-radius: 12rpx;
+    box-shadow: 0 6rpx 18rpx rgba(31, 65, 79, .1);
     -webkit-align-items: center;
     align-items: center;
-    background: white;
     display: -webkit-flex;
     display: flex;
     height: 70rpx;
@@ -87,8 +90,9 @@
 
 .viewcard {
     background: white;
-    border-radius: 20rpx;
-    box-shadow: 0px 5rpx 5rpx black;
+    border: 1rpx solid #e5eef2;
+    border-radius: 12rpx;
+    box-shadow: 0 6rpx 18rpx rgba(31, 65, 79, .08);
     /* height: 200px; */
     margin-bottom: 10px;
     margin-top: 10px;
@@ -121,9 +125,10 @@
 }
 
 .viewcard-header-level {
-    border: 1px solid green;
-    border-radius: 10px;
-    color: green;
+    background: #eaf7fb;
+    border: 1rpx solid #b9dce8;
+    border-radius: 8rpx;
+    color: #237b9c;
     font-size: 24rpx;
     padding: 2px 7px !important;
     /* margin: 0 15rpx; */
@@ -285,8 +290,8 @@
 }
 
 .pageCommonBox {
-    background: #5cc3f9;
-    border-radius: 25px;
+    background: #3ba7cf;
+    border-radius: 16rpx;
     margin: 15px 5%;
     position: fixed;
     top: 0;
@@ -343,3 +348,4 @@
     /* top: 5%; */
     width: 100%
 }
+

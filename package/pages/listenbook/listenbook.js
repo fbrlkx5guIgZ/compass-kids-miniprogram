@@ -629,3 +629,4 @@ Page({
     },
     swiperMove: function () {}
 });
+

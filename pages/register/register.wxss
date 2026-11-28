@@ -1,10 +1,12 @@
 page {
-    background-color: white;
+    background-color: #f5f8fa;
 }
 
 .container {
     width: 100%;
-    height: 100vh;
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 72rpx 32rpx 48rpx;
     display: flex;
     flex-direction: column;
     /* justify-content: center; */
@@ -22,7 +24,8 @@ page {
 
 .navimg-box {
     width: 100%;
-    flex: 1;
+    flex: none;
+    margin-bottom: 48rpx;
 }
 
 .navimg,
@@ -33,7 +36,7 @@ page {
 }
 
 .navimg-style {
-    width: 200rpx;
+    width: 148rpx;
 }
 
 input {
@@ -56,28 +59,27 @@ input {
 
 .login-verify,
 .login-item {
-    overflow: hidden;
     display: flex;
-    border: 2rpx solid #d8d8d8;
-    border-radius: 40rpx;
-    color: silver;
+    color: #6f818a;
     margin: 10rpx 0;
     align-items: center;
     /* padding: 0rpx 40rpx; */
     /* width: 60%; */
-    height: 7vh;
+    min-height: 86rpx;
+    width: 100%;
 }
 
 .login-item>button {
-    /* width: 50%; */
-    height: 100%;
-    display: flex;
-    align-items: center;
+    flex: none;
 }
 
 .login-item>input {
-    height: 100%;
+    flex: 1;
+    height: 86rpx;
+    min-width: 0;
 }
+
+.field-action { margin-left: 16rpx; }
 
 .login-verify>input {
     width: 16em;
@@ -111,14 +113,8 @@ input {
     /* background-color: #62c5f1; */
     /* border-radius: 40rpx; */
     /* color: #fff; */
-    margin: 35rpx 0;
-    padding: 25rpx 40rpx;
-    /* text-align: center; */
-    width: 50%;
-    height: 7vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    margin: 44rpx 0;
+    width: 100%;
     /* overflow: hidden; */
     /* position: static; */
 }
@@ -142,3 +138,4 @@ input {
     text-decoration: underline;
     /* width: 58%; */
 }
+

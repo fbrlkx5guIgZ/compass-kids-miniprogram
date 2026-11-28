@@ -1,4 +1,4 @@
-<view class="container">
+<view class="container ui-page">
     <view class="navimg-box">
         <view class="navimg">
             <image class="navimg-style" mode="widthFix" src="/static/logo.png"></image>
@@ -6,18 +6,18 @@
     </view>
     <view class="login-box">
         <view class="login-item">
-            <input bindinput="userInputEvent" placeholder="请输入账号" placeholderClass="phstyle" type="text"></input>
+            <input class="ui-field" bindinput="userInputEvent" placeholder="请输入账号" placeholderClass="phstyle" type="text"></input>
         </view>
         <view class="login-item">
-            <input bindinput="passInputEvent" placeholder="请输入密码" placeholderClass="phstyle" type="password"></input>
+            <input class="ui-field" bindinput="passInputEvent" placeholder="请输入密码" placeholderClass="phstyle" type="password"></input>
         </view>
         <view class="helper">
             <view bindtap="forgottenTab" class="login-forgotten">忘记密码</view>
         </view>
-        <button bindtap="loginTab" class="login-button" disabled="{{loggingIn}}">{{loggingIn ? '登录中…' : '登录'}}</button>
+        <button bindtap="loginTab" class="login-button ui-primary-button" disabled="{{loggingIn}}">{{loggingIn ? '登录中…' : '登录'}}</button>
     </view>
     <view class="after">
-        <view bindtap="signupTab" class="signup-box" wx:if="{{forgotten!=1}}">还没有账号?注册</view>
+        <button bindtap="signupTab" class="signup-box ui-link-button" wx:if="{{forgotten!=1}}">还没有账号？注册</button>
     </view>
 </view>
 
