@@ -8,7 +8,7 @@ Page({
         var t = app.getAuthToken();
         if (console.log(t), 0 != t.length) {
             this.setData({
-                session: t
+                authToken: t
             });
             this.getLesson(1);
         }
@@ -41,7 +41,7 @@ Page({
         wx.showLoading({
             title: "加载中……"
         });
-        var e = this, a = this.data.session;
+        var e = this;
         app.request({
             url: "https://www.compass-kids.com/Vapp/Lesson/lessonStatistics/type/json",
             data: {

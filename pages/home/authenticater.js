@@ -63,18 +63,12 @@ Page({
                                             nickname: a.data.nickname,
                                             visualflg: a.data.visualflg
                                         };
-                                        n.globalData.userInfo = e, wx.setStorageSync("zread_userid", a.data.zread_userid),
-                                            wx.setStorage({
-                                                key: "session",
-                                                data: e,
+                                        n.globalData.userInfo = e, app.setAuthToken(a.data.userid), wx.setStorageSync("zread_userid", a.data.zread_userid),
+                                            wx.switchTab({
+                                                url: "/pages/lessonindex/lessonindex",
                                                 success: function (n) {
-                                                    wx.switchTab({
-                                                        url: "/pages/lessonindex/lessonindex",
-                                                        success: function (n) {
-                                                            var a = getCurrentPages().slice(-1)[0];
-                                                            null != a && null != a && a.onLoad();
-                                                        }
-                                                    });
+                                                    var a = getCurrentPages().slice(-1)[0];
+                                                    null != a && null != a && a.onLoad();
                                                 }
                                             });
                                         break;

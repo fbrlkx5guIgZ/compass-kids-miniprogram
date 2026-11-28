@@ -199,7 +199,7 @@ Page({
                         },
                         success: function (e) {
                             200 == e.statusCode ? (a.data.username = a.data.userenname, a.data.age = e.data.age,
-                                wx.setStorageSync("session", a.data.session), wx.switchTab({
+                            wx.switchTab({
                                     url: "/pages/my/my",
                                     success: function (a) {
                                         var e = getCurrentPages().slice(-1)[0];
@@ -233,7 +233,7 @@ Page({
                 },
                 success: function (e) {
                     200 == e.statusCode ? (a.data.username = a.data.userenname, a.data.age = e.data.age,
-                        wx.setStorageSync("session", a.data.session), wx.switchTab({
+                    wx.switchTab({
                             url: "/pages/my/my",
                             success: function (a) {
                                 var e = getCurrentPages().slice(-1)[0];

@@ -33,6 +33,8 @@
 - Fixed the learning report request to send the stored login token string instead of reading a nonexistent `userid` property.
 - Added a single authentication-token API for normalization, persistence, clearing, and request injection; legacy object-shaped token storage is read compatibly while active login/report/logout flows use the normalized string.
 - Fixed successful registration to persist the returned user token through the unified authentication API; retained `zread_userid` as a separate learning-user identifier.
+- Removed legacy `session` storage writes from registration and profile updates; `zread_userid` remains only for learning-content identity.
+- Removed the remaining orphaned authenticator `session` write; all active and legacy auth entry points now persist through the token API.
 - Reduced student-input modal action buttons to a compact height and width so they no longer dominate the dialog.
 
 ### Authentication
