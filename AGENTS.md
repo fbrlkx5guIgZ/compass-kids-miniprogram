@@ -4,11 +4,23 @@
 
 This repository is a WeChat Mini Program. Keep changes small, preserve existing page and subpackage boundaries, and avoid changing production endpoints without explicit approval.
 
+## Workspace and filesystem boundary
+
+The canonical working copy is the repository directory under the current sandbox workspace. Do not create or modify project files, test files, SDKs, runtimes, caches, build outputs, helper scripts, or temporary directories outside the sandbox unless the user explicitly approves that exact path and purpose. System permission is not approval.
+
+Do not create support SDK or runtime directories inside or outside the sandbox by default. Use an existing configured tool when possible. If a new dependency or runtime is required, stop and request approval before creating it.
+
+Keep temporary files in the task-approved temporary directory, name them clearly, and remove them immediately after use. Never leave screenshots, logs, generated artifacts, or test files in the repository unless they are part of the requested deliverable.
+
+The former external checkout is only a migration source. Do not continue development there after migration. Do not delete or alter the source checkout unless the user explicitly requests cleanup.
+
 ## Before editing
 
 - Inspect `git status` and the relevant page/component files.
 - Read the current page data flow before changing request or navigation behavior.
 - Treat `project.private.config.json`, tokens, cookies, and local credentials as private.
+
+Before making edits, write down the task scope and the expected verification. Decide whether the change requires a `README.md` update, a `CHANGELOG.md` entry, a version record, a preview, or a Git commit. Do not begin a second functional scope until the current scope has a recorded outcome.
 
 ## Verification
 
@@ -16,6 +28,18 @@ This repository is a WeChat Mini Program. Keep changes small, preserve existing 
 - Run `git diff --check` before committing.
 - For changed templates or styles, run the corresponding WeChat `compile_wxml` or `compile_wxss` check when available.
 - After a functional change, send a development preview. Do not upload an experience version or publish production unless explicitly requested.
+
+At the end of every change, complete this checklist:
+
+- List the files and user-visible behavior changed.
+- For UI work, list each changed UI element, the design rule or evidence used, and the native/custom component used.
+- Run the relevant syntax, template, style, and whitespace checks.
+- State whether the development preview succeeded, failed, or was blocked, including the reason.
+- Update `CHANGELOG.md` before committing any functional change. Include backend dependencies and known limitations.
+- Update `README.md` when project structure, commands, configuration, API contracts, workspace rules, or release workflow changes.
+- Confirm `git status`, the exact commit(s), the remote comparison, and whether anything was pushed.
+
+Do not report a task as complete while any applicable checklist item is unknown. If a check is blocked by the environment, record the blocker instead of silently skipping it.
 
 ## Change and release records
 
@@ -45,6 +69,17 @@ Use one functional topic per commit and Conventional Commit prefixes:
 - `chore:` for tooling or configuration
 
 Do not mix unrelated UI cleanup, backend protocol changes, and business logic in one commit. Do not rewrite history or force-push.
+
+For each functional scope, use this order:
+
+1. Record the scope and expected checks.
+2. Make the smallest change.
+3. Update the required documentation.
+4. Run checks and send the requested development preview.
+5. Commit the scope with one clear message.
+6. Report the commit and remote status; push only when explicitly requested.
+
+Environment migrations, workspace moves, and policy changes must be separate `chore:` or `docs:` commits before subsequent feature commits. Never hide a migration inside an unrelated feature commit.
 
 ## Backend boundaries
 

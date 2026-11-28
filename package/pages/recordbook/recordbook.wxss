@@ -259,25 +259,24 @@ page {
 }
 
 .btns .btnstop {
-    background: #07d;
-    border-radius: 45rpx;
+    background: #3ba7cf;
+    border-radius: 38rpx;
     color: #fff;
-    display: inline-block;
-    font-size: 40rpx;
-    height: 90rpx;
+    align-items: center;
+    display: flex;
+    font-size: 32rpx;
+    height: 96rpx;
     position: relative;
-    text-align: center;
+    justify-content: center;
     /* top: 5rpx; */
-    width: 200rpx;
+    width: 220rpx;
 }
 
 .btnstop image {
     display: inline-block;
-    height: 52rpx;
-    margin-right: 20rpx;
-    position: relative;
-    top: 14rpx;
-    width: 52rpx;
+    height: 42rpx;
+    margin-right: 12rpx;
+    width: 42rpx;
 }
 
 .gray {
@@ -285,7 +284,7 @@ page {
 }
 
 .blue {
-    background: #07d;
+    background: #f59e0b;
 }
 
 .green {
@@ -294,28 +293,36 @@ page {
 }
 
 .btnrecord {
+    align-items: center;
     display: flex;
-    /* align-items: center; */
+    height: 144rpx;
+    justify-content: center;
+    width: 144rpx;
+}
+
+.btns > .btnrecord {
+    border-radius: 50%;
 }
 
 .btnrecord>image {
     border-radius: 50%;
-    height: 35rpx;
-    padding: 40rpx;
-    /* top: 18rpx; */
-    width: 35rpx;
+    height: 52rpx;
+    padding: 0;
+    width: 52rpx;
 }
 
 .btns .btnplayback {
-    background: #07d;
-    border-radius: 45rpx;
+    background: #3ba7cf;
+    border-radius: 38rpx;
     color: #fff;
-    font-size: 40rpx;
-    height: 90rpx;
-    line-height: 2;
-    text-align: center;
+    align-items: center;
+    display: flex;
+    font-size: 32rpx;
+    height: 96rpx;
+    line-height: 1;
+    justify-content: center;
     top: 5rpx;
-    width: 200rpx;
+    width: 220rpx;
 }
 
 .btns .btnplayback .vip-tips-image {
@@ -338,11 +345,9 @@ page {
 
 .btnplayback image {
     display: inline-block;
-    height: 52rpx;
-    margin-right: 20rpx;
-    position: relative;
-    top: 14rpx;
-    width: 52rpx;
+    height: 42rpx;
+    margin-right: 12rpx;
+    width: 42rpx;
 }
 
 .vertical {

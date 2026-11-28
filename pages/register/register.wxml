@@ -1,4 +1,4 @@
-<view class="container">
+<view class="container ui-page">
     <view class="navimg-box">
         <view class="navimg">
             <image class="navimg-style" mode="widthFix" src="/static/logo.png"></image>
@@ -6,28 +6,28 @@
     </view>
     <view class="login-box">
         <view class="login-item">
-            <input placeholder="{{showUnfinishedFeatures ? '设置您的账号（可选）' : '设置您的账号'}}" placeholderClass="phstyle" type="text" model:value="{{user}}"></input>
-            <button type="" size="mini" bindtap="genUser">随机生成</button>
+            <input class="ui-field" placeholder="{{showUnfinishedFeatures ? '设置您的账号（可选）' : '设置您的账号'}}" placeholderClass="phstyle" type="text" model:value="{{user}}"></input>
+            <button class="field-action ui-secondary-button" bindtap="genUser">随机生成</button>
         </view>
         <view class="login-item" catchtap="unable" data-type="绑定手机号码" wx:if="{{showUnfinishedFeatures}}">
             <!-- <view class="login-item" bindinput="unable"> -->
             <input disabled placeholder="绑定手机号码（可选）" placeholderClass="phstyle" type="number" model:value="{{phone}}"></input>
-            <button type="primary" size="mini">微信授权</button>
+            <button disabled class="field-action ui-secondary-button ui-unavailable-button">暂不可用</button>
         </view>
         <view class="login-item" catchtap="unable" data-type="绑定电子邮箱" wx:if="{{showUnfinishedFeatures}}">
             <!-- <view class="login-item" bindinput="unable"> -->
             <input disabled placeholder="输入电子邮箱（可选）" placeholderClass="phstyle" type="text" model:value="{{email}}"></input>
-            <button type="default" size="mini">邮件验证</button>
+            <button disabled class="field-action ui-secondary-button ui-unavailable-button">暂不可用</button>
         </view>
         <text wx:if="{{showUnfinishedFeatures}}">*您最少需要填入一项</text>
         <view class="login-item">
-            <input bindinput="passInputEvent" placeholder="设置您的密码" placeholderClass="phstyle" type="text" model:value="{{passwd}}"></input>
-            <button type="warn" size="mini" bindtap="genPasswd">随机生成</button>
+            <input class="ui-field" bindinput="passInputEvent" placeholder="设置您的密码" placeholderClass="phstyle" password="true" model:value="{{passwd}}"></input>
+            <button class="field-action ui-secondary-button" bindtap="genPasswd">随机生成</button>
             <!-- <button type="warn" size="mini" bindtap="genPasswd" wx:if="{{user}}">随机生成</button> -->
         </view>
         <view class="login-verify">
-            <input bindinput="verifyInputEvent" placeholder="输入注册码绑定课程计划（如果有）" placeholderClass="phstyle" type="text" model:value="{{code}}"></input>
+            <input class="ui-field" bindinput="verifyInputEvent" placeholder="输入注册码绑定课程计划（如果有）" placeholderClass="phstyle" type="text" model:value="{{code}}"></input>
         </view>
-        <button class="login-button" bindtap="registerUserTap">注册</button>
+        <button class="login-button ui-primary-button" bindtap="registerUserTap">注册</button>
     </view>
 </view>

@@ -1,7 +1,7 @@
-<view class="container">
+<view class="container ui-page">
     <view class="header-back"></view>
-    <view class="viewcard">
-        <view catchtap="gotoUser" class="user-edit">
+    <view class="viewcard ui-card">
+        <view catchtap="gotoUser" class="user-edit ui-link-button">
             <image mode="widthFix" src="/static/user-edit.png"></image> 设置
         </view>
         <view class="user">
@@ -29,19 +29,20 @@
     </view>
     <view class="mynavigate">
         <block wx:if="{{admin && showStudentTools}}">
-            <button type="warn" bindtap="onAdd">添加学员</button>
-            <button type="warn" bindtap="onDelete">删除学员</button>
-            <button type="warn" bindtap="onRecover">恢复学员</button>
+            <button class="ui-secondary-button" bindtap="onAdd">添加学员</button>
+            <button class="ui-secondary-button ui-danger-button" bindtap="onDelete">删除学员</button>
+            <button class="ui-secondary-button" bindtap="onRecover">恢复学员</button>
         </block>
     </view>
 </view>
 
 <view class="commontipmask" wx:if="{{isDelete}}" bindtap="closeDelete">
-    <view class="comtipbox" catchtap="stopPropagation">
-        <view class="lesson-search">
-            <input placeholder="输入学员名字" model:value="{{nameToDelete}}" />
-            <icon catchtap="confirmDelete" color="green" size="20" type="success" class="confirm"></icon>
-            <icon catchtap="cancelDelete" color="red" size="23" type="cancel" class="confirm"></icon>
+    <view class="comtipbox input-modal" catchtap="stopPropagation">
+        <view class="input-modal-title">删除学员</view>
+        <input class="input-modal-field" placeholder="输入学员名字" model:value="{{nameToDelete}}" />
+        <view class="input-modal-actions">
+            <button bindtap="cancelDelete" class="ui-secondary-button">取消</button>
+            <button bindtap="confirmDelete" class="ui-secondary-button ui-danger-button input-modal-confirm">确认删除</button>
         </view>
     </view>
 </view>

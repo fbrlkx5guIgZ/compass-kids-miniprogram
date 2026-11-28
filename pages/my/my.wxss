@@ -1,5 +1,5 @@
 page {
-    background-color: white;
+    background-color: #f5f8fa;
 }
 
 .header-back {
@@ -28,12 +28,10 @@ page {
 
 .viewcard {
     background: #fff;
-    border: 1rpx solid #f8f8f8;
-    border-radius: 10rpx;
-    box-shadow: 0rpx 20rpx 30rpx #efefef;
+    border: 0;
     margin-bottom: 40rpx;
     margin-top: 80rpx;
-    width: 90%;
+    width: calc(100% - 64rpx);
 }
 
 .user {
@@ -93,14 +91,14 @@ page {
 }
 
 .color-orange-50 {
-    color: orange;
+    color: #3ba7cf;
     font-size: 50rpx;
     font-weight: 600;
 }
 
 .header {
     margin-top: 150rpx;
-    width: 90%;
+    width: calc(100% - 64rpx);
 }
 
 .header text {
@@ -117,7 +115,15 @@ page {
     flex-wrap: wrap;
     justify-content: flex-start;
     margin-top: 30rpx;
-    width: 90%;
+    width: calc(100% - 64rpx);
+}
+
+.mynavigate button {
+    margin: 0;
+}
+
+.mynavigate button + button {
+    margin-left: 16rpx;
 }
 
 .icon-item,
@@ -168,12 +174,11 @@ page {
 }
 
 .user-edit {
-    color: #555;
     display: flex;
     font-size: 25rpx;
     position: absolute;
     right: 30rpx;
-    top: 20rpx;
+    top: 16rpx;
 }
 
 .user-edit image {

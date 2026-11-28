@@ -1,22 +1,22 @@
-<view class="container">
-    <view catchtap="gotoUserEdit" class="faceimg">
+<view class="container ui-page">
+    <view catchtap="gotoUserEdit" class="faceimg ui-card">
         <image mode="aspectFill" src="{{portrait}}"></image>
     </view>
-    <view class="form-box">
+    <view class="form-box ui-card">
         <view class="form-text">学号</view>
-        <view class="form-item">
+        <view class="form-item ui-field-row">
             <view class="form-text">{{uid}}</view>
         </view>
         <view class="form-text">宝贝中文名</view>
-        <view class="form-item">
+        <view class="form-item ui-field-row">
             <input bindinput="usernameInputEvent" disabled="{{true}}" maxlength="10" placeholder="请输入中文名" placeholderClass="phstyle" type="text" value="{{username}}"></input>
         </view>
         <view class="form-text">宝贝英文名</view>
-        <view class="form-item">
+        <view class="form-item ui-field-row">
             <input bindinput="userennameInputEvent" disabled="{{true}}" maxlength="10" placeholder="请输入英文名" placeholderClass="phstyle" type="text" value="{{userenname}}"></input>
         </view>
         <view class="form-text">宝贝生日</view>
-        <view class="form-item">
+        <view class="form-item ui-field-row">
             <picker end="{{birthdayend}}" mode="date" start="{{birthdaystart}}" model:value="{{birthday}}">
                 <view>{{birthday}}</view>
             </picker>
@@ -27,7 +27,7 @@
         </view>
     </view>
     <view class="tip">基本信息修改请联系班主任或课程顾问修改。</view>
-    <view bindtap="logoutTab" class="logout-box">退出登录</view>
+    <button bindtap="logoutTab" class="logout-box ui-secondary-button ui-danger-button">退出登录</button>
 </view>
 <view bindtap="hideCitySelected" class="dialog-mask " style="z-index:11;visibility:{{addressMenuIsShow?'visible':'hidden'}}"></view>
 <view animation="{{animationAddressMenu}}" class="picker-view" style="visibility:{{addressMenuIsShow?'visible':'hidden'}}">

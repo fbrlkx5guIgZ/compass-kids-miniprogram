@@ -22,11 +22,12 @@
     </view>
     <view class="commontipmask" catchtap="showWhickKidSelecter" wx:if="{{whickKidSelecter}}">
     </view>
-    <view class="comtipbox" wx:if="{{whickKidSelecter}}">
-        <view class="lesson-search">
-            <input placeholder="输入学员名字" model:value="{{name}}" />
-            <icon catchtap="confirmname" color="green" size="20" type="success" class="confirm"></icon>
-            <icon catchtap="cancelname" color="red" size="23" type="cancel" class="confirm"></icon>
+    <view class="comtipbox input-modal" wx:if="{{whickKidSelecter}}">
+        <view class="input-modal-title">选择学员</view>
+        <input class="input-modal-field" placeholder="输入学员名字" model:value="{{name}}" />
+        <view class="input-modal-actions">
+            <button bindtap="cancelname" class="ui-secondary-button">取消</button>
+            <button bindtap="confirmname" class="ui-primary-button input-modal-confirm">确认</button>
         </view>
     </view>
     <view id="lesson-list-top"></view>

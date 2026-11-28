@@ -1,13 +1,13 @@
 page {
-    background-color: snow;
+    background-color: #f5f8fa;
 }
 
 .container {
-    position: absolute;
-    bottom: 0;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    min-height: 100vh;
+    padding: 48rpx 32rpx;
 }
 
 .phstyle {
@@ -24,21 +24,23 @@ page {
     display: flex;
     flex-direction: column;
     font-size: 30rpx;
-    /* margin-top: 30rpx; */
+    margin-top: 32rpx;
+    padding: 12rpx 32rpx 28rpx;
     width: 100%;
+    box-sizing: border-box;
 }
 
 .form-text {
-    color: silver;
-    margin-top: 30rpx;
-    width: 70%;
+    color: #71858f;
+    font-size: 25rpx;
+    margin-top: 24rpx;
+    width: 100%;
 }
 
 .form-item {
-    border-bottom: 2rpx solid #d8d8d8;
-    color: grey;
-    margin-top: 5rpx;
-    width: 70%;
+    color: #183b4d;
+    margin-top: 8rpx;
+    width: 100%;
 }
 
 .form-item input {
@@ -56,17 +58,8 @@ page {
 }
 
 .logout-box {
-    align-items: center;
-    border: 2rpx solid #d8d8d8;
-    border-radius: 10rpx;
-    color: #a9a9a9;
-    display: flex;
-    flex-direction: column;
-    font-size: 28rpx;
-    margin-top: 40rpx;
-    padding: 20rpx 0;
-    text-decoration: underline;
-    width: 58%;
+    margin-top: 32rpx;
+    width: 100%;
 }
 
 .checkbox {
@@ -110,8 +103,8 @@ page {
 }
 
 .tip {
-    color: #888;
+    color: #80909a;
     font-size: 25rpx;
     margin-top: 40rpx;
-    width: 70%;
+    width: 100%;
 }

@@ -4,6 +4,34 @@
 
 ## Unreleased
 
+### Workflow
+
+- Strengthened `AGENTS.md` with mandatory scope, UI evidence, verification, documentation, preview, commit, and remote-status checklists.
+
+### Workspace
+
+- Moved the active working copy into the sandbox at `C:\mnt\app\compass-kids\projects\chidren-edu-miniprogram`.
+- Preserved Git history and the `github.fork` remote while excluding private configuration, dependency caches, editor files, and build artifacts.
+- Added a sandbox boundary rule: external project files, SDKs, runtimes, test fixtures, and temporary directories require explicit approval.
+
+### UI foundation
+
+- Added shared page, card, field, and primary-button styles.
+- Unified the login and registration pages around the shared light background, spacing, typography, and control shapes.
+- Reduced registration field actions to compact secondary buttons and aligned password-reset actions with the shared button hierarchy.
+- Replaced the login registration box with a lightweight link-style action and marked development-only unfinished registration actions as unavailable.
+- Unified the profile and basic-information pages with the shared card, field, secondary-action, and danger-action styles without changing their data or navigation behavior.
+- Unified the lesson list header, search field, course cards, status labels, and date selector with the shared blue UI baseline without changing lesson filtering or loading behavior.
+- Redesigned the reused student-input modal with a titled card, full-width field, and explicit cancel/confirm actions; deletion confirmation uses the danger style.
+- Tuned recordbook playback and recording controls to a compact shared-blue scale while keeping the recording notice above the reading content.
+- Enlarged child-facing recording and playback touch targets on both recordbook and part30 controls; recording uses a warm orange state while playback remains blue.
+- Unified the actual recorder component, recordbook controls, and vocabulary-listening playback button with large centered touch targets and consistent state colors.
+- Corrected icon/text centering in recordbook controls and isolated the vocabulary-listening avatar inside the enlarged playback button.
+- Replaced the vocabulary-listening speaker asset with the existing circular resource so no square background appears beside the avatar.
+- Cropped the speaker image to a circular rendering boundary so its source canvas cannot show white corners.
+- Switched paused and stopped vocabulary-listening states to a static speaker image so the playback GIF no longer continues animating after pause.
+- Reduced student-input modal action buttons to a compact height and width so they no longer dominate the dialog.
+
 ### Authentication
 
 - Login accepts the same text account format used by registration.
