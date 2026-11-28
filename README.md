@@ -37,6 +37,7 @@ wechatide auto_preview --project <project>
 - 注册与忘记密码是两个独立页面。
 - 忘记密码使用微信手机号授权 `getPhoneNumber`，前端将一次性 `phoneCode` 交给后端换取手机号；后端接口必须支持该字段。
 - 微信授权登录和微信绑定功能已移除。
+- `zread_userid` 是学习内容使用的学员/绘本用户 ID，不等同于登录 token，清理认证时必须保留其业务用途。
 
 ## 版本与发布
 
