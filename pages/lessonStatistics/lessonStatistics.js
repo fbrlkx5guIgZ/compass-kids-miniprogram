@@ -5,7 +5,7 @@ Page({
         lessonhislist: []
     },
     onLoad: function(s) {
-        var t = app.globalData.token || [];
+        var t = app.getAuthToken();
         if (console.log(t), 0 != t.length) {
             this.setData({
                 session: t
@@ -45,7 +45,7 @@ Page({
         app.request({
             url: "https://www.compass-kids.com/Vapp/Lesson/lessonStatistics/type/json",
             data: {
-                token: a.userid,
+                    token: app.getAuthToken(),
                 page: s
             },
             header: {

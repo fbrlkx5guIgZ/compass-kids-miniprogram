@@ -30,6 +30,8 @@
 - Replaced the vocabulary-listening speaker asset with the existing circular resource so no square background appears beside the avatar.
 - Cropped the speaker image to a circular rendering boundary so its source canvas cannot show white corners.
 - Switched paused and stopped vocabulary-listening states to a static speaker image so the playback GIF no longer continues animating after pause.
+- Fixed the learning report request to send the stored login token string instead of reading a nonexistent `userid` property.
+- Added a single authentication-token API for normalization, persistence, clearing, and request injection; legacy object-shaped token storage is read compatibly while active login/report/logout flows use the normalized string.
 - Reduced student-input modal action buttons to a compact height and width so they no longer dominate the dialog.
 
 ### Authentication

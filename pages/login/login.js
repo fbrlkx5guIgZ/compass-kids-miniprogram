@@ -65,8 +65,7 @@ Page({
                 // debugger
                 if (String(res.statusCode).match(/2\d\d/)) {
                     // debugger
-                    app.globalData.token = res.data
-                    wx.setStorageSync("token", res.data)
+                    app.setAuthToken(res.data)
                     if (res.statusCode == 206) {
                         app.globalData.admin = true
                         wx.setStorageSync("admin", true)

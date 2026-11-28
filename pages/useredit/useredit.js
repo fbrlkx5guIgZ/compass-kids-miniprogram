@@ -249,11 +249,7 @@ Page({
     },
     logoutTab: function () {
         e.globalData.BackgroundAudioManager && e.globalData.BackgroundAudioManager.stop()
-        e.globalData.token = null
-        e.globalData.admin = false
-        wx.removeStorageSync("token")
-        wx.removeStorageSync("zread_userid")
-        wx.removeStorageSync("admin")
+        e.clearAuth()
         wx.reLaunch({
             url: '/pages/my/my',
             success() {
