@@ -60,6 +60,19 @@ Do not call a version released until the code is committed, checks pass, the req
 
 ## Commit rules
 
+### Commit cadence and reminders
+
+The agent must actively track the current uncommitted scope and remind the user when a functional batch is ready to commit. A “functional batch” is one coherent user-visible feature or one complete behavior change that has passed its focused checks and preview; do not wait until the worktree becomes large.
+
+- For a feature upgrade, UI behavior change, workflow change, or API-contract change: update `CHANGELOG.md`, run the relevant checks, send the development preview, then explicitly report “ready to commit” before starting an unrelated scope.
+- For bug fixing, batch consecutive edits that address the same symptom, request path, or regression into one fix commit. Reproduce, repair, recheck, and preview the batch; do not create a commit for every small iteration.
+- If a bug fix reveals a separate feature or design decision, stop at the verified fix boundary, report the separate scope, and ask whether to commit before continuing.
+- When the user says “继续” after a completed batch, first check whether the previous batch is still uncommitted and remind them; do not silently accumulate unrelated changes.
+- Before committing, show the proposed commit scope and files. Never commit unrelated existing work, secrets, private configuration, generated output, or unfinished experiments.
+- If the user has not asked to push, commit locally only and report the remote comparison; never infer push permission from a request to commit.
+
+The reminder is a checkpoint, not a demand for a commit: the user may intentionally keep a verified batch uncommitted while more related work is pending.
+
 Use one functional topic per commit and Conventional Commit prefixes:
 
 - `fix:` for user-visible bug fixes

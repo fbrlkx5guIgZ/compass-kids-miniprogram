@@ -4,6 +4,58 @@
 
 ## Unreleased
 
+### Documentation
+
+- Added `API_INVENTORY.md`, documenting the current interface-to-feature mapping and the reset/completion/count/star state flow, including backend fields that still require confirmation.
+- Added `BACKEND_REQUIREMENTS.md`, defining the front-end-first interface collaboration principle, Network evidence requirements, and the minimum template for backend requests.
+- Added `FRONTEND_TEST_PLAN.md` and documented the current test boundary: existing Jest tests cover backend services, while mini-program state logic needs a separate pure-function and page-adapter test layer.
+- Updated `AGENTS.md` with commit checkpoints: remind after verified feature batches, batch same-symptom bug fixes, and avoid accumulating unrelated uncommitted work.
+- Recorded live Network evidence for reset flow: `POST /Vapp/Prereview/resetLock` currently returns 404, so reset is not persisted online; the conflicting `getPrereviewResource` and `getEndLesson` responses are now documented as a backend contract issue.
+- Disabled the unimplemented reset feature in release builds: its production entry is hidden, while development builds show an explicit unavailable-feature explanation and do not mutate local or backend state.
+- Split “打卡说明” by environment: release builds only show currently available rules, while development builds explicitly state that reset is not implemented; removed obsolete reset behavior details and the retired learning-report wording.
+- Preserved the original reset rules as future product expectations in `BACKEND_REQUIREMENTS.md`; they remain hidden until the backend reset capability is implemented and verified.
+- Replaced the one-shot lesson update cache with a shared lesson-state store and subscription API; checkpoint and lesson-list pages now read and write the same keyed course state instead of manually copying updates.
+- Fixed the shared-state star binding: checkpoint responses now publish the derived `starScore`, and lesson-list subscribers recompute/bind that field immediately when the store changes.
+- Debounced administrator completion refreshes with a request version gate and bounded stale-response retries, preventing an eventual-consistency `1 → 0 → 1` flicker without issuing duplicate completion writes.
+- Unified the lesson-state key so in-course and course-list stars still bind when the checkpoint request omits `starttime`; keyed synchronization now uses lesson and class identity only.
+- Replaced score-threshold star rendering with direct `complete` binding: both in-course and course-list cards now show three bright stars only when the backend marks the lesson complete; score-based grading is treated as unavailable until implemented.
+- Normalized missing/null course identity fields in the shared lesson key so the live store subscription matches the outer lesson card immediately.
+- Centralized missing-value handling: list merging now uses the shared lesson key, undefined request fields are omitted, and missing completion/count fields never imply completion or stars.
+- Bound the remaining `sllist` course-card stars to `starCount` and included that list in lesson-store subscriptions, so both upcoming and completed course cards update without a manual refresh.
+- Made lesson-card synchronization explicit: store notifications now update the exact rendered `ellist/sllist` WXML paths, match by lesson identity when class fields are missing, and always publish the page lesson ID as a fallback.
+- Initialized the checkpoint lesson card from the course object stored before navigation, preventing an empty cover `src` on first entry while the authoritative lesson response loads.
+- Separated partial and full course completion: one completed course track now opens the single-step completion page and shows two stars; only both basic and advanced tracks completed opens the course-completion page and shows three stars.
+- Prevented transient zero-star renders when a response omits one completion-count field; unknown count fields now preserve the last valid two-/three-star state until a complete response arrives.
+- Initialized the checkpoint header from the cached lesson selected on the previous page, and guarded the cover image with a source check so first entry no longer renders an unknown image source while `getEndLesson` is loading.
+- Relaxed the first-entry cache guard: the selected lesson cache is trusted as the current navigation context, with `cover` accepted as a fallback cover field; the authoritative `getEndLesson` response still replaces it when available.
+- Fixed administrator completion requests that could send `count_lock=undefined`; completion now waits for a loaded part count and uses that count for both lock fields. Added a storage fallback for missing `starttime` and marked the course list for refresh when leaving the checkpoint page.
+- Fixed completion state reconciliation: the latest `getPrereviewResource` top-level completion fields now update `lessoninfo` and the course-list sync state in one pass, preventing stale `getEndLesson` data from clearing in-course stars and avoiding the two-click update effect.
+- Fixed administrator completion refresh targeting: after completing a specific course type, the checkpoint page now reloads that exact type instead of the currently selected tab. Course-list temporary state is now applied after list merging, so existing cards also receive the latest stars/counts.
+- Restored a bounded optimistic completion render for administrator actions, followed by immediate backend reconciliation and a short second read to cover delayed persistence. The optimistic count now requires either zero prior completions or a backend-marked reset cycle whose course is not yet complete; it never unconditionally increments.
+- Prevented empty/older lesson summaries from clearing confirmed stars during page entry. Completion can also be inferred from a resource response whose base and advanced counts are both complete, and course-list temporary state is retained until the list response contains a real completion value.
+
+### Course completion
+
+- Removed the deleted learning-report entry from checkpoint completion and homework navigation; completion state continues to use the existing `preIsFinished` and `addPrereviewLock` flow.
+- Updated the vocabulary-listening final-step flow to verify `preIsFinished` and return to the course page instead of opening the retired report page.
+- Rebuilt the shared `prereviewend` destination as a lightweight blue completion page, so vocabulary listening and other checkpoint endings show a consistent completed state without report data.
+- Fixed the vocabulary-listening completion callback shadowing bug that prevented the new completion page from opening, and aligned the selected training tab color with the blue theme.
+- Restored the lesson-page floating header to the same `#62c5f1` background as the page so the “回到顶部” bar no longer appears as a separate darker strip.
+- Reconciled the lesson header with its pre-UI-reconstruction appearance: original shadow, radius, and highlighted “回到顶部” text color are restored without reverting the rest of the lesson-card redesign.
+- Replaced the legacy score-100/“unbelievable” end screen with a forwarding page that reuses the unified checkpoint-completion UI for video, exam, recording, and conversation endings.
+- Split the completion semantics: `prereviewexamend` now renders “本环节已完成 / 继续闯关”, while `prereviewend` renders “课程已完成” only after the full course flow ends.
+- Restored real next-part and retry navigation on the checkpoint-completion page, added administrator one-click completion actions, and strengthened locked listening-question overlays.
+- Fixed completion-page return depth so the checkpoint list refreshes both basic- and advanced-course completion counts after a child finishes a flow.
+- Fixed administrator one-click completion to reload the exact course type that was updated, so the basic-course count refreshes immediately instead of refreshing the currently selected tab.
+- Made one-click completion refresh after the write settles, and reset the lesson-list cache on page show so internal stars and external course-list stars update without a manual refresh.
+- Changed one-click completion to update only the checkpoint summary, avoiding a full list redraw; lesson-list refresh now replaces matching cards in place so their positions are preserved.
+- Changed administrator completion to update the visible count optimistically and verify it with the backend response, removing the artificial 350ms delay.
+- Restored the full checkpoint-page refresh after administrator completion; counts now remain unchanged until a reset-and-complete cycle, while the completion star state can update immediately.
+- Fixed the in-course star binding when the retired report payload no longer supplies `lessoninfo`: the admin completion state now updates the exact `lessoninfo.total` field consumed by the three-star WXML.
+- Unified in-course and course-list star fallback rules; completion counts and card state now remain backend-authoritative instead of being inferred or copied locally.
+- Kept completion counts fully driven by the completion response (`ycompnum`/`compnum`) and reset/completion flags; removed the administrator-only local count and star overrides. In-course stars now derive from the same `total`/`complete` fallback as the course list, and an older `getEndLesson` response can no longer overwrite a newer checkpoint response.
+- Reset now immediately clears the matching lesson card's completion/star fields in the front-end state and applies that update when the course list returns, so a successful reset is visible outside the checkpoint page without waiting for a later backend refresh.
+
 ### Workflow
 
 - Strengthened `AGENTS.md` with mandatory scope, UI evidence, verification, documentation, preview, commit, and remote-status checklists.

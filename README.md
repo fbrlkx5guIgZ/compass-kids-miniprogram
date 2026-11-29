@@ -14,6 +14,14 @@ Compass Kids 是儿童课程学习小程序，包含课程列表、关卡学习�
 
 迁移时不复制 `project.private.config.json`、`node_modules`、编辑器目录、缓存和构建产物；这些内容必须按需在获准的环境中生成。
 
+## 前端测试
+
+当前仓库的 Jest 测试主要覆盖后端接口；小程序前端测试方案见 [FRONTEND_TEST_PLAN.md](FRONTEND_TEST_PLAN.md)。后续先测试不依赖微信运行时的课程状态纯函数，再测试页面适配和接口契约。不要用真实生产 token 或生产接口作为自动化测试输入。
+
+课程进度状态由 `app.js` 的 keyed lesson store 统一管理。页面通过 `setLessonState/getLessonState/subscribeLessonState` 双向同步课程星级、完成标志和次数展示；后端响应仍是持久化状态来源。
+
+当前课程星星不使用分数接口：直接绑定后端 `complete` 标志，完成显示三颗亮星，未完成显示三颗暗星。分数到星级的细分规则待后端能力实现后再恢复。
+
 ## 本地开发
 
 1. 使用微信开发者工具导入项目根目录。
