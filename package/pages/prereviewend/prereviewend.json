@@ -1,5 +1,5 @@
 {
-    "navigationBarTitleText": "学习报告",
+    "navigationBarTitleText": "关卡完成",
     
     
     "enablePullDownRefresh": false,
@@ -8,3 +8,4 @@
         "inte-notice": "/components/inte-notice/index"
     }
 }
+

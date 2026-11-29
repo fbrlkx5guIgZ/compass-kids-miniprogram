@@ -1095,7 +1095,7 @@ Page({
                 if (console.log(o.data), console.log(a), !a[e.data.index_question - 1].audio || 37 == s || 31 == s) {
                     var _ = wx.getStorageSync("partList") || [];
                     7 == (void 0 !== _[d + 1].type ? _[d + 1].type : null) ? wx.redirectTo({
-                        url: "/package/pages/prereviewend/prereviewend?lessonno=" + l + "&classtype=" + u + "&classlevel=" + h + "&lessontype=" + c + "&sessionid=" + w + "&lessonid=" + p + "&pflg=0&version=" + g
+                        url: "/package/pages/prereviewexamend/prereviewexamend?lessonno=" + l + "&classtype=" + u + "&classlevel=" + h + "&lessontype=" + c + "&sessionid=" + w + "&lessonid=" + p + "&pflg=0&version=" + g
                     }) : wx.redirectTo({
                         url: "/package/pages/prereviewexamend/prereviewexamend?exam_id=" + n + "&part_id=" + r + "&score=" + t + "&userid=" + i + "&lock=" + d + "&lessontype=" + c + "&lessonno=" + l + "&classlevel=" + h + "&classtype=" + u + "&lessonid=" + p + "&version=" + g
                     });
@@ -1276,7 +1276,7 @@ Page({
                                 f = app.globalData.token,
                                 v = wx.getStorageSync("partList") || [];
                             7 == (void 0 !== v[l + 1].type ? v[l + 1].type : null) ? wx.redirectTo({
-                                url: "/package/pages/prereviewend/prereviewend?lessonno=" + h + "&classtype=" + p + "&classlevel=" + g + "&lessontype=" + u + "&sessionid=" + f + "&lessonid=" + w + "&pflg=0&version=" + _
+                                url: "/package/pages/prereviewexamend/prereviewexamend?lessonno=" + h + "&classtype=" + p + "&classlevel=" + g + "&lessontype=" + u + "&sessionid=" + f + "&lessonid=" + w + "&pflg=0&version=" + _
                             }) : wx.redirectTo({
                                 url: "/package/pages/prereviewexamend/prereviewexamend?exam_id=" + d + "&part_id=" + c + "&score=" + s + "&userid=" + r + "&lock=" + l + "&lessontype=" + u + "&lessonno=" + h + "&classlevel=" + g + "&classtype=" + p + "&lessonid=" + w + "&version=" + _
                             });
@@ -1645,7 +1645,7 @@ Page({
             success: function (l) {
                 var h = wx.getStorageSync("partList") || [];
                 7 == (void 0 !== h[s + 1].type ? h[s + 1].type : null) ? wx.redirectTo({
-                    url: "/package/pages/prereviewend/prereviewend?lessonno=" + o + "&classtype=" + n + "&classlevel=" + r + "&lessontype=" + i + "&sessionid=" + u + "&lessonid=" + d + "&pflg=0&version=" + c
+                    url: "/package/pages/prereviewexamend/prereviewexamend?lessonno=" + o + "&classtype=" + n + "&classlevel=" + r + "&lessontype=" + i + "&sessionid=" + u + "&lessonid=" + d + "&pflg=0&version=" + c
                 }) : wx.redirectTo({
                     url: "/package/pages/prereviewexamend/prereviewexamend?exam_id=" + e + "&part_id=" + a + "&userid=" + t + "&lock=" + s + "&lessontype=" + i + "&lessonno=" + o + "&classlevel=" + r + "&classtype=" + n + "&lessonid=" + d + "&version=" + c
                 });
@@ -1873,3 +1873,4 @@ Page({
             t.currentTarget.dataset.score = a[s - 1].score, this.clickOptionPart1(t));
     }
 });
+
