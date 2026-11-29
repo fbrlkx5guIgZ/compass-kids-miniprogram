@@ -75,6 +75,7 @@ The agent must actively track the current uncommitted scope and remind the user 
 - When the user says “继续” after a completed batch, first check whether the previous batch is still uncommitted and remind them; do not silently accumulate unrelated changes.
 - Before committing, show the proposed commit scope and files. Never commit unrelated existing work, secrets, private configuration, generated output, or unfinished experiments.
 - If the user has not asked to push, commit locally only and report the remote comparison; never infer push permission from a request to commit.
+- Before pushing, inspect the complete unpushed range and use the unpushed window to reorder, squash, split, amend, or otherwise rewrite local commits when that produces a clearer semantic history. Once commits have been pushed, do not rewrite or force-push them unless the user explicitly requests it.
 
 The reminder is a checkpoint, not a demand for a commit: the user may intentionally keep a verified batch uncommitted while more related work is pending.
 
@@ -86,7 +87,7 @@ Use one functional topic per commit and Conventional Commit prefixes:
 - `docs:` for documentation only
 - `chore:` for tooling or configuration
 
-Do not mix unrelated UI cleanup, backend protocol changes, and business logic in one commit. Do not rewrite history or force-push.
+Do not mix unrelated UI cleanup, backend protocol changes, and business logic in one commit. Rewriting unpushed local history is allowed for semantic cleanup; do not rewrite pushed history or force-push unless the user explicitly requests it.
 
 For each functional scope, use this order:
 
