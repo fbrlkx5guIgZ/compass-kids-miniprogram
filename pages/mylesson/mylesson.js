@@ -37,16 +37,46 @@ function filterLessons(lessons, query) {
     ].some(value => value !== undefined && value !== null && String(value).toLowerCase().includes(keyword)))
 }
 
-function mergeLessons(existing, incoming) {
-    const seen = new Set(existing.map(item => [item.lessonid, item.starttime, item.classid, item.cclassid].join('|')))
-    return existing.concat(incoming.filter(item => {
-        const key = [item.lessonid, item.starttime, item.classid, item.cclassid].join('|')
-        if (seen.has(key)) {
-            return false
-        }
+function getLessonStarScore(item) {
+    const total = item && item.total
+    const score = Number(total)
+    if (total !== undefined && total !== null && total !== '' && Number.isFinite(score)) return score
+    return item && Number(item.complete) === 1 ? 100 : 0
+}
+function getLessonStarCount(item) {
+    const y = Number(item && item.ycompnum)
+    const f = Number(item && item.compnum)
+    return y > 0 && f > 0 ? 3 : (y > 0 || f > 0 ? 2 : 0)
+}
+
+function mergeLessons(existing, incoming, replaceExisting) {
+    const incomingByKey = new Map(incoming.map(item => [lessonKey(item), item]))
+    const merged = replaceExisting ? existing.map(item => {
+        const key = lessonKey(item)
+        return incomingByKey.get(key) || item
+    }) : existing.slice()
+    const seen = new Set(merged.map(item => lessonKey(item)))
+    return merged.concat(incoming.filter(item => {
+        const key = lessonKey(item)
+        if (seen.has(key)) return false
         seen.add(key)
         return true
     }))
+}
+
+function lessonKey(item) {
+    return app.getLessonKey(item)
+}
+
+function applyLessonUpdates(items) {
+    const result = items.map(item => {
+        const update = app.getLessonState(lessonKey(item))
+        if (!update) return item
+        const next = Object.assign({}, item, update)
+        next.starCount = update.starCount !== undefined ? update.starCount : getLessonStarCount(next)
+        return next
+    })
+    return result
 }
 
 const app = getApp();
@@ -78,6 +108,7 @@ Page({
         today: undefined,
         searchString: "",
         showDksm: !1,
+        resetFeatureAvailable: false,
         showDateSelector: !1,
         todos: null,
         showTimesetter: false,
@@ -102,6 +133,23 @@ Page({
         earliestDate: NaN
     },
     onLoad: function () {
+        this._unsubscribeLessonState = app.subscribeLessonState((key, state) => {
+            const matches = item => lessonKey(item) === key || (state.lessonid !== undefined && String(item.lessonid) === String(state.lessonid))
+            const index = this.data.allEllist.findIndex(matches)
+            const visibleIndex = this.data.ellist.findIndex(matches)
+            const startIndex = this.data.sllist.findIndex(matches)
+            const next = index >= 0 ? Object.assign({}, this.data.allEllist[index], state) : null
+            if (next) next.starCount = state.starCount !== undefined ? state.starCount : (this.data.allEllist[index].starCount !== undefined ? this.data.allEllist[index].starCount : getLessonStarCount(next))
+            const nextData = {}
+            if (index >= 0) nextData[`allEllist[${index}]`] = next
+            if (visibleIndex >= 0) nextData[`ellist[${visibleIndex}]`] = next
+            if (startIndex >= 0) {
+                const nextStart = Object.assign({}, this.data.sllist[startIndex], state)
+                nextStart.starCount = state.starCount !== undefined ? state.starCount : (this.data.sllist[startIndex].starCount !== undefined ? this.data.sllist[startIndex].starCount : getLessonStarCount(nextStart))
+                nextData[`sllist[${startIndex}]`] = nextStart
+            }
+            if (Object.keys(nextData).length) this.setData(nextData)
+        })
         this._loadGeneration = (this._loadGeneration || 0) + 1
         this._loadingLessons = false
         // debugger
@@ -114,9 +162,20 @@ Page({
             admin: app.globalData.admin,
             earliestDate: NaN
         })
+        this.setData({
+            resetFeatureAvailable: app.globalData.envVersion !== 'release'
+        })
 
     },
     onShow: function () {
+        app.globalData.lessonListRefreshRequired = false
+        this._loadGeneration = (this._loadGeneration || 0) + 1
+        this._loadingLessons = false
+        this.setData({
+            page: 1,
+            isEmpty: false,
+            earliestDate: NaN
+        })
         this.load()
         this.setData({
             issharePage: !app.globalData.token
@@ -166,7 +225,7 @@ Page({
                 // debugger
                 if (200 == t.statusCode) {
                     // console.log(t.data.datalist);
-                    var s = t.data.datalist;
+                    var s = applyLessonUpdates(t.data.datalist);
                     let earliestDate = e.data.earliestDate
                     for (let index = 0; index < s.length; index++) {
                         const item = s[index];
@@ -181,8 +240,8 @@ Page({
                             }
                             const hasScore = item.total !== undefined && item.total !== null && item.total !== ""
                             const score = Number(item.total)
-                            item.isCompleted = Number(item.complete) === 1
-                            item.starScore = hasScore && Number.isFinite(score) ? score : (item.isCompleted ? 100 : 0)
+                            item.isCompleted = Number(item.ycompnum) > 0 && Number(item.compnum) > 0
+                            item.starCount = getLessonStarCount(item)
                             // debugger
                             e.calendar.setTodos({
                                 // 待办点标记设置
@@ -201,7 +260,8 @@ Page({
                             console.log('set')
                         } catch (error) {}
                     }
-                    a = mergeLessons(a, s)
+                    a = mergeLessons(a, s, e.data.page === 1)
+                    a = applyLessonUpdates(a)
                     e.setData({
                         allEllist: a,
                         ellist: filterLessons(a, e.data.searchString),
@@ -250,6 +310,9 @@ Page({
                 }
             }
         })
+    },
+    onUnload: function () {
+        if (this._unsubscribeLessonState) this._unsubscribeLessonState()
     },
     loadmore() {
         if (this._loadingLessons) {

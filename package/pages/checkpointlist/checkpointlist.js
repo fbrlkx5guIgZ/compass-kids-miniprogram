@@ -1,6 +1,42 @@
 var e = require("../../../@babel/runtime/helpers/defineProperty");
 const app = getApp()
 Page({
+    getLessonStarScore: function (lessoninfo, resource) {
+        var total = lessoninfo && lessoninfo.total;
+        var score = Number(total);
+        if (total !== undefined && total !== null && total !== "" && Number.isFinite(score)) return score;
+        if (lessoninfo && Number(lessoninfo.complete) === 1) return 100;
+        if (resource && Number(resource.complete) === 1) return 100;
+        if (resource && Number(resource.ycompnum) > 0 && Number(resource.compnum) > 0 && Number(resource.index) >= Number(resource.count)) return 100;
+        return 0;
+    },
+    getLessonStarCount: function (lessoninfo, resource, fallback) {
+        var hasY = resource && resource.ycompnum !== undefined || lessoninfo && lessoninfo.ycompnum !== undefined;
+        var hasF = resource && resource.compnum !== undefined || lessoninfo && lessoninfo.compnum !== undefined;
+        if (!hasY || !hasF) return fallback === undefined ? 0 : fallback;
+        var y = resource && resource.ycompnum !== undefined ? resource.ycompnum : lessoninfo.ycompnum;
+        var f = resource && resource.compnum !== undefined ? resource.compnum : lessoninfo.compnum;
+        return Number(y) > 0 && Number(f) > 0 ? 3 : (Number(y) > 0 || Number(f) > 0 ? 2 : 0);
+    },
+    getLessonUpdateKey: function () {
+        return app.getLessonKey(this.data);
+    },
+    publishLessonUpdate: function (lessoninfo, resource) {
+        var update = {};
+        ["ycompnum", "compnum", "yxresetflg", "fxresetflg", "precomplete", "resetcomplete", "total", "complete"].forEach(function (field) {
+            if (resource[field] !== undefined && resource[field] !== null) update[field] = resource[field];
+        });
+        update.lessonid = lessoninfo && lessoninfo.lessonid ? lessoninfo.lessonid : this.data.lessonid;
+        update.starCount = this.getLessonStarCount(lessoninfo, resource, this.data.lessonStarCount);
+        app.setLessonState(this.getLessonUpdateKey(), update);
+    },
+    getOptimisticCount: function (lessontype) {
+        var current = Number(lessontype === 1 ? this.data.ycompnum : this.data.compnum) || 0;
+        var complete = Number(this.data.lessoninfo && this.data.lessoninfo.complete) === 1;
+        var resetcomplete = Number(this.data.resetcomplete) > 0 || Number(this.data.lessoninfo && this.data.lessoninfo.resetcomplete) > 0;
+        var newCompletionCycle = current === 0 || (resetcomplete && !complete);
+        return newCompletionCycle && current < 999999 ? current + 1 : current;
+    },
     data: {
         getPartListAPI: "https://www.compass-kids.com/Vapp/Prereview/getPrereviewResource",
         addPrereviewLockAPI: "https://www.compass-kids.com/Vapp/Prereview/addPrereviewLock",
@@ -26,9 +62,12 @@ Page({
         compnum: 0,
         yxresetflg: 0,
         fxresetflg: 0,
+        resetcomplete: 0,
         base: app.globalData.base,
         nowindex: 0,
-        admin: false
+        admin: false,
+        resetLockAvailable: false,
+        lessoninfo: {}
     },
     onLoad: function (e) {
         // debugger
@@ -42,7 +81,7 @@ Page({
                 o = e.classlevel,
                 n = e.lessonno,
                 i = e.lessontype,
-                r = e.starttime,
+                r = e.starttime || (wx.getStorageSync("lessoninfo") || {}).starttime,
                 d = e.classid,
                 l = e.cclassid,
                 c = e.clessonid,
@@ -50,8 +89,10 @@ Page({
                 p = e.precomplete,
                 w = e.isprelesson,
                 h = e.displayidx;
+            var cachedLesson = wx.getStorageSync("lessoninfo") || {};
             this.setData({
                 admin: app.globalData.admin,
+                resetLockAvailable: app.globalData.envVersion !== 'release',
                 classtype: s,
                 classlevel: o,
                 lessonno: n,
@@ -67,6 +108,8 @@ Page({
                 isprelesson: w,
                 version: a,
                 token: t
+                ,lessoninfo: cachedLesson
+                ,lessonStarCount: this.getLessonStarCount(cachedLesson)
             });
         } else {
             wx.navigateBack()
@@ -86,6 +129,7 @@ Page({
         });
     },
     onShow: function () {
+        var resourceVersion = this._checkpointResourceVersion || 0;
         // debugger
         var e = this,
             t = new Array(),
@@ -105,14 +149,14 @@ Page({
                 if (200 == t.statusCode) {
                     var s = t.data.datalist[0],
                         a = t.data.tabBarList2;
-                    e.setData({
+                    var lessonData = resourceVersion === (e._checkpointResourceVersion || 0) ? {
                         lessoninfo: s,
-                        tabBarList: a
-                    }, () => {
-                        e.setData({
-                            showPage: !0
-                        });
-                    })
+                        lessonStarCount: e.getLessonStarCount(s, null, e.data.lessonStarCount)
+                    } : {};
+                    e.setData(Object.assign(lessonData, {
+                        tabBarList: a,
+                        showPage: !0
+                    }));
                     // debugger
                     wx.setStorageSync("lessoninfo", s);
                 }
@@ -120,7 +164,9 @@ Page({
         });
     },
     onHide: function () {},
-    onUnload: function () {},
+    onUnload: function () {
+        app.globalData.lessonListRefreshRequired = true;
+    },
     scroll: function (e) {
         var t = this.data.count,
             s = e.detail.scrollLeft,
@@ -183,7 +229,6 @@ Page({
             } else if (4 == e.currentTarget.dataset.type) x = "/package/pages/recordbook/recordbook?index=" + a + "&lessontype=" + o + "&lessonno=" + r + "&classtype=" + n + "&classlevel=" + i + "&lessonid=" + d + "&version=" + l + "&bookid=" + (y = e.currentTarget.dataset.bookid);
             else if (5 == e.currentTarget.dataset.type) x = "/package/pages/recordbook/recordbook?index=" + a + "&lessontype=" + o + "&lessonno=" + r + "&classtype=" + n + "&classlevel=" + i + "&lessonid=" + d + "&version=" + l + "&bookid=" + (y = e.currentTarget.dataset.bookid);
             else if (6 == e.currentTarget.dataset.type) x = "/package/pages/talkbook/talkbook?index=" + a + "&lessontype=" + o + "&lessonno=" + r + "&classtype=" + n + "&classlevel=" + i + "&lessonid=" + d + "&version=" + l + "&bookid=" + (y = e.currentTarget.dataset.bookid);
-            else if (7 == e.currentTarget.dataset.type) x = "/package/pages/prereviewend/prereviewend?lessonno=" + r + "&classtype=" + n + "&classlevel=" + i + "&lessontype=" + o + "&starttime=" + p + "&lessonid=" + d + "&sessionid=" + t + "&version=" + l + "&pflg=" + u;
             s && wx.navigateTo({
                 url: x
             });
@@ -410,6 +455,7 @@ Page({
         }));
     },
     gotoSign: function () {
+        var page = this;
         var e = this.data.lessonno,
             t = app.globalData.token,
             s = this.data.classtype,
@@ -429,7 +475,7 @@ Page({
             },
             success: function (t) {
                 200 == t.statusCode ? "-1" == t.data.lock ? wx.navigateTo({
-                    url: "/package/pages/prereviewend/prereviewend?lessonno=" + e + "&classtype=" + s + "&classlevel=" + a + "&lessontype=" + o
+                    url: (app.isCourseComplete(Object.assign({}, page.data, t.data)) ? "/package/pages/prereviewend/prereviewend" : "/package/pages/prereviewexamend/prereviewexamend") + "?lessonno=" + e + "&classtype=" + s + "&classlevel=" + a + "&lessontype=" + o + "&lessonid=" + n
                 }) : wx.showToast({
                     title: "关卡未完成",
                     icon: "none",
@@ -485,6 +531,75 @@ Page({
             }
         });
     },
+    adminCompleteBase: function () {
+        this.adminComplete(1);
+    },
+    adminCompleteAdvance: function () {
+        this.adminComplete(2);
+    },
+    adminComplete: function (lessontype) {
+        var page = this;
+        var count = Number(page.data.count);
+        if (!Number.isFinite(count) || count <= 0) {
+            wx.showToast({ title: "关卡还在加载，请稍后再试", icon: "none" });
+            return;
+        }
+        wx.showModal({
+            title: "管理员操作",
+            content: (lessontype === 1 ? "基础关" : "提升关") + "标记为已完成？",
+            success: function (modal) {
+                if (!modal.confirm) return;
+                var optimisticCount = page.getOptimisticCount(lessontype);
+                var currentTotal = page.data.lessoninfo && page.data.lessoninfo.total;
+                var optimisticLesson = Object.assign({}, page.data.lessoninfo || {}, {
+                    complete: 1,
+                    total: currentTotal !== undefined && currentTotal !== null && currentTotal !== "" ? currentTotal : 100
+                });
+                var optimisticData = {
+                    lessoninfo: optimisticLesson,
+                    lessonStarCount: page.getLessonStarCount(optimisticLesson, null, page.data.lessonStarCount),
+                    ycompnum: lessontype === 1 ? optimisticCount : page.data.ycompnum,
+                    compnum: lessontype === 2 ? optimisticCount : page.data.compnum
+                };
+                page.setData(optimisticData);
+                page.publishLessonUpdate(optimisticLesson, {
+                    ycompnum: optimisticData.ycompnum,
+                    compnum: optimisticData.compnum,
+                    complete: 1,
+                    total: optimisticLesson.total
+                });
+                app.request({
+                    url: page.data.addPrereviewLockAPI,
+                    data: {
+                        token: app.globalData.token,
+                        lessonno: page.data.lessonno,
+                        classtype: page.data.classtype,
+                        level: page.data.classlevel,
+                        type: lessontype,
+                        lessonid: page.data.lessonid,
+                        lock: count,
+                        count_lock: count
+                    },
+                    success: function (res) {
+                        if (res.statusCode === 200) {
+                            wx.showToast({ title: "已完成", icon: "success" });
+                            page._adminCompletionPending = {
+                                type: lessontype,
+                                expected: lessontype === 1 ? Number(page.data.ycompnum) : Number(page.data.compnum),
+                                retries: 0
+                            };
+                            page.optionselectorChange({ currentTarget: { dataset: { type: lessontype } } });
+                        } else {
+                            wx.showToast({ title: "写入失败，请重试", icon: "none" });
+                        }
+                    },
+                    fail: function () {
+                        wx.showToast({ title: "网络异常，请重试", icon: "none" });
+                    }
+                });
+            }
+        });
+    },
     optionselectorChange: function (e) {
         //   debugger
         var t = e.currentTarget.dataset.type,
@@ -502,6 +617,8 @@ Page({
             w = (this.data.precomplete,
                 this.data.isprelesson, i = this.data.starttime, Date.parse(new Date()), this.data.ycompnum),
             h = this.data.yxresetflg;
+        this._checkpointRequestVersion = (this._checkpointRequestVersion || 0) + 1;
+        var requestVersion = this._checkpointRequestVersion;
         this.data.pflg;
         if (!this.data.admin && n >= 2 && w > 0 && h < 1) wx.showToast({
             icon: "none",
@@ -529,6 +646,8 @@ Page({
                 },
                 success: function (res) {
                     if (200 == res.statusCode) {
+                        if (requestVersion !== g._checkpointRequestVersion) return;
+                        g._checkpointResourceVersion = (g._checkpointResourceVersion || 0) + 1;
                         // debugger
                         if (res.data.length === 0) {
                             // debugger
@@ -539,9 +658,27 @@ Page({
                         }
 
                         var i = res.data.count;
+                        var adminPending = g._adminCompletionPending;
+                        var responseCount = adminPending && adminPending.type === n
+                            ? Number(adminPending.type === 1 ? res.data.ycompnum : res.data.compnum)
+                            : NaN;
+                        if (adminPending && adminPending.type === n && Number.isFinite(responseCount) && responseCount < adminPending.expected && adminPending.retries < 3) {
+                            adminPending.retries += 1;
+                            setTimeout(function () {
+                                g.optionselectorChange(e);
+                            }, 180);
+                            return;
+                        }
+                        if (adminPending && adminPending.type === n) g._adminCompletionPending = null;
                         t < 3 && g.addPrereviewLock(d, o, s, a, n, 0, i, p);
                         var r = res.data.replayShow;
                         wx.removeStorageSync("partList"), wx.setStorageSync("partList", res.data.partList)
+                        var lessoninfo = Object.assign({}, g.data.lessoninfo || {}, res.data.lessoninfo || {});
+                        ["total", "complete", "precomplete", "resetcomplete"].forEach(function (field) {
+                            if (res.data[field] !== undefined && res.data[field] !== null) lessoninfo[field] = res.data[field];
+                        });
+                        var lessonStarCount = g.getLessonStarCount(lessoninfo, res.data, g.data.lessonStarCount);
+                        g.publishLessonUpdate(lessoninfo, res.data);
                         g.setData({
                             partList: res.data.partList,
                             count: res.data.count,
@@ -558,8 +695,11 @@ Page({
                             replayShow: r,
                             ycompnum: res.data.ycompnum,
                             compnum: res.data.compnum,
+                            lessoninfo: lessoninfo,
+                            lessonStarCount: lessonStarCount,
                             yxresetflg: res.data.yxresetflg,
-                            fxresetflg: res.data.fxresetflg
+                            fxresetflg: res.data.fxresetflg,
+                            resetcomplete: res.data.resetcomplete
                         });
                     } else wx.showToast({
                         title: "课节暂无该环节",
@@ -706,6 +846,15 @@ Page({
         });
     },
     resetLock: function (e) {
+        if (app.globalData.envVersion !== 'release') {
+            wx.showModal({
+                title: "功能说明",
+                content: "重置功能尚未接入线上接口，当前仅保留开发环境说明。",
+                showCancel: false,
+                confirmText: "知道了"
+            });
+            return;
+        }
         var t = this.data.yxresetflg,
             s = this.data.fxresetflg;
         if (t && s) {
@@ -739,6 +888,19 @@ Page({
                         },
                         success: function (e) {
                             if (200 == e.statusCode) {
+                                var resetLesson = Object.assign({}, c.data.lessoninfo || {}, {
+                                    total: 0,
+                                    complete: 0
+                                });
+                                c.setData({
+                                    lessoninfo: resetLesson,
+                                    lessonStarCount: 0
+                                });
+                                app.setLessonState(c.getLessonUpdateKey(), {
+                                    total: 0,
+                                    complete: 0,
+                                    starCount: 0
+                                });
                                 var t = new Array(),
                                     s = new Array(),
                                     a = new Array();

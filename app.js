@@ -7,6 +7,11 @@ App({
         }
     },
     onLaunch: function () {
+        try {
+            this.globalData.envVersion = wx.getAccountInfoSync().miniProgram.envVersion || 'develop'
+        } catch (error) {
+            this.globalData.envVersion = 'develop'
+        }
         wx.getSetting({
             success: function (e) {
                 e.authSetting["scope.userInfo"];
@@ -48,7 +53,11 @@ App({
         isIphonex: !1,
         base: 'https://www.compass-kids.com',
         token: wx.getStorageSync("token") || '',
-        admin: wx.getStorageSync('admin') || false
+        admin: wx.getStorageSync('admin') || false,
+        lessonStore: {},
+        lessonStoreListeners: [],
+        lessonListRefreshRequired: false,
+        envVersion: 'develop'
     },
     getAuthToken() {
         const token = this.globalData.token
@@ -71,9 +80,35 @@ App({
         wx.removeStorageSync('session')
         wx.removeStorageSync('zread_userid')
     },
+    getLessonKey(lesson) {
+        const value = item => item === undefined || item === null ? '' : String(item)
+        return [value(lesson.lessonid), value(lesson.classid), value(lesson.cclassid)].join('|')
+    },
+    getLessonState(key) {
+        return this.globalData.lessonStore[key] || null
+    },
+    setLessonState(key, patch) {
+        const previous = this.globalData.lessonStore[key] || {}
+        const next = Object.assign({}, previous, patch)
+        this.globalData.lessonStore[key] = next
+        this.globalData.lessonStoreListeners.slice().forEach(listener => listener(key, next))
+        return next
+    },
+    subscribeLessonState(listener) {
+        this.globalData.lessonStoreListeners.push(listener)
+        return () => {
+            this.globalData.lessonStoreListeners = this.globalData.lessonStoreListeners.filter(item => item !== listener)
+        }
+    },
+    isCourseComplete(state) {
+        return Number(state && state.ycompnum) > 0 && Number(state && state.compnum) > 0
+    },
     request(obj) {
         obj.data = Object.assign({}, obj.data, {
             token: this.getAuthToken()
+        })
+        Object.keys(obj.data).forEach(key => {
+            if (obj.data[key] === undefined) delete obj.data[key]
         })
         wx.request(obj)
     }
