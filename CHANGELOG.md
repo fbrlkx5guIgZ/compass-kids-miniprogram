@@ -8,6 +8,7 @@
 
 - Fixed an initialization race on the lesson calendar: a data response arriving before the calendar component mounted now defers the month jump until `afterCalendarRender` instead of throwing a runtime error.
 - Normalized literal `undefined`/`null` route parameters before checkpoint requests so the backend no longer receives `starttime=undefined`.
+- Fixed the administrator maintenance modal text to stay within WeChat's four-Chinese-character `confirmText` limit.
 
 - Added an administrator-only development/experience maintenance reset: it clears local lesson cache and immediately reconciles the page with existing backend query responses. It is hidden in release builds and does not call the unavailable reset endpoint or claim that server progress was reset.
 - Reused the existing reset entry for administrator maintenance instead of adding another button, keeping the course header compact.
