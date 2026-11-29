@@ -276,10 +276,14 @@ Page({
                     } else {
                         const { year, month } = getLocalDateParts(earliestDate.getTime())
                         // debugger
-                        e.calendar.jump({
-                            year,
-                            month
-                        })
+                        if (e.calendar && typeof e.calendar.jump === 'function') {
+                            e.calendar.jump({
+                                year,
+                                month
+                            })
+                        } else {
+                            e._pendingCalendarJump = { year, month }
+                        }
                     }
                 } else {
                     e.setData({
@@ -735,6 +739,10 @@ Page({
     },
     afterCalendarRender() {
         this.calendar = this.selectComponent('#calendar').calendar
+        if (this._pendingCalendarJump) {
+            this.calendar.jump(this._pendingCalendarJump)
+            this._pendingCalendarJump = null
+        }
         // debugger
         const {
             year,
