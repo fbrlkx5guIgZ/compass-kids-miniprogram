@@ -124,6 +124,15 @@
     font-size: 22rpx;
 }
 
+.admin-maintenance-button {
+    padding: 12rpx 18rpx;
+    border: 1rpx solid #e5c58b;
+    border-radius: 22rpx;
+    color: #9a6816;
+    background: #fff8e8;
+    font-size: 22rpx;
+}
+
 .checkpoint-item,
 .checkpointlist {
   align-items: center;

@@ -40,7 +40,6 @@ Page({
     data: {
         getPartListAPI: "https://api.example.com/Vapp/Prereview/getPrereviewResource",
         addPrereviewLockAPI: "https://api.example.com/Vapp/Prereview/addPrereviewLock",
-        resetLockAPI: "https://api.example.com/Vapp/Prereview/resetLock",
         preIsFinishedAPI: "https://api.example.com/Vapp/Prereview/preIsFinished",
         gotoClassApi: "https://api.example.com/Vapp/Lesson/getReplayLessonUrl",
         getReplayApi: "https://api.example.com/Vapp/Lesson/getReplayLessonUrl",
@@ -93,6 +92,7 @@ Page({
             this.setData({
                 admin: app.globalData.admin,
                 resetLockAvailable: app.globalData.envVersion !== 'release',
+                adminLocalResetAvailable: app.globalData.admin && app.globalData.envVersion !== 'release',
                 classtype: s,
                 classlevel: o,
                 lessonno: n,
@@ -846,6 +846,10 @@ Page({
         });
     },
     resetLock: function (e) {
+        if (this.data.admin && app.globalData.envVersion !== 'release') {
+            this.adminLocalReset();
+            return;
+        }
         if (app.globalData.envVersion !== 'release') {
             wx.showModal({
                 title: "功能说明",
@@ -855,79 +859,56 @@ Page({
             });
             return;
         }
-        var t = this.data.yxresetflg,
-            s = this.data.fxresetflg;
-        if (t && s) {
-            var a = this.data.userid,
-                o = this.data.lessonid,
-                n = this.data.classtype,
-                i = this.data.lessontype,
-                r = this.data.classlevel,
-                d = this.data.lessonno,
-                l = this.data.resetLockAPI,
-                c = this;
-            wx.showModal({
-                title: "重置提示",
-                content: "重置后将重新闯关，\n是否重置？",
-                cancelText: "再想想",
-                confirmText: "确定重置",
-                success: function (e) {
-                    e.confirm ? app.request({
-                        url: l,
-                        method: "POST",
-                        data: {
-                            classtype: n,
-                            classlevel: r,
-                            lessonno: d,
-                            lessontype: i,
-                            lessonid: o,
-                            token: a
-                        },
-                        header: {
-                            "content-type": "application/x-www-form-urlencoded"
-                        },
-                        success: function (e) {
-                            if (200 == e.statusCode) {
-                                var resetLesson = Object.assign({}, c.data.lessoninfo || {}, {
-                                    total: 0,
-                                    complete: 0
-                                });
-                                c.setData({
-                                    lessoninfo: resetLesson,
-                                    lessonStarCount: 0
-                                });
-                                app.setLessonState(c.getLessonUpdateKey(), {
-                                    total: 0,
-                                    complete: 0,
-                                    starCount: 0
-                                });
-                                var t = new Array(),
-                                    s = new Array(),
-                                    a = new Array();
-                                t.type = e.data.lessontype, s.dataset = t, a.currentTarget = s, c.optionselectorChange(a);
-                            } else wx.showToast({
-                                icon: "none",
-                                title: e.data.error,
-                                duration: 3e3
-                            });
-                        }
-                    }) : e.cancel;
-                }
-            });
-        } else {
-            if (!t) var u = "完成所有关卡后可重置哦，\n前三次重做可得更多积分。";
-            else u = "完成所有关卡后可重置哦，\n前三次重做可得更多积分。";
-            wx.showModal({
-                title: "重置提示",
-                content: u,
-                showCancel: !1,
-                confirmText: "我知道了",
-                confirmColor: "#1edd14",
-                success: function (e) {
-                    e.confirm;
-                }
-            });
-        }
+        wx.showToast({ title: "重置功能暂不可用", icon: "none" });
+    },
+    adminLocalReset: function () {
+        var page = this;
+        wx.showModal({
+            title: "管理员本地维护",
+            content: "这会清理当前设备上的课节进度缓存，并立即重新读取后端数据。不会修改服务器进度，也不会调用未上线的重置接口。是否继续？",
+            cancelText: "取消",
+            confirmText: "清理并同步",
+            success: function (res) {
+                if (!res.confirm) return;
+                page.setData({
+                    lessoninfo: Object.assign({}, page.data.lessoninfo || {}, {
+                        total: 0,
+                        complete: 0,
+                        ycompnum: 0,
+                        compnum: 0,
+                        resetcomplete: 0
+                    }),
+                    ycompnum: 0,
+                    compnum: 0,
+                    yxresetflg: 0,
+                    fxresetflg: 0,
+                    resetcomplete: 0,
+                    lessonStarCount: 0
+                });
+                app.setLessonState(page.getLessonUpdateKey(), {
+                    ycompnum: 0,
+                    compnum: 0,
+                    total: 0,
+                    complete: 0,
+                    resetcomplete: 0,
+                    starCount: 0
+                });
+                wx.removeStorageSync("lessoninfo");
+                wx.removeStorageSync("partList");
+                wx.showLoading({ title: "同步后端数据", mask: true });
+                var type = page.data.optionselectorIndex;
+                var event = { currentTarget: { dataset: { type: type } } };
+                page.optionselectorChange(event);
+                app.request({
+                    url: "https://api.example.com/Vapp/Lesson/getEndLesson",
+                    data: { lessonid: page.data.lessonid, token: app.globalData.token },
+                    complete: function () {
+                        wx.hideLoading();
+                        wx.showToast({ title: "已清理并完成同步", icon: "success" });
+                    }
+                });
+            }
+        });
     }
 });
 
