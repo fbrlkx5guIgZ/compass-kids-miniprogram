@@ -4,7 +4,7 @@ const app = getApp()
 Page({
     data: {
         addPrereviewLockAPI: "https://www.compass-kids.com/Vapp/Prereview/addPrereviewLock",
-        preIsFinishedAPI: "https://www.compass-kids.com/Vapp/Prereview/preIsFinished",
+        getPartListAPI: "https://www.compass-kids.com/Vapp/Prereview/getPrereviewResource",
         indicatorDots: !1,
         autoplay: !1,
         interval: 1500,
@@ -409,19 +409,30 @@ Page({
     },
     checkCheckpointFinished: function (lessonno, classtype, classlevel, lessontype, lessonid, index) {
         app.request({
-            url: this.data.preIsFinishedAPI,
+            url: this.data.getPartListAPI,
+            method: "POST",
             data: {
-                token: app.globalData.token,
                 lessonno: lessonno,
                 classtype: classtype,
                 classlevel: classlevel,
                 lessontype: lessontype,
                 lessonid: lessonid
             },
+            header: { "content-type": "application/x-www-form-urlencoded" },
             success: function (res) {
+                var lessoninfo = Object.assign({}, wx.getStorageSync("lessoninfo") || {}, res.data || {});
+                wx.setStorageSync("lessoninfo", lessoninfo);
+                app.setLessonState(app.getLessonKey(lessoninfo), {
+                    lessonid: lessonid,
+                    ycompnum: res.data && res.data.ycompnum,
+                    compnum: res.data && res.data.compnum,
+                    complete: res.data && res.data.complete,
+                    resetcomplete: res.data && res.data.resetcomplete,
+                    starCount: Number(res.data && res.data.ycompnum) > 0 && Number(res.data && res.data.compnum) > 0 ? 3 : (Number(res.data && res.data.ycompnum) > 0 || Number(res.data && res.data.compnum) > 0 ? 2 : 0)
+                });
                 wx.showToast({
-                    title: res.statusCode === 200 && String(res.data && res.data.lock) === "-1" ? "本关已完成" : "完成状态已更新",
-                    icon: res.statusCode === 200 && String(res.data && res.data.lock) === "-1" ? "success" : "none"
+                    title: "本关已完成",
+                    icon: "success"
                 });
                 setTimeout(function () {
                     wx.redirectTo({

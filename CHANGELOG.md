@@ -8,6 +8,7 @@
 
 - Fixed “继续闯关” navigation after a completed part: completion routes now preserve the current part index, so the next action opens the following part instead of defaulting to the first part.
 - Fixed half-course completion routing: finishing the basic half can no longer open the full-course completion page; that page now requires the advanced half and both completion counts.
+- Replaced the missing `preIsFinished` check after vocabulary listening with a `getPrereviewResource` reconciliation, updating completion counts/stars before routing. The retired report item is no longer treated as a next playable part.
 
 - Unified recording-button blue across the recording, picture-book speaking, and review-exam pages, and centered their circular controls using the shared project blue and flex alignment.
 

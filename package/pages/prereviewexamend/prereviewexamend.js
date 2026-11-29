@@ -15,7 +15,7 @@ Page({
         if (!Number.isInteger(index)) index = Number(options.lock);
         if (!Number.isInteger(index) || index < 0) index = 0;
         var currentPart = parts[index] || null;
-        var nextPart = parts[index + 1] || null;
+        var nextPart = parts[index + 1] && Number(parts[index + 1].type) !== 7 ? parts[index + 1] : null;
         var state = app.getLessonState(app.getLessonKey(lessoninfo)) || {};
         this.setData({
             options: options,
@@ -44,6 +44,10 @@ Page({
     },
 
     continueLearning: function () {
+        if (!this.data.nextPart && !this.data.courseComplete) {
+            wx.navigateBack({ delta: 1 });
+            return;
+        }
         wx.redirectTo({ url: this.buildPartUrl(this.data.nextPart, this.data.currentIndex + 1) });
     },
 
