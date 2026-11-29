@@ -981,7 +981,7 @@ page {
 }
 
 .blue {
-  background: #07d;
+  background: #3ba7cf;
 }
 
 .btnrecord image {
@@ -992,6 +992,12 @@ page {
   position: relative;
   top: 18rpx;
   width: 35rpx;
+}
+
+.btnrecord {
+  align-items: center;
+  display: flex;
+  justify-content: center;
 }
 
 .iphonex_btns_bottom {

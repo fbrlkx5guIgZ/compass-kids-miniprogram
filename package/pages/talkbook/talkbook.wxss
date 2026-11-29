@@ -329,7 +329,7 @@ page {
 }
 
 .blue {
-    background: #07d;
+    background: #3ba7cf;
 }
 
 .green {
@@ -344,6 +344,12 @@ page {
     /* top: 18rpx; */
     width: 35rpx;
     /* margin:   20rpx; */
+}
+
+.btnrecord {
+    align-items: center;
+    display: flex;
+    justify-content: center;
 }
 
 .btnrecord image,
