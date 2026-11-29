@@ -88,12 +88,15 @@ page {
 }
 
 .lockmask {
-  /* background: rgba(255, 255, 255, .5); */
+  background: rgba(22, 55, 82, .58);
+  border-radius: 16rpx;
+  box-sizing: border-box;
   height: 100%;
+  left: 0;
   position: absolute;
+  top: 0;
   width: 100%;
   z-index: 2;
-  top: 0;
 }
 
 .audioLock {
@@ -1061,3 +1064,4 @@ page {
 .nowimg {
   box-shadow: 0rpx 20rpx 40rpx 20rpx rgba(0, 0, 0, .3);
 }
+

@@ -108,6 +108,22 @@
   width: 100%;
 }
 
+.admin-complete-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12rpx;
+    margin-top: 18rpx;
+}
+
+.admin-complete-button {
+    padding: 12rpx 18rpx;
+    border: 1rpx solid #b9dce8;
+    border-radius: 22rpx;
+    color: #237b9c;
+    background: #eaf7fb;
+    font-size: 22rpx;
+}
+
 .checkpoint-item,
 .checkpointlist {
   align-items: center;

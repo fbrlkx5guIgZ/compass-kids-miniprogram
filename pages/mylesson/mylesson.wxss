@@ -1,7 +1,7 @@
 .header {
-    background: #3ba7cf;
-    box-shadow: 0 4rpx 16rpx rgba(31, 65, 79, .16);
-    border-radius: 0 0 12rpx 12rpx;
+    background: #62c5f1;
+    box-shadow: 0 0 10rpx black;
+    border-radius: 0 0 10px 10px;
     -webkit-justify-content: space-between;
     justify-content: space-between;
     padding: 5px 5%;
@@ -47,7 +47,7 @@
 }
 
 .em {
-    color: #eaf7fb;
+    color: #ffda6b;
 }
 
 .admin {

@@ -1,205 +1,110 @@
-.container {
-    background: transparent;
-    margin: 0;
-    padding: 0;
+.checkpoint-complete-page {
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 96rpx 40rpx 72rpx;
+    background: #f4f8fd;
 }
 
-.white-box {
-    background: #fff;
-    border-radius: 40rpx;
-    margin: 100rpx auto;
-    position: relative;
-    width: 88%;
-}
-
-.imgLabel {
-    position: absolute;
-    right: -8rpx;
-    top: -8rpx;
-    width: 20%;
-}
-
-.imgLabel image {
-    width: 100%;
-}
-
-.tips-text {
+.checkpoint-complete-card {
     display: flex;
-    font-size: 40rpx;
-    justify-content: center;
-    letter-spacing: 4rpx;
-    margin: 100rpx 0 40rpx;
-}
-
-.tips-text .nickname {
-    color: #fc0;
-}
-
-.tips-text .tips {
-    margin-left: 16rpx;
-}
-
-.headphoto {
-    border: 8rpx solid #fc3;
-    left: 243rpx;
-    position: absolute;
-    top: -99rpx;
-}
-
-.headphoto,.headphoto-image {
-    border-radius: 50%;
-    height: 158rpx;
-    width: 158rpx;
-}
-
-.headphoto-image {
-    display: inline-block;
-    margin: 0 auto;
-    overflow: hidden;
-}
-
-.trophy image {
-    display: block;
-    height: 406.5rpx;
-    margin: 0 auto;
-    width: 576rpx;
-}
-
-.score-show {
-    display: flex;
-    font-size: 60rpx;
-    font-weight: 700;
-    justify-content: center;
-    margin: 60rpx 0;
-    opacity: 0;
-}
-
-.score-show .score {
-    margin-left: 20rpx;
-}
-
-.next-part-btn {
-    background: #fc3;
-    border-radius: 38rpx;
-    bottom: 60rpx;
-    font-size: 36rpx;
-    left: 25%;
-    padding: 10rpx 0;
-    position: absolute;
-    text-align: center;
-    width: 50%;
-}
-
-.next-part-btn::before {
-    background: #f93;
-    content: "";
-    height: 100%;
-    left: 0;
-    top: 10rpx;
-    width: 100%;
-    z-index: -1;
-}
-
-.next-part-btn::before,.part-again {
-    border-radius: 38rpx;
-    position: absolute;
-}
-
-.part-again {
-    background: #fc3;
-    bottom: -40rpx;
-    font-size: 36rpx;
-    left: 25%;
-    padding: 10rpx 0;
-    text-align: center;
-    width: 330rpx;
-}
-
-.btn-group {
-    bottom: 80rpx;
-    margin: 10rpx auto 0;
-    position: relative;
-    width: 90%;
-}
-
-.btn-group,.btn-group .make-image {
-    display: flex;
-    justify-content: center;
-}
-
-.btn-group .make-image {
+    flex-direction: column;
     align-items: center;
-    background: #fc0;
-    border: 4rpx solid #f93;
-    border-radius: 90rpx;
-    height: 90rpx;
-    width: 90rpx;
+    padding: 64rpx 40rpx 52rpx;
+    background: #fff;
+    border-radius: 32rpx;
+    box-shadow: 0 12rpx 36rpx rgba(52, 105, 157, .12);
 }
 
-.make-image image {
-    height: 60rpx;
+.checkpoint-complete-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 128rpx;
+    height: 128rpx;
+    background: #e9f3ff;
+    border-radius: 64rpx;
+}
+
+.checkpoint-complete-badge image {
     width: 60rpx;
 }
 
-.btn-group .part-again {
-    background: #fc3;
-    border-radius: 38rpx;
-    font-size: 36rpx;
-    height: 56rpx;
-    line-height: 56rpx;
-    margin: 0 80rpx;
-    padding: 10rpx 0;
-    position: relative;
-    text-align: center;
-    width: 330rpx;
+.checkpoint-complete-title {
+    margin-top: 28rpx;
+    color: #245a91;
+    font-size: 44rpx;
+    font-weight: 700;
 }
 
-.btn-group .part-again::after {
-    background: #f93;
-    border-radius: 38rpx;
-    content: "";
-    height: 100%;
-    left: 0;
-    position: absolute;
-    top: 10rpx;
+.checkpoint-complete-subtitle {
+    margin-top: 12rpx;
+    color: #71849a;
+    font-size: 28rpx;
+}
+
+.checkpoint-info {
     width: 100%;
-    z-index: -1;
+    box-sizing: border-box;
+    margin-top: 44rpx;
+    padding: 24rpx 28rpx;
+    background: #f7faff;
+    border: 2rpx solid #e1edf9;
+    border-radius: 20rpx;
 }
 
-.btn-group .share {
-    background: #fc0;
-    border: 4rpx solid #f93;
-    border-radius: 94rpx;
-    height: 94rpx;
-    position: relative;
-    width: 94rpx;
+.checkpoint-label {
+    display: block;
+    color: #8a9bad;
+    font-size: 24rpx;
 }
 
-.btn-group .share::after,.btn-group .share::before {
-    border: none;
+.checkpoint-name {
+    display: block;
+    margin-top: 8rpx;
+    color: #2d435b;
+    font-size: 30rpx;
+    line-height: 1.5;
 }
 
-.btn-group .share image {
-    height: 64rpx;
-    left: 15rpx;
-    position: absolute;
-    top: 15rpx;
-    width: 64rpx;
+.checkpoint-part {
+    display: block;
+    margin-top: 8rpx;
+    color: #71849a;
+    font-size: 26rpx;
 }
 
-.green {
-    color: #09cd32;
+.checkpoint-actions {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 44rpx;
 }
 
-.red {
-    color: #f33;
+.checkpoint-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 84rpx;
+    border-radius: 42rpx;
+    font-size: 30rpx;
+    font-weight: 600;
 }
 
-.paved {
-    height: 100vh;
+.checkpoint-primary {
+    color: #fff;
+    background: #4b8dcc;
 }
 
-.not-paved,.paved {
-    
-    background-size: 100% 100%;
+.checkpoint-secondary {
+    margin-top: 18rpx;
+    color: #3975ad;
+    background: #edf5fd;
 }
+
+.checkpoint-retry {
+    margin-top: 18rpx;
+    color: #3975ad;
+    background: #fff7e8;
+}
+

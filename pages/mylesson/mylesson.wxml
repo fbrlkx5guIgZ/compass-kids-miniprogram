@@ -55,9 +55,12 @@
                     <text>{{item.lessonname}}</text>
                     <block wx:if="{{!issharePage}}">
                         <view class="lesson-star">
-                            <image src="/static/lesson-star.png"></image>
-                            <image src="/static/lesson-star.png"></image>
-                            <image src="/static/lesson-star.png"></image>
+                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.starCount>=1}}"></image>
+                            <image src="/static/lesson-star.png" wx:else></image>
+                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.starCount>=2}}"></image>
+                            <image src="/static/lesson-star.png" wx:else></image>
+                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.starCount>=3}}"></image>
+                            <image src="/static/lesson-star.png" wx:else></image>
                         </view>
                         <text style="font-size:25rpx;color:#a1a2a3;">基础关 {{item.ycompnum?item.ycompnum:'0'}} 次，提升关 {{item.compnum?item.compnum:'0'}} 次</text>
                     </block>
@@ -147,11 +150,11 @@
                     <text>{{item.lessonname}}</text>
                     <block wx:if="{{!issharePage}}">
                         <view class="lesson-star">
-                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.starScore>0}}"></image>
+                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.starCount>=1}}"></image>
                             <image src="/static/lesson-star.png" wx:else></image>
-                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.starScore>=60}}"></image>
+                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.starCount>=2}}"></image>
                             <image src="/static/lesson-star.png" wx:else></image>
-                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.starScore>=80}}"></image>
+                            <image src="/static/lesson-star-ligth.png" wx:if="{{item.starCount>=3}}"></image>
                             <image src="/static/lesson-star.png" wx:else></image>
                         </view>
                         <text style="font-size:25rpx;color:#a1a2a3;margin-bottom:0;margin-top:10rpx;">基础关 {{item.ycompnum||0}} 次，提升关 {{item.compnum||0}} 次</text>
@@ -226,10 +229,7 @@
     <view class="comtipcontent">
         <text>1.完成基础关并打卡，奖励2积分。提升关开放后完成基础关并打卡，奖励1积分。</text>
         <text>2.提升关开放4天内，完成并打卡，奖励2积分。超过4天后完成提升关并打卡，奖励1积分。</text>
-        <text>3.基础关和提升关都完成打卡后，可进行重置关卡，重新闯关。</text>
-        <text>4.重置后书写类和成长任务关卡将隐藏，重新闯关完成打卡后再显示。</text>
-        <text>5.重置无次数限制，重置前三次重做完成并打卡可以获得1个积分，超过3次后不奖励积分。</text>
-        <text>6.学习报告为最近一次闯关的完成情况，重置后并完成闯关才可以刷新分数。</text>
+        <text wx:if="{{resetFeatureAvailable}}">3.重置功能尚未接入线上接口，当前开发环境仅保留功能说明，不能实际重置。</text>
     </view>
     <view class="comtipfooter">
         <image catchtap="showdksm" mode="widthFix" src="/static/close.png"></image>
