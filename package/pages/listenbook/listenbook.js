@@ -383,9 +383,9 @@ Page({
                                     type: n,
                                     lock: d + 1
                                 },
-                                success: function (res) {
-                                    console.log("过关记录保存完毕，可以进行下一关。"), 7 == (wx.getStorageSync("partList") || [])[d + 1].type ? page.checkCheckpointFinished(t, o, a, n, c) : wx.redirectTo({
-                                        url: "/package/pages/prereviewexamend/prereviewexamend?bookid=" + i + "&userid=" + r + "&lock=" + d + "&lessontype=" + n + "&lessonno=" + t + "&classlevel=" + a + "&lessonid=" + c + "&classtype=" + o + "&version=" + l + "&curpart=listenbook"
+                                    success: function (res) {
+                                    console.log("过关记录保存完毕，可以进行下一关。"), 7 == (wx.getStorageSync("partList") || [])[d + 1].type ? page.checkCheckpointFinished(t, o, a, n, c, d) : wx.redirectTo({
+                                        url: "/package/pages/prereviewexamend/prereviewexamend?bookid=" + i + "&userid=" + r + "&lock=" + d + "&index=" + d + "&lessontype=" + n + "&lessonno=" + t + "&classlevel=" + a + "&lessonid=" + c + "&classtype=" + o + "&version=" + l + "&curpart=listenbook"
                                     });
                                 }
                             }), e.setData({
@@ -407,7 +407,7 @@ Page({
                 });
             }), this.innerAudioContext.onWaiting(function () {}), this.innerAudioContext.onError(function () {});
     },
-    checkCheckpointFinished: function (lessonno, classtype, classlevel, lessontype, lessonid) {
+    checkCheckpointFinished: function (lessonno, classtype, classlevel, lessontype, lessonid, index) {
         app.request({
             url: this.data.preIsFinishedAPI,
             data: {
@@ -425,7 +425,7 @@ Page({
                 });
                 setTimeout(function () {
                     wx.redirectTo({
-                        url: (app.isCourseComplete(res.data) ? "/package/pages/prereviewend/prereviewend" : "/package/pages/prereviewexamend/prereviewexamend") + "?lessonno=" + lessonno + "&lessontype=" + lessontype + "&lessonid=" + lessonid
+                        url: (app.isCourseComplete(res.data) ? "/package/pages/prereviewend/prereviewend" : "/package/pages/prereviewexamend/prereviewexamend") + "?lessonno=" + lessonno + "&lessontype=" + lessontype + "&lessonid=" + lessonid + "&index=" + (index === undefined ? "" : index)
                     });
                 }, 500);
             },
@@ -433,7 +433,7 @@ Page({
                 wx.showToast({ title: "完成状态已保存", icon: "none" });
                 setTimeout(function () {
                     wx.redirectTo({
-                        url: "/package/pages/prereviewexamend/prereviewexamend?lessonno=" + lessonno + "&lessontype=" + lessontype + "&lessonid=" + lessonid
+                        url: "/package/pages/prereviewexamend/prereviewexamend?lessonno=" + lessonno + "&lessontype=" + lessontype + "&lessonid=" + lessonid + "&index=" + (index === undefined ? "" : index)
                     });
                 }, 500);
             }
