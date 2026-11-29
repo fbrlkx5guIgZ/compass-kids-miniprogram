@@ -95,7 +95,6 @@ Page({
             this.setData({
                 admin: app.globalData.admin,
                 resetLockAvailable: app.globalData.envVersion !== 'release',
-                adminLocalResetAvailable: app.globalData.admin && app.globalData.envVersion !== 'release',
                 classtype: s,
                 classlevel: o,
                 lessonno: n,
@@ -849,10 +848,6 @@ Page({
         });
     },
     resetLock: function (e) {
-        if (this.data.admin && app.globalData.envVersion !== 'release') {
-            this.adminLocalReset();
-            return;
-        }
         if (app.globalData.envVersion !== 'release') {
             wx.showModal({
                 title: "功能说明",
@@ -863,54 +858,5 @@ Page({
             return;
         }
         wx.showToast({ title: "重置功能暂不可用", icon: "none" });
-    },
-    adminLocalReset: function () {
-        var page = this;
-        wx.showModal({
-            title: "管理员本地维护",
-            content: "这会清理当前设备上的课节进度缓存，并立即重新读取后端数据。不会修改服务器进度，也不会调用未上线的重置接口。是否继续？",
-            cancelText: "取消",
-            confirmText: "确认同步",
-            success: function (res) {
-                if (!res.confirm) return;
-                page.setData({
-                    lessoninfo: Object.assign({}, page.data.lessoninfo || {}, {
-                        total: 0,
-                        complete: 0,
-                        ycompnum: 0,
-                        compnum: 0,
-                        resetcomplete: 0
-                    }),
-                    ycompnum: 0,
-                    compnum: 0,
-                    yxresetflg: 0,
-                    fxresetflg: 0,
-                    resetcomplete: 0,
-                    lessonStarCount: 0
-                });
-                app.setLessonState(page.getLessonUpdateKey(), {
-                    ycompnum: 0,
-                    compnum: 0,
-                    total: 0,
-                    complete: 0,
-                    resetcomplete: 0,
-                    starCount: 0
-                });
-                wx.removeStorageSync("lessoninfo");
-                wx.removeStorageSync("partList");
-                wx.showLoading({ title: "同步后端数据", mask: true });
-                var type = page.data.optionselectorIndex;
-                var event = { currentTarget: { dataset: { type: type } } };
-                page.optionselectorChange(event);
-                app.request({
-                    url: "https://www.compass-kids.com/Vapp/Lesson/getEndLesson",
-                    data: { lessonid: page.data.lessonid, token: app.globalData.token },
-                    complete: function () {
-                        wx.hideLoading();
-                        wx.showToast({ title: "已清理并完成同步", icon: "success" });
-                    }
-                });
-            }
-        });
     }
 });
