@@ -478,7 +478,7 @@ Page({
             },
             success: function (t) {
                 200 == t.statusCode ? "-1" == t.data.lock ? wx.navigateTo({
-                    url: (app.isCourseComplete(Object.assign({}, page.data, t.data)) ? "/package/pages/prereviewend/prereviewend" : "/package/pages/prereviewexamend/prereviewexamend") + "?lessonno=" + e + "&classtype=" + s + "&classlevel=" + a + "&lessontype=" + o + "&lessonid=" + n
+                    url: (Number(o) === 2 && app.isCourseComplete(Object.assign({}, page.data, t.data)) ? "/package/pages/prereviewend/prereviewend" : "/package/pages/prereviewexamend/prereviewexamend") + "?lessonno=" + e + "&classtype=" + s + "&classlevel=" + a + "&lessontype=" + o + "&lessonid=" + n
                 }) : wx.showToast({
                     title: "关卡未完成",
                     icon: "none",

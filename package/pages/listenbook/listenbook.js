@@ -425,7 +425,7 @@ Page({
                 });
                 setTimeout(function () {
                     wx.redirectTo({
-                        url: (app.isCourseComplete(res.data) ? "/package/pages/prereviewend/prereviewend" : "/package/pages/prereviewexamend/prereviewexamend") + "?lessonno=" + lessonno + "&lessontype=" + lessontype + "&lessonid=" + lessonid + "&index=" + (index === undefined ? "" : index)
+                        url: (Number(lessontype) === 2 && app.isCourseComplete(res.data) ? "/package/pages/prereviewend/prereviewend" : "/package/pages/prereviewexamend/prereviewexamend") + "?lessonno=" + lessonno + "&lessontype=" + lessontype + "&lessonid=" + lessonid + "&index=" + (index === undefined ? "" : index)
                     });
                 }, 500);
             },

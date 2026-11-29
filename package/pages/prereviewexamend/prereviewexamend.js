@@ -24,7 +24,7 @@ Page({
             currentIndex: index,
             currentPart: currentPart,
             nextPart: nextPart
-            ,courseComplete: app.isCourseComplete(state)
+            ,courseComplete: Number(options.lessontype) === 2 && app.isCourseComplete(Object.assign({}, lessoninfo, state))
         });
     },
 
