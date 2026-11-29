@@ -6,6 +6,8 @@
 
 ### Documentation
 
+- Fixed “继续闯关” navigation after a completed part: completion routes now preserve the current part index, so the next action opens the following part instead of defaulting to the first part.
+
 - Unified recording-button blue across the recording, picture-book speaking, and review-exam pages, and centered their circular controls using the shared project blue and flex alignment.
 
 - Documented the debugging fallback: when CLI logs are incomplete, inspect and reproduce directly in the open WeChat Developer Tools Console/Network panels with Computer Use.
