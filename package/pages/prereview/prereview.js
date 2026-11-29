@@ -357,39 +357,6 @@ Page({
       videostatus: e
     }));
   },
-  gotoSign: function () {
-    var e = this.data.lessonno,
-      t = app.globalData.token,
-      s = this.data.classtype,
-      a = this.data.classlevel,
-      o = this.data.lessontype,
-      n = this.data.lessonid,
-      i = this.data.preIsFinishedAPI;
-    app.request({
-      url: i,
-      data: {
-        token: t,
-        lessonno: e,
-        classtype: s,
-        classlevel: a,
-        lessontype: o,
-        lessonid: n
-      },
-      success: function (t) {
-        200 == t.statusCode ? "-1" == t.data.lock ? wx.navigateTo({
-          url: "/package/pages/prereviewend/prereviewend?lessonno=" + e + "&classtype=" + s + "&classlevel=" + a + "&lessontype=" + o
-        }) : wx.showToast({
-          title: "关卡未完成",
-          icon: "none",
-          duration: 2e3
-        }) : wx.showToast({
-          title: "服务异常，请重试。",
-          icon: "none",
-          duration: 2e3
-        });
-      }
-    });
-  },
   gotoWrongPart: function () {
     var e = this.data.lessonno,
       t = app.globalData.token,

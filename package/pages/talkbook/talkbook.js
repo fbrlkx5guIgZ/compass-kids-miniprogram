@@ -719,7 +719,7 @@ Page({
                             var e = app.globalData.token,
                                 l = wx.getStorageSync("partList")[d + 1].type;
                             console.log(l), 7 == l ? wx.redirectTo({
-                                url: "/package/pages/prereviewend/prereviewend?lessonno=" + a + "&classtype=" + n + "&classlevel=" + s + "&lessontype=" + i + "&sessionid=" + e + "&lessonid=" + c + "&version=" + r
+                                url: "/package/pages/prereviewexamend/prereviewexamend?lessonno=" + a + "&classtype=" + n + "&classlevel=" + s + "&lessontype=" + i + "&sessionid=" + e + "&lessonid=" + c + "&version=" + r
                             }) : wx.redirectTo({
                                 url: "/package/pages/prereviewexamend/prereviewexamend?bookid=" + o + "&lock=" + d + "&lessontype=" + i + "&lessonno=" + a + "&classlevel=" + s + "&lessonid=" + c + "&classtype=" + n + "&version=" + r + "&curpart=talkbook"
                             });

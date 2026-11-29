@@ -809,7 +809,7 @@ Page({
                                 g = l.type,
                                 h = app.globalData.token;
                             7 == g ? wx.redirectTo({
-                                url: "/package/pages/prereviewend/prereviewend?lessonno=" + o + "&classtype=" + i + "&classlevel=" + s + "&lessontype=" + n + "&sessionid=" + h + "&lessonid=" + d + "&version=" + c
+                                url: "/package/pages/prereviewexamend/prereviewexamend?lessonno=" + o + "&classtype=" + i + "&classlevel=" + s + "&lessontype=" + n + "&sessionid=" + h + "&lessonid=" + d + "&version=" + c
                             }) : wx.redirectTo({
                                 url: "/package/pages/prereviewexamend/prereviewexamend?bookid=" + u + "&lock=" + r + "&score=" + t + "&lessontype=" + n + "&lessonno=" + o + "&classlevel=" + s + "&lessonid=" + d + "&classtype=" + i + "&curpart=recordbook&version=" + c
                             });

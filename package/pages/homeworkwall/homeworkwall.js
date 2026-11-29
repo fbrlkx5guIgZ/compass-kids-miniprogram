@@ -20,11 +20,6 @@ Page({
             url: "/pages/exqrcode/exqrcode",
             type: 1
         }, {
-            icon: "/static/hwlist-report.png",
-            text: "学习报告",
-            url: "/package/pages/prereviewend/prereviewend",
-            type: 2
-        }, {
             icon: "https://www.compass-kids.com/huiben/material/vapp/book.png",
             text: "Compass Kids绘本",
             url: "",
