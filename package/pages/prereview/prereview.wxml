@@ -3,8 +3,6 @@
         <view class="title_text">{{titleText}}</view>
         <text class="count">共{{count}}部分</text>
         <view catchtap="gotoWrongPart" class="exam-sum-ok">易错题</view>
-        <view catchtap="gotoSign" class="exam-sum-ok" wx:if="{{lessontype==2}}">学习报告</view>
-        <view catchtap="gotoSign" class="exam-sum-ok" wx:if="{{lessontype==1}}">学习报告</view>
     </view>
     <view class="part-list">
         <scroll-view bindscroll="scroll" class="scroll-box" scrollLeft="{{scrollLeft}}" scrollX="true">
