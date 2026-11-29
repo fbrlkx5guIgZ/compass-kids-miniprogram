@@ -10,6 +10,7 @@
 - Fixed half-course completion routing: finishing the basic half can no longer open the full-course completion page; that page now requires the advanced half and both completion counts.
 - Replaced the missing `preIsFinished` check after vocabulary listening with a `getPrereviewResource` reconciliation, updating completion counts/stars before routing. The retired report item is no longer treated as a next playable part.
 - After a half-course finishes, “继续闯关” now returns to the checkpoint page with the other half selected; the completed half's refreshed count and shared stars remain synchronized.
+- Fixed vocabulary-listening completion writes to advance both lock fields to the full checkpoint count when only the retired report remains, so the backend records the finished half before “继续闯关” opens the other half and synchronizes its count and stars.
 
 - Unified recording-button blue across the recording, picture-book speaking, and review-exam pages, and centered their circular controls using the shared project blue and flex alignment.
 

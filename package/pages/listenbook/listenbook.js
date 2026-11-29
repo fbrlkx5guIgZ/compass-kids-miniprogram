@@ -371,6 +371,9 @@ Page({
                                 l = e.data.version,
                                 u = app.globalData.token,
                                 p = app.globalData.token,
+                                f = wx.getStorageSync("partList") || [],
+                                m = f[d + 1],
+                                v = m && 7 == m.type,
                                 h = e.data.addPrereviewLockAPI;
                             app.request({
                                 url: h,
@@ -381,10 +384,11 @@ Page({
                                     lessonid: c,
                                     level: a,
                                     type: n,
-                                    lock: d + 1
+                                    lock: v ? f.length : d + 1,
+                                    count_lock: f.length
                                 },
                                     success: function (res) {
-                                    console.log("过关记录保存完毕，可以进行下一关。"), 7 == (wx.getStorageSync("partList") || [])[d + 1].type ? page.checkCheckpointFinished(t, o, a, n, c, d) : wx.redirectTo({
+                                    console.log("过关记录保存完毕，可以进行下一关。"), v ? page.checkCheckpointFinished(t, o, a, n, c, d) : wx.redirectTo({
                                         url: "/package/pages/prereviewexamend/prereviewexamend?bookid=" + i + "&userid=" + r + "&lock=" + d + "&index=" + d + "&lessontype=" + n + "&lessonno=" + t + "&classlevel=" + a + "&lessonid=" + c + "&classtype=" + o + "&version=" + l + "&curpart=listenbook"
                                     });
                                 }
