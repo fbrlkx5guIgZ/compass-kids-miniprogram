@@ -18,7 +18,7 @@
 - Normalized literal `undefined`/`null` route parameters before checkpoint requests so the backend no longer receives `starttime=undefined`.
 - Fixed the administrator maintenance modal text to stay within WeChat's four-Chinese-character `confirmText` limit.
 
-- Added an administrator-only development/experience maintenance reset: it clears local lesson cache and immediately reconciles the page with existing backend query responses. It is hidden in release builds and does not call the unavailable reset endpoint or claim that server progress was reset.
+- Fully disabled the unfinished reset behavior: release builds hide it, while development/experience builds only explain that the backend capability is unavailable and do not mutate local state.
 - Reused the existing reset entry for administrator maintenance instead of adding another button, keeping the course header compact.
 
 - Added `API_INVENTORY.md`, documenting the current interface-to-feature mapping and the reset/completion/count/star state flow, including backend fields that still require confirmation.
