@@ -45,6 +45,11 @@ Page({
 
     continueLearning: function () {
         if (!this.data.nextPart && !this.data.courseComplete) {
+            var options = this.data.options || {};
+            app.globalData.pendingCheckpointType = {
+                lessonid: options.lessonid,
+                lessontype: Number(options.lessontype) === 1 ? 2 : 1
+            };
             wx.navigateBack({ delta: 1 });
             return;
         }
