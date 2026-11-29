@@ -132,6 +132,11 @@ Page({
     },
     onShow: function () {
         var resourceVersion = this._checkpointResourceVersion || 0;
+        var pendingType = app.globalData.pendingCheckpointType;
+        if (pendingType && String(pendingType.lessonid) === String(this.data.lessonid)) {
+            this.setData({ displayidx: pendingType.lessontype });
+            app.globalData.pendingCheckpointType = null;
+        }
         // debugger
         var e = this,
             t = new Array(),
