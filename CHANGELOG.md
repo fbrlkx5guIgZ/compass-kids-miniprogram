@@ -7,6 +7,7 @@
 ### Documentation
 
 - Added an administrator-only development/experience maintenance reset: it clears local lesson cache and immediately reconciles the page with existing backend query responses. It is hidden in release builds and does not call the unavailable reset endpoint or claim that server progress was reset.
+- Reused the existing reset entry for administrator maintenance instead of adding another button, keeping the course header compact.
 
 - Added `API_INVENTORY.md`, documenting the current interface-to-feature mapping and the reset/completion/count/star state flow, including backend fields that still require confirmation.
 - Added `BACKEND_REQUIREMENTS.md`, defining the front-end-first interface collaboration principle, Network evidence requirements, and the minimum template for backend requests.
