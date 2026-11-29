@@ -19,7 +19,7 @@
                 <view class="lesson-btns">
                     <view catchtap="resetLock" class="lesson-btn" wx:if="{{adminLocalResetAvailable}}">
                         <image mode="widthFix" src="/static/checkpoint-reset.png"></image>
-                        <text>{{admin ? '重置并同步' : '重置'}}</text>
+                        <text>{{admin ? '重置同步' : '重置'}}</text>
                     </view>
                 </view>
                 <view class="admin-complete-actions" wx:if="{{admin}}">

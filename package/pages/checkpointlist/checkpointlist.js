@@ -870,7 +870,7 @@ Page({
             title: "管理员本地维护",
             content: "这会清理当前设备上的课节进度缓存，并立即重新读取后端数据。不会修改服务器进度，也不会调用未上线的重置接口。是否继续？",
             cancelText: "取消",
-            confirmText: "清理并同步",
+            confirmText: "确认同步",
             success: function (res) {
                 if (!res.confirm) return;
                 page.setData({
