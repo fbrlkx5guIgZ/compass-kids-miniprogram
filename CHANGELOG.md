@@ -6,6 +6,8 @@
 
 ### Documentation
 
+- Unified recording-button blue across the recording, picture-book speaking, and review-exam pages, and centered their circular controls using the shared project blue and flex alignment.
+
 - Documented the debugging fallback: when CLI logs are incomplete, inspect and reproduce directly in the open WeChat Developer Tools Console/Network panels with Computer Use.
 
 - Fixed an initialization race on the lesson calendar: a data response arriving before the calendar component mounted now defers the month jump until `afterCalendarRender` instead of throwing a runtime error.
