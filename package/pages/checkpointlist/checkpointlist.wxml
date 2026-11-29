@@ -17,7 +17,7 @@
                 <!-- <text class="hw-info">{{lessoninfo.lessonday}} {{lessoninfo.lessontime}}</text> -->
                 <text class="hw-info">基础关 {{ycompnum||0}} 次，提升关 {{compnum||0}} 次</text>
                 <view class="lesson-btns">
-                    <view catchtap="resetLock" class="lesson-btn" wx:if="{{resetLockAvailable && count>=2}}">
+                    <view catchtap="resetLock" class="lesson-btn" wx:if="{{adminLocalResetAvailable && count>=2}}">
                         <image mode="widthFix" src="/static/checkpoint-reset.png"></image>
                         <text>重置</text>
                     </view>
@@ -25,6 +25,7 @@
                 <view class="admin-complete-actions" wx:if="{{admin}}">
                     <view catchtap="adminCompleteBase" class="admin-complete-button">基础关一键完成</view>
                     <view catchtap="adminCompleteAdvance" class="admin-complete-button">提升关一键完成</view>
+                    <view catchtap="adminLocalReset" class="admin-maintenance-button" wx:if="{{adminLocalResetAvailable}}">管理员本地重置并同步</view>
                 </view>
             </view>
         </view>
