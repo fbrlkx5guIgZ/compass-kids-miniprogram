@@ -6,6 +6,8 @@
 
 ### Documentation
 
+- Documented the debugging fallback: when CLI logs are incomplete, inspect and reproduce directly in the open WeChat Developer Tools Console/Network panels with Computer Use.
+
 - Fixed an initialization race on the lesson calendar: a data response arriving before the calendar component mounted now defers the month jump until `afterCalendarRender` instead of throwing a runtime error.
 - Normalized literal `undefined`/`null` route parameters before checkpoint requests so the backend no longer receives `starttime=undefined`.
 - Fixed the administrator maintenance modal text to stay within WeChat's four-Chinese-character `confirmText` limit.

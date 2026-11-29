@@ -29,6 +29,11 @@ Before making edits, write down the task scope and the expected verification. De
 - For changed templates or styles, run the corresponding WeChat `compile_wxml` or `compile_wxss` check when available.
 - After a functional change, send a development preview. Do not upload an experience version or publish production unless explicitly requested.
 
+### DevTools evidence fallback
+
+- If the WeChat CLI console or network reader returns empty, partial, stale, or contradictory evidence, use Computer Use to inspect the open Developer Tools Console/Network panels directly.
+- Clear the relevant panel and reproduce once before concluding that no warning or error exists. Treat the visual panel as the source of truth for warnings that the CLI does not expose.
+
 At the end of every change, complete this checklist:
 
 - List the files and user-visible behavior changed.
