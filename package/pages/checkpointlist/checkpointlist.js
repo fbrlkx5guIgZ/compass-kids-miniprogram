@@ -80,8 +80,11 @@ Page({
                 o = e.classlevel,
                 n = e.lessonno,
                 i = e.lessontype,
-                r = e.starttime || (wx.getStorageSync("lessoninfo") || {}).starttime,
-                d = e.classid,
+                r = e.starttime,
+                cachedStarttime = (wx.getStorageSync("lessoninfo") || {}).starttime;
+            if (r === undefined || r === null || r === "" || r === "undefined" || r === "null") r = cachedStarttime;
+            if (r === undefined || r === null || r === "" || r === "undefined" || r === "null") r = undefined;
+            var d = e.classid,
                 l = e.cclassid,
                 c = e.clessonid,
                 u = e.lessonid ? e.lessonid : 0,
