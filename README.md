@@ -2,7 +2,7 @@
 
 Compass Kids 是儿童课程学习小程序，包含课程列表、关卡学习、绘本播放与录音、课程管理和个人信息维护。
 
-当前规范工作副本位于沙箱内的 `the repository root`。此前 E 盘目录仅作为迁移源，不再作为开发目录。
+本仓库是自包含的微信小程序源码，不依赖历史重建工作区、归档目录或其他 Compass Kids 仓库中的文件。
 
 ## 项目结构
 
@@ -25,14 +25,15 @@ Compass Kids 是儿童课程学习小程序，包含课程列表、关卡学习�
 ## 本地开发
 
 1. 使用微信开发者工具导入项目根目录。
-2. 确认 `project.config.json` 中的 AppID 和 `miniprogramRoot`。
-3. 后端接口未部署时，只能连接本地实例或已配置的测试环境；不要把测试地址提交到生产配置。
-4. 修改后先在开发者工具编译，再使用 `auto_preview` 发送开发预览。
+2. `project.config.json` 默认使用公开的 `touristappid`；在本机私有配置中选择自己的 AppID，不要提交 `project.private.config.json`。
+3. 在 `config.js` 中设置脱敏测试 API 地址。仓库中的 `example.com` 地址只是公开占位符。
+4. 后端 API、对象存储和微信平台是明确的外部运行依赖，不需要其他本地仓库源码。
+5. 修改后先运行 `npm run check`，再在开发者工具编译并发送开发预览。
 
 常用检查：
 
 ```text
-node --check pages/<page>/<page>.js
+npm run check
 wechatide compile_wxml --project <project> --file-path pages/<page>/<page>.wxml
 wechatide compile_wxss --project <project> --file-path pages/<page>/<page>.wxss
 wechatide auto_preview --project <project>

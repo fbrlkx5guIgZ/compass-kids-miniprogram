@@ -1,3 +1,5 @@
+const config = require('./config')
+
 App({
     url(path) {
         if (path.match(/http/)) {
@@ -51,7 +53,7 @@ App({
     globalData: {
         userInfo: null,
         isIphonex: !1,
-        base: 'https://api.example.com',
+        base: config.apiBase,
         token: wx.getStorageSync("token") || '',
         admin: wx.getStorageSync('admin') || false,
         lessonStore: {},
