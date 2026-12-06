@@ -1,0 +1,10 @@
+{
+  "appId": "touristappid",
+  "requestDomains": ["https://api.example.com"],
+  "uploadDomains": ["https://upload.example.com"],
+  "downloadDomains": ["https://cdn.example.com"],
+  "release": {
+    "version": "0.0.0-example",
+    "gitCommit": "example"
+  }
+}
