@@ -22,3 +22,5 @@
 ## 自动化接口
 
 使用 `node ops/backup/export.js --output <新目录> --platform <私有平台清单>` 生成快照，再以 `node ops/backup/verify.js --input <快照>` 验证。平台清单至少包含 AppID、发布版本和对应 Git commit；公开结构示例见 `ops/backup/platform.example.json`。脚本不登录微信后台，也不会自动收集开发者个人配置。
+
+`node ops/backup/restore.js --input <快照> --output <新目录>` 只把验证后的平台清单恢复到隔离目录，不修改微信后台、开发者工具或项目配置。
