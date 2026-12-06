@@ -284,7 +284,7 @@ Page({
             }
         }), t.init({
             region: "ECN",
-            uptokenURL: "https://api.example.com/Api/Qiniu/getUploadToken98kid",
+            uptokenURL: "retired://media-upload",
             domain: "https://resources.example.com",
             shouldUseQiniuFileName: !0
         });
@@ -438,7 +438,7 @@ Page({
             });
             var l = this.data.bookid;
             app.request({
-                url: "https://api.example.com/Vbook/Book/getRcordData",
+                url: "retired://recording-history",
                 data: {
                     score: d,
                     bookid: l
@@ -679,7 +679,7 @@ Page({
             a = this.data.userid,
             o = app.globalData.token;
         app.request({
-            url: "https://api.example.com/Vapp/Book/addOpusAction",
+            url: "retired://opus-community",
             data: {
                 bookid: e,
                 token: a,
@@ -766,7 +766,7 @@ Page({
             mask: !0
         })
         app.request({
-            url: "https://api.example.com/Vapp/Book/releaseOpusAction",
+            url: "retired://opus-community",
             data: {
                 opusid: d,
                 score: t
@@ -898,7 +898,7 @@ Page({
     },
     delOpus: function (t) {
         app.request({
-            url: "https://api.example.com/Vapp/Book/delOpusAction",
+            url: "retired://opus-community",
             data: {
                 opusid: t
             },
@@ -916,7 +916,7 @@ Page({
             c = (i = i, this.data.current ? this.data.current : 0),
             l = this.data.score_style;
         app.request({
-            url: "https://api.example.com/Vapp/Book/addSourceScore",
+            url: "retired://opus-community",
             data: {
                 page: d[i].page,
                 pageimg: d[i].pageimgOriginal,
@@ -968,7 +968,7 @@ Page({
         var o = this,
             i = this.data.pagelist;
         app.request({
-            url: "https://api.example.com/Vapp/Book/updateAudioUrl",
+            url: "retired://opus-community",
             data: {
                 audioUrl: t,
                 opusid: e,
@@ -1015,7 +1015,7 @@ Page({
         var t = app.globalData.token,
             e = this;
         app.request({
-            url: "https://api.example.com/Vapp/User/getUserInfoNew",
+            url: "retired://legacy-profile",
             data: {
                 id: t
             },

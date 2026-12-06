@@ -434,7 +434,7 @@ Page({
                 }
             }), s.init({
                 region: "ECN",
-                uptokenURL: "https://api.example.com/Api/Qiniu/getUploadTokenNkImg",
+                uptokenURL: "retired://media-upload",
                 domain: "https://resources.example.com",
                 shouldUseQiniuFileName: !0
             }), this.animation = wx.createAnimation({
@@ -1028,7 +1028,7 @@ Page({
             r = this.data.exam_id,
             d = this.data.part_id;
         app.request({
-            url: "https://api.example.com/Vapp/Challenge/addQuestionRecord",
+            url: "retired://assessment-history",
             data: {
                 exam_id: r,
                 part_id: d,
@@ -1078,7 +1078,7 @@ Page({
             g = this.data.version,
             w = app.globalData.token;
         app.request({
-            url: "https://api.example.com/Vapp/Challenge/addPartResult",
+            url: "retired://assessment-history",
             data: {
                 exam_id: n,
                 part_id: r,
@@ -1119,7 +1119,7 @@ Page({
             a = this.data.part_id,
             s = this.data.userid;
         app.request({
-            url: "https://api.example.com/Vbook/Challenge/examPartSuspend",
+            url: "retired://assessment-history",
             data: {
                 exam_id: e,
                 part_id: a,
@@ -1521,7 +1521,7 @@ Page({
             n = this.data.userid,
             r = this.data.part_id;
         app.request({
-            url: "https://api.example.com/Vapp/Exam/insertPicPartToHw",
+            url: "retired://assessment-history",
             data: {
                 classtype: e,
                 lessonno: a,

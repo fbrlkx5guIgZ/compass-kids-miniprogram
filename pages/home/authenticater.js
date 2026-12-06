@@ -3,7 +3,7 @@ var n = getApp();
 const app = getApp()
 Page({
     data: {
-        authAPI: "https://api.example.com/Vapp/User/userAuthAction"
+        authAPI: "retired://legacy-wechat-auth"
     },
     onLoad: function () {
         wx.checkSession({

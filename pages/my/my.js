@@ -3,7 +3,7 @@ var e = require("../../utils/qiniuUploader.js");
 const app = getApp()
 Page({
     data: {
-        getRlTagApi: "https://api.example.com/Vapp/User/getRlTagAction",
+        getRlTagApi: "retired://legacy-profile",
         userBindAPI: "https://api.example.com/Vapp/User/userBindAction",
         refreshUserAPI: "https://api.example.com/Vapp/User/refreshUserAction",
         navimgurl: "https://api.example.com/huiben/material/vapp/videobg.jpg",
@@ -88,7 +88,7 @@ Page({
             title: "我的"
         }), e.init({
             region: "ECN",
-            uptokenURL: "https://api.example.com/Api/Qiniu/getUploadTokenNkImg",
+            uptokenURL: "retired://media-upload",
             domain: "https://resources.example.com",
             shouldUseQiniuFileName: !0
         });
@@ -145,7 +145,7 @@ Page({
             a = app.globalData.token,
             t = this.data.session;
         app.request({
-            url: "https://api.example.com/Vapp/User/editUserImg",
+            url: "retired://legacy-profile",
             data: {
                 id: a,
                 url: e

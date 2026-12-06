@@ -1,9 +1,9 @@
 const app = getApp()
 Page({
   data: {
-    getPartListAPI: "https://api.example.com/Vapp/Prereview/getPrereviewResourceNew",
+    getPartListAPI: "retired://legacy-prereview",
     addPrereviewLockAPI: "https://api.example.com/Vapp/Prereview/addPrereviewLock",
-    preIsFinishedAPI: "https://api.example.com/Vapp/Prereview/preIsFinished",
+    preIsFinishedAPI: "retired://legacy-prereview",
     sign: 1,
     scrollLeft: 0,
     videoCurrent: 0
@@ -122,7 +122,7 @@ Page({
         g = (p = "/package/pages/listenbook/listenbook?index=" + s + "&lessontype=" + a + "&lessonno=" + i + "&classtype=" + o + "&classlevel=" + n + "&islesson=" + e.currentTarget.dataset.islesson + "&lessonid=" + r + "&srctype=" + v + "&bookid=" + h,
           wx.getStorageSync("zread_userid"));
       app.request({
-        url: "https://api.example.com/Vbook/Book/addReadingAction",
+        url: "retired://legacy-reading",
         data: {
           bookid: h,
           token: g
@@ -151,7 +151,7 @@ Page({
     if (2 == o) wx.showLoading({
       title: "图片保存中"
     }), app.request({
-      url: "https://api.example.com/Vbook/Challenge/getSumCardPhoto",
+      url: "retired://assessment-history",
       data: {
         token: s,
         examid: a
@@ -172,7 +172,7 @@ Page({
         title: "保存到相册中…"
       });
       app.request({
-        url: "https://api.example.com/Vbook/Savephoto/getRecordPhoto",
+        url: "retired://recording-history",
         data: {
           opusid: "",
           bookid: n,
@@ -221,7 +221,7 @@ Page({
       title: "保存到相册中…"
     });
     app.request({
-      url: "https://api.example.com/Vbook/Savephoto/getRecordPhoto",
+      url: "retired://recording-history",
       data: {
         opusid: "",
         days: days,

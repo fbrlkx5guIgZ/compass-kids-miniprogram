@@ -64,7 +64,7 @@ Page({
                     }), wx.setStorageSync("lessoninfo", l);
                     var u = r.userid, h = e.data.page, w = e.data.selectorIndex;
                     app.request({
-                        url: "https://api.example.com/Vapp/Prereview/getHomeworkList",
+                        url: "retired://homework-wall",
                         data: {
                             classlevel: s,
                             lessonno: a,
@@ -117,7 +117,7 @@ Page({
             e += 1;
             var s = this.data.classlevel, a = this.data.lessonno, i = this.data.classtype, n = this.data.starttime, o = this.data.userid, l = this.data.hwlist, r = this.data.allhwlist, d = this.data.selectorIndex;
             app.request({
-                url: "https://api.example.com/Vapp/Prereview/getHomeworkList",
+                url: "retired://homework-wall",
                 data: {
                     classlevel: s,
                     lessonno: a,
@@ -197,7 +197,7 @@ Page({
         l = this.data.allhwlist[i].likes;
         var r = app.globalData.token;
         app.request({
-            url: "https://api.example.com/Vapp/Prereview/likeAction",
+            url: "retired://homework-wall",
             data: {
                 hwid: a,
                 token: r
@@ -245,7 +245,7 @@ Page({
         });
         var i = this.data.classlevel, n = this.data.lessonno, o = this.data.classtype, l = this.data.starttime, r = this.data.lessonid, d = this.data.userid;
         app.request({
-            url: "https://api.example.com/Vapp/Prereview/getHomeworkList",
+            url: "retired://homework-wall",
             data: {
                 classlevel: i,
                 lessonno: n,

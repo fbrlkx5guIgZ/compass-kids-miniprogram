@@ -2,7 +2,7 @@ const app = getApp()
 
 Page({
     data: {
-        sendVerifyUrl: "https://api.example.com/Vapp/User/sendVerifyAction",
+        sendVerifyUrl: "retired://sms-registration",
         resetUserUrl: "https://api.example.com/Vapp/User/resetUserAction",
         regUserUrl: "https://api.example.com/Vapp/User/regUserAction",
         navimgurl: "/static/slider.jpg",

@@ -6,7 +6,7 @@ const app = getApp()
 Page({
     data: {
         getUserInfoApi: "https://api.example.com/Vapp/User/getUserInfo",
-        setUserInfoApi: "https://api.example.com/Vapp/User/exitUserInfo",
+        setUserInfoApi: "retired://legacy-profile",
         session: {},
         uid: "",
         portrait: "/static/nologin.png",
@@ -91,7 +91,7 @@ Page({
             title: "基本信息修改"
         }), s.init({
             region: "ECN",
-            uptokenURL: "https://api.example.com/Api/Qiniu/getUploadTokenNkImg",
+            uptokenURL: "retired://media-upload",
             domain: "https://resources.example.com",
             shouldUseQiniuFileName: !0
         });
@@ -301,7 +301,7 @@ Page({
             t = app.globalData.token,
             s = this.data.session;
         app.request({
-            url: "https://api.example.com/Vapp/User/editUserImg",
+            url: "retired://legacy-profile",
             data: {
                 id: t,
                 url: a

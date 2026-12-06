@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+### Runtime safety
+
+- Retired 47 legacy API paths that had no successful production responses. Calls are now stopped locally with an explicit “该功能暂未开放” notice instead of generating repeated 404/401 requests; no replacement backend behavior is fabricated.
+
 ### Documentation
 
 - Fixed “继续闯关” navigation after a completed part: completion routes now preserve the current part index, so the next action opens the following part instead of defaulting to the first part.

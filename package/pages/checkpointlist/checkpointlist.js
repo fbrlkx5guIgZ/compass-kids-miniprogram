@@ -40,9 +40,9 @@ Page({
     data: {
         getPartListAPI: "https://api.example.com/Vapp/Prereview/getPrereviewResource",
         addPrereviewLockAPI: "https://api.example.com/Vapp/Prereview/addPrereviewLock",
-        preIsFinishedAPI: "https://api.example.com/Vapp/Prereview/preIsFinished",
-        gotoClassApi: "https://api.example.com/Vapp/Lesson/getReplayLessonUrl",
-        getReplayApi: "https://api.example.com/Vapp/Lesson/getReplayLessonUrl",
+        preIsFinishedAPI: "retired://legacy-prereview",
+        gotoClassApi: "retired://lesson-replay",
+        getReplayApi: "retired://lesson-replay",
         sign: 1,
         videoCurrent: 0,
         typeicon: [
@@ -219,7 +219,7 @@ Page({
                     T = (x = "/package/pages/listenbook/listenbook?index=" + a + "&lessontype=" + o + "&lessonno=" + r + "&classtype=" + n + "&classlevel=" + i + "&islesson=" + e.currentTarget.dataset.islesson + "&lessonid=" + d + "&srctype=" + m + "&bookid=" + y + "&version=" + l,
                         wx.getStorageSync("zread_userid"));
                 app.request({
-                    url: "https://api.example.com/Vbook/Book/addReadingAction",
+                    url: "retired://legacy-reading",
                     data: {
                         bookid: y,
                         token: T
@@ -253,7 +253,7 @@ Page({
         if (2 == o) wx.showLoading({
             title: "图片保存中"
         }), app.request({
-            url: "https://api.example.com/Vbook/Challenge/getSumCardPhoto",
+            url: "retired://assessment-history",
             data: {
                 token: s,
                 examid: a
@@ -274,7 +274,7 @@ Page({
                 title: "保存到相册中…"
             });
             app.request({
-                url: "https://api.example.com/Vbook/Savephoto/getRecordPhoto",
+                url: "retired://recording-history",
                 data: {
                     opusid: "",
                     bookid: n,
@@ -323,7 +323,7 @@ Page({
             title: "保存到相册中…"
         });
         app.request({
-            url: "https://api.example.com/Vbook/Savephoto/getRecordPhoto",
+            url: "retired://recording-history",
             data: {
                 opusid: "",
                 days: days,

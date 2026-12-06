@@ -86,7 +86,7 @@ Page({
     data: {
         navimgurl: "/static/header.jpg",
         getElListApi: "https://api.example.com/Vapp/Lesson/getEndLessonList",
-        startExamAPI: "https://api.example.com/Vapp/Exam/startExamNew",
+        startExamAPI: "retired://assessment-report",
         setTimeAPI: 'https://api.example.com/setTime',
         sllist: [],
         ellist: [],
@@ -530,7 +530,7 @@ Page({
             wx.showLoading({
                 title: "加载中……"
             }), app.request({
-                url: "https://api.example.com/Vapp/Exam/checkReport",
+                url: "retired://assessment-report",
                 method: "POST",
                 header: {
                     "content-type": "application/x-www-form-urlencoded"

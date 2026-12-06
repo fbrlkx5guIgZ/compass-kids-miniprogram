@@ -86,7 +86,7 @@ Page(a({
                 }));
             }
         }), t && app.request({
-            url: "https://api.example.com/Vapp/Prereview/checkNoNoticeInte",
+            url: "retired://legacy-notice",
             data: {
                 token: t
             },
@@ -99,7 +99,7 @@ Page(a({
                         inte: i,
                         inteText: n
                     }), app.request({
-                        url: "https://api.example.com/Vapp/prereview/noticeInteAction",
+                        url: "retired://legacy-notice",
                         data: {
                             token: t
                         },
@@ -238,7 +238,7 @@ Page(a({
         var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "",
             e = app.globalData.token || "";
         app.request({
-            url: "https://api.example.com/Vapp/Index/setInteflg",
+            url: "retired://legacy-notice",
             data: {
                 token: e,
                 type: a

@@ -24,7 +24,7 @@ Page({
     onShow: function() {
         var e = this, o = this.data.opusid;
         app.request({
-            url: "https://api.example.com/Vbook/Book/getEndRecordData",
+            url: "retired://recording-history",
             data: {
                 opusid: o
             },
@@ -82,7 +82,7 @@ Page({
         });
         var e = this.data.opusid, o = this.data.user_info, t = null != this.data.opus_info.score ? this.data.opus_info.score : "", a = "";
         "1" == o.in_21 && (a = o.days), app.request({
-            url: "https://api.example.com/Vbook/Savephoto/getRecordPhoto",
+            url: "retired://recording-history",
             data: {
                 opusid: e,
                 days: a,
@@ -130,7 +130,7 @@ Page({
         wx.showLoading({
             title: "加载中……"
         }), app.request({
-            url: "https://api.example.com/Vbook/User/shareSuccessAction",
+            url: "retired://legacy-rewards",
             data: {
                 token: e,
                 result: 1
@@ -160,7 +160,7 @@ Page({
         var e = this, o = this.data.userid, t = this.data.user_power;
         if (2 & t) var a = 10; else a = 5;
         app.request({
-            url: "https://api.example.com/Vbook/User/GoldCoinChangeAction",
+            url: "retired://legacy-rewards",
             data: {
                 ctype: 14,
                 token: o,

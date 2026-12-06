@@ -21,7 +21,7 @@ Page({
             exam_id: e,
             user_id: i
         }), app.request({
-            url: "https://api.example.com/Vapp/Prereview/wrongQuestionRecord",
+            url: "retired://assessment-history",
             method: "post",
             data: {
                 token: i,
@@ -52,7 +52,7 @@ Page({
         wx.showLoading({
             title: "保存到相册中…"
         }), app.request({
-            url: "https://api.example.com/Vbook/Challenge/getSumCardPhoto",
+            url: "retired://assessment-history",
             data: {
                 token: t.data.user_id,
                 examid: t.data.exam_id

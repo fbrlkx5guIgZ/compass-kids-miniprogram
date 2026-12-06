@@ -44,7 +44,7 @@ Page({
         });
         var e = this;
         app.request({
-            url: "https://api.example.com/Vapp/Lesson/lessonStatistics/type/json",
+            url: "retired://learning-report",
             data: {
                     token: app.getAuthToken(),
                 page: s

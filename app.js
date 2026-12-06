@@ -9,6 +9,7 @@ App({
         }
     },
     onLaunch: function () {
+        this.installRetiredRequestGuard()
         try {
             this.globalData.envVersion = wx.getAccountInfoSync().miniProgram.envVersion || 'develop'
         } catch (error) {
@@ -19,6 +20,34 @@ App({
                 e.authSetting["scope.userInfo"];
             }
         });
+    },
+    installRetiredRequestGuard() {
+        if (wx.__compassKidsRetiredRequestGuard) return
+        const request = wx.request.bind(wx)
+        wx.request = function (options) {
+            options = options || {}
+            if (typeof options.url !== 'string' || !options.url.startsWith('retired://')) {
+                return request(options)
+            }
+            const feature = decodeURIComponent(options.url.slice('retired://'.length))
+            const result = {
+                errMsg: 'request:fail retired endpoint',
+                code: 'RETIRED_ENDPOINT',
+                feature
+            }
+            wx.showToast({
+                title: '该功能暂未开放',
+                icon: 'none'
+            })
+            if (typeof options.fail === 'function') options.fail(result)
+            if (typeof options.complete === 'function') options.complete(result)
+            return {
+                abort() {},
+                onHeadersReceived() {},
+                offHeadersReceived() {}
+            }
+        }
+        wx.__compassKidsRetiredRequestGuard = true
     },
     onShow: function () {
         var e = this,

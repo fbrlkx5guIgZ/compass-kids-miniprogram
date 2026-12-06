@@ -483,7 +483,7 @@ Page({
         });
         var a = this.data.collectionisadd;
         a ? app.request({
-            url: "https://api.example.com/Vbook/Book/collectionAction",
+            url: "retired://legacy-reading",
             data: {
                 bookid: e,
                 token: o,
@@ -511,7 +511,7 @@ Page({
                 });
             }
         }) : app.request({
-            url: "https://api.example.com/Vbook/Book/collectionAction",
+            url: "retired://legacy-reading",
             data: {
                 bookid: e,
                 token: o,
@@ -545,7 +545,7 @@ Page({
         1 != this.data.srctype ? wx.navigateTo({
             url: "../recordbook/recordbook?bookid=" + t + "&srctype=0"
         }) : app.request({
-            url: "https://api.example.com/Vbook/Book/getSrcBookAction",
+            url: "retired://legacy-reading",
             data: {
                 bookid: t
             },
@@ -584,7 +584,7 @@ Page({
     thumbsup: function (t) {
         var e = this;
         app.request({
-            url: "https://api.example.com/Vbook/Book/addOpusLikesAction",
+            url: "retired://opus-community",
             data: {
                 id: this.data.bookid,
                 token: "",
@@ -625,7 +625,7 @@ Page({
         wx.showLoading({
             title: "图片保存中"
         }), app.request({
-            url: "https://api.example.com/Vbook/Savephoto/index",
+            url: "retired://recording-history",
             data: {
                 token: t,
                 bookid: e,

@@ -106,7 +106,7 @@ Page({
             today: i,
             isIphonex: n
         }), app.request({
-            url: "https://api.example.com/Vapp/Book/addOpusBrowsingAction",
+            url: "retired://opus-community",
             data: {
                 id: e
             },
@@ -128,7 +128,7 @@ Page({
         this.innerAudioContext_showOpus.obeyMuteSwitch = !1;
         var o = this, i = this.data.opusid, n = this.data.empty_flower_list;
         app.request({
-            url: "https://api.example.com/Vapp/Book/getOpusSource?v=1.0",
+            url: "retired://opus-community?v=1.0",
             data: {
                 opusid: i
             },
@@ -328,7 +328,7 @@ Page({
         if (t) i = t.sessionid; else var i = 0;
         var n = this.data.opusid, s = this.data.giftList, u = this.data.opus_info, r = this.data.empty_flower_list, d = s[0].image, c = s[0].value;
         app.request({
-            url: "https://api.example.com/Vapp/Interaction/giveFlower",
+            url: "retired://opus-community",
             data: {
                 id: i,
                 opusid: n,
@@ -384,7 +384,7 @@ Page({
             duration: 2e3
         }), !1;
         app.request({
-            url: "https://api.example.com/Vapp/Interaction/commentAction",
+            url: "retired://opus-community",
             data: {
                 id: o,
                 opusid: i,
@@ -437,7 +437,7 @@ Page({
         var a = app.globalData.token || [], e = this, o = t.currentTarget.dataset.id, i = (this.data.cur_userid, 
         a.sessionid), n = this.data.opusid;
         app.request({
-            url: "https://api.example.com/Vapp/Interaction/deleteComment",
+            url: "retired://opus-community",
             data: {
                 id: i,
                 opusid: n,
@@ -518,7 +518,7 @@ Page({
         "1" == a.in_21 && (o = a.days), wx.showLoading({
             title: "保存到相册中…"
         }), app.request({
-            url: "https://api.example.com/Vapp/Savephoto/getRecordPhoto",
+            url: "retired://recording-history",
             data: {
                 opusid: t,
                 days: o,

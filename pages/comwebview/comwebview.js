@@ -8,7 +8,7 @@ Page({
         wx.setNavigationBarTitle({
             title: t.title
         }), app.request({
-            url: "https://api.example.com/Vapp/Index/getComWebViewUrl",
+            url: "retired://external-content",
             data: {
                 id: t.id
             },
