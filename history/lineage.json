@@ -1,0 +1,499 @@
+{
+  "schema_version": 2,
+  "record_family": "CK-HISTORY-20261208-01",
+  "revision": 2,
+  "project_id": "CK-MINI",
+  "content_baseline": "d390421a0d01296d0da282c4d34553a316f7ccff",
+  "completion": {
+    "functional_reconstruction": "complete-with-documented-exclusions",
+    "baseline_audit": "locally-verified",
+    "this_revision": "bidirectional-documentation",
+    "publication": "no-confirmed-receipt",
+    "physical_integrity": "not-proved-at-integration-time",
+    "real_restore": "not-certified"
+  },
+  "sources": [
+    {
+      "source_unit_id": "CK-SRC-001",
+      "source_label": "backup",
+      "handling": "backup/pages 的 41 个页面家族已用于小程序 2022 年功能历史；mysql-backup 是 Server 历史数据与结构证据，私有保留、不进入公开代码。源码提取和私有保留是不同处置，均属于已完成的来源整理。依据：小程序处置表的 backup/pages 项及既有来源审计。",
+      "git_version_at_later_capture": {
+        "head": null,
+        "ref_tips": [],
+        "status_entry_count": null,
+        "captured_on": "2026-12-08",
+        "scope": "Post-reconstruction metadata; not integration-time seal. HEAD excludes ignored/uncommitted files; status includes later sidecars."
+      },
+      "directory_version": {
+        "sha256": "61e82ab380c0599c771cf1a321bb77cdfa3cd650ee3f81b50ca90fdd1f98b257",
+        "algorithm": "sha256(sorted relative-path TAB size TAB file-sha256); metadata sidecars excluded",
+        "readable_files": 169,
+        "bytes": 86682984,
+        "unreadable_files": 0,
+        "captured_on": "2026-12-07",
+        "scope": "Later capture; cannot retrospectively prove complete physical source at integration time."
+      },
+      "relationship": "inferred-page-families",
+      "exact_history_matches": [],
+      "stage_matches": [
+        "aceb14ad20cd90182cf69663e0de6f4d111547b1",
+        "3f8c863d371a1b2168bd5951561b105aa88ef1cd",
+        "c85b49e27ece278de62ff5284c1cfd4bd42d45a4",
+        "71b13e800878f5d820834c163417556134b9c089",
+        "f62f6e4acf6e86c7068c1624ed2046fa9c3a108d",
+        "fe829dab47d9a11476239410dd11d095eedd44a1"
+      ],
+      "stage_confidence": "medium: functional/provenance stage, not exclusive byte origin",
+      "limitation": "Shared ancestors do not prove unique source ownership or entire working-tree inclusion. No match is not proof of no contribution; see recorded disposition.",
+      "original_preservation": "private frozen archive; source content not distributed here"
+    },
+    {
+      "source_unit_id": "CK-SRC-002",
+      "source_label": "chidren-edu-miniprogram",
+      "handling": "旧小程序源码及页面历史已完成整理。12-commit 工作树中的旧登录/注册样式和截断 changelog 被后续 main 的已验证版本取代，处置标为 superseded；微信开发者私有设置排除，真实 AppID 与生产地址脱敏。上述取舍有处置记录，不是尚待完成的完整性调查。",
+      "git_version_at_later_capture": {
+        "head": "ad274b9ec3c410c27f069e817ec2b237fa759f11",
+        "ref_tips": [
+          "ad274b9ec3c410c27f069e817ec2b237fa759f11",
+          "ad82810966f0a77785acaba112c1d6650abd00e4"
+        ],
+        "status_entry_count": 7,
+        "captured_on": "2026-12-08",
+        "scope": "Post-reconstruction metadata; not integration-time seal. HEAD excludes ignored/uncommitted files; status includes later sidecars."
+      },
+      "directory_version": {
+        "sha256": "f495029e91df827a1d594ec1bd868da227456798e153186506d39f9a5d5da298",
+        "algorithm": "sha256(sorted relative-path TAB size TAB file-sha256); metadata sidecars excluded",
+        "readable_files": 486,
+        "bytes": 2844992,
+        "unreadable_files": 0,
+        "captured_on": "2026-12-07",
+        "scope": "Later capture; cannot retrospectively prove complete physical source at integration time."
+      },
+      "relationship": "source-tree-and-superseded-dirty-files-per-disposition",
+      "exact_history_matches": [
+        {
+          "result_commit": "97ccb7d8ec617b27af751fe83c3fb95a3a6d6e94",
+          "source_commits": [
+            "1fc76a58ac4918afc23f4ded9ea344b69d67011b"
+          ],
+          "basis": "commit trailer and reachable source Git history; nonexclusive",
+          "confidence": "high-for-history-membership-only"
+        },
+        {
+          "result_commit": "6d2230afacb8d7f45ab55adbff18f99676625b5c",
+          "source_commits": [
+            "1137556114e100c33077434a971b98978232c0f1"
+          ],
+          "basis": "commit trailer and reachable source Git history; nonexclusive",
+          "confidence": "high-for-history-membership-only"
+        },
+        {
+          "result_commit": "db6e8eb5c490b5bea99aaf99ab89ba11b161f23d",
+          "source_commits": [
+            "25f2db73d3fde76d3329d117f0d8fef2808e8663"
+          ],
+          "basis": "commit trailer and reachable source Git history; nonexclusive",
+          "confidence": "high-for-history-membership-only"
+        },
+        {
+          "result_commit": "cc173690bf2ce1464071b8e87050ac4765743770",
+          "source_commits": [
+            "a389ea4f952232d3318a9a1245a652e95e701536"
+          ],
+          "basis": "commit trailer and reachable source Git history; nonexclusive",
+          "confidence": "high-for-history-membership-only"
+        },
+        {
+          "result_commit": "f139f1940c63970f02e41fcf8657cd15b36b2bad",
+          "source_commits": [
+            "17fc0ffeed72c212b58325c48f96f0de8e06f1e2"
+          ],
+          "basis": "commit trailer and reachable source Git history; nonexclusive",
+          "confidence": "high-for-history-membership-only"
+        },
+        {
+          "result_commit": "722bae723f5f77420bf65c6009c79a668c8e66b5",
+          "source_commits": [
+            "23bf387ae74181251de118611c6a572a39eed175"
+          ],
+          "basis": "commit trailer and reachable source Git history; nonexclusive",
+          "confidence": "high-for-history-membership-only"
+        },
+        {
+          "result_commit": "88d31f675a23ab92f4157f374fe11ec62fd5e834",
+          "source_commits": [
+            "8dd49a2eb1e4add653903f985e0b04a7b390f7d2"
+          ],
+          "basis": "commit trailer and reachable source Git history; nonexclusive",
+          "confidence": "high-for-history-membership-only"
+        },
+        {
+          "result_commit": "18200334b91d73eab416b18eaabbfaaea942f8f6",
+          "source_commits": [
+            "b2ecb44f8750f0dfb0b675fa7afe6a827a6c0fc8"
+          ],
+          "basis": "commit trailer and reachable source Git history; nonexclusive",
+          "confidence": "high-for-history-membership-only"
+        },
+        {
+          "result_commit": "b222b8afa5778a434cd47b978504192cfc85a23a",
+          "source_commits": [
+            "ad274b9ec3c410c27f069e817ec2b237fa759f11"
+          ],
+          "basis": "commit trailer and reachable source Git history; nonexclusive",
+          "confidence": "high-for-history-membership-only"
+        }
+      ],
+      "stage_matches": [],
+      "stage_confidence": "not-applicable",
+      "limitation": "Shared ancestors do not prove unique source ownership or entire working-tree inclusion. No match is not proof of no contribution; see recorded disposition.",
+      "original_preservation": "private frozen archive; source content not distributed here"
+    },
+    {
+      "source_unit_id": "CK-SRC-005",
+      "source_label": "compass-kids-miniprogram",
+      "handling": "无 Git 快照已用于推断 2022 年应用骨架与功能步进。20 个断裂资源链接从幸存同源副本恢复；static/lesson-star-light.png 无幸存目标，明确记录为 broken-link-no-surviving-target。微信私有设置排除，真实 AppID 与生产地址脱敏；该已解释排除不构成待整理遗漏。",
+      "git_version_at_later_capture": {
+        "head": null,
+        "ref_tips": [],
+        "status_entry_count": null,
+        "captured_on": "2026-12-08",
+        "scope": "Post-reconstruction metadata; not integration-time seal. HEAD excludes ignored/uncommitted files; status includes later sidecars."
+      },
+      "directory_version": {
+        "sha256": "8aff876954fd28301bbbffd6af79cf35fc5e3fbb3042edb1f48f5ca7959d4f61",
+        "algorithm": "sha256(sorted relative-path TAB size TAB file-sha256); metadata sidecars excluded",
+        "readable_files": 85,
+        "bytes": 729604,
+        "unreadable_files": 0,
+        "captured_on": "2026-12-07",
+        "scope": "Later capture; cannot retrospectively prove complete physical source at integration time."
+      },
+      "relationship": "inferred-no-git-snapshot",
+      "exact_history_matches": [],
+      "stage_matches": [
+        "35c49422ad5815b31758bfb34eb15f0805539fe3"
+      ],
+      "stage_confidence": "medium: functional/provenance stage, not exclusive byte origin",
+      "limitation": "Shared ancestors do not prove unique source ownership or entire working-tree inclusion. No match is not proof of no contribution; see recorded disposition.",
+      "original_preservation": "private frozen archive; source content not distributed here"
+    },
+    {
+      "source_unit_id": "CK-SRC-008",
+      "source_label": "private-projects/chidren-edu-miniprogram",
+      "handling": "私有来源提交 72c1cec 已作为 2024 年重组项目树进入小程序历史。旁边同名 bundle 是同一原始来源的 Git 封装，不是另一个待整理项目，且不包含未提交与忽略文件。微信私有设置排除，真实 AppID 和生产地址脱敏；依据为小程序处置表对应记录。",
+      "git_version_at_later_capture": {
+        "head": "72c1cec63a628a07e71fee03913dfa547794ecf8",
+        "ref_tips": [
+          "72c1cec63a628a07e71fee03913dfa547794ecf8"
+        ],
+        "status_entry_count": 1,
+        "captured_on": "2026-12-08",
+        "scope": "Post-reconstruction metadata; not integration-time seal. HEAD excludes ignored/uncommitted files; status includes later sidecars."
+      },
+      "directory_version": {
+        "sha256": "0a2b7b9f0412af2fdbf9ef214270395afcf9c849f0edf9eb929ada1422db9596",
+        "algorithm": "sha256(sorted relative-path TAB size TAB file-sha256); metadata sidecars excluded",
+        "readable_files": 394,
+        "bytes": 2732767,
+        "unreadable_files": 0,
+        "captured_on": "2026-12-07",
+        "scope": "Later capture; cannot retrospectively prove complete physical source at integration time."
+      },
+      "relationship": "reachable-history-and-recorded-disposition",
+      "exact_history_matches": [
+        {
+          "result_commit": "9b5cd9822eb232da7e3c7e826a6a41e070255d94",
+          "source_commits": [
+            "72c1cec63a628a07e71fee03913dfa547794ecf8"
+          ],
+          "basis": "commit trailer and reachable source Git history; nonexclusive",
+          "confidence": "high-for-history-membership-only"
+        }
+      ],
+      "stage_matches": [],
+      "stage_confidence": "not-applicable",
+      "limitation": "Shared ancestors do not prove unique source ownership or entire working-tree inclusion. No match is not proof of no contribution; see recorded disposition.",
+      "original_preservation": "private frozen archive; source content not distributed here"
+    }
+  ],
+  "content_timeline": [
+    {
+      "ordinal": 1,
+      "commit": "35c49422ad5815b31758bfb34eb15f0805539fe3",
+      "subject": "feat(miniprogram): establish the original course application shell",
+      "source_evidence": "Reconstructed-From: archive compass-kids-miniprogram snapshot\n\nReconstruction-Kind: inferred-functional-sanitized\n\nConfidence: medium"
+    },
+    {
+      "ordinal": 2,
+      "commit": "aceb14ad20cd90182cf69663e0de6f4d111547b1",
+      "subject": "feat(miniprogram): add course navigation and level assessment",
+      "source_evidence": "Reconstructed-From: backup/pages course families\n\nReconstruction-Kind: inferred-functional-sanitized\n\nConfidence: medium"
+    },
+    {
+      "ordinal": 3,
+      "commit": "3f8c863d371a1b2168bd5951561b105aa88ef1cd",
+      "subject": "feat(miniprogram): add assessment sessions and reports",
+      "source_evidence": "Reconstructed-From: backup/pages exam families\n\nReconstruction-Kind: inferred-functional-sanitized\n\nConfidence: medium"
+    },
+    {
+      "ordinal": 4,
+      "commit": "c85b49e27ece278de62ff5284c1cfd4bd42d45a4",
+      "subject": "feat(miniprogram): add points store and order history",
+      "source_evidence": "Reconstructed-From: backup/pages commerce families\n\nReconstruction-Kind: inferred-functional-sanitized\n\nConfidence: medium"
+    },
+    {
+      "ordinal": 5,
+      "commit": "71b13e800878f5d820834c163417556134b9c089",
+      "subject": "feat(miniprogram): add attendance and class reservations",
+      "source_evidence": "Reconstructed-From: backup/pages reservation families\n\nReconstruction-Kind: inferred-functional-sanitized\n\nConfidence: medium"
+    },
+    {
+      "ordinal": 6,
+      "commit": "f62f6e4acf6e86c7068c1624ed2046fa9c3a108d",
+      "subject": "feat(miniprogram): add media playback and community interactions",
+      "source_evidence": "Reconstructed-From: backup/pages media families\n\nReconstruction-Kind: inferred-functional-sanitized\n\nConfidence: medium"
+    },
+    {
+      "ordinal": 7,
+      "commit": "fe829dab47d9a11476239410dd11d095eedd44a1",
+      "subject": "feat(miniprogram): add daily tasks and account notices",
+      "source_evidence": "Reconstructed-From: backup/pages task and notice families\n\nReconstruction-Kind: inferred-functional-sanitized\n\nConfidence: medium"
+    },
+    {
+      "ordinal": 8,
+      "commit": "9b5cd9822eb232da7e3c7e826a6a41e070255d94",
+      "subject": "refactor(miniprogram): reorganize learning pages and shared components",
+      "source_evidence": "Reconstructed-From: 72c1cec63a628a07e71fee03913dfa547794ecf8\n\nReconstruction-Kind: original-grouped-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 9,
+      "commit": "97ccb7d8ec617b27af751fe83c3fb95a3a6d6e94",
+      "subject": "chore: ignore private WeChat IDE settings",
+      "source_evidence": "Reconstructed-From: 1fc76a58ac4918afc23f4ded9ea344b69d67011b\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 10,
+      "commit": "6d2230afacb8d7f45ab55adbff18f99676625b5c",
+      "subject": "chore: configure Compass Kids production project",
+      "source_evidence": "Reconstructed-From: 1137556114e100c33077434a971b98978232c0f1\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 11,
+      "commit": "db6e8eb5c490b5bea99aaf99ab89ba11b161f23d",
+      "subject": "fix: label remaining lessons as class hours",
+      "source_evidence": "Reconstructed-From: 25f2db73d3fde76d3329d117f0d8fef2808e8663\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 12,
+      "commit": "cc173690bf2ce1464071b8e87050ac4765743770",
+      "subject": "fix: stabilize lesson loading and course state",
+      "source_evidence": "Reconstructed-From: a389ea4f952232d3318a9a1245a652e95e701536\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 13,
+      "commit": "f139f1940c63970f02e41fcf8657cd15b36b2bad",
+      "subject": "fix: make recording and playback mutually exclusive",
+      "source_evidence": "Reconstructed-From: 17fc0ffeed72c212b58325c48f96f0de8e06f1e2\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 14,
+      "commit": "722bae723f5f77420bf65c6009c79a668c8e66b5",
+      "subject": "fix: complete authentication and password reset flow",
+      "source_evidence": "Reconstructed-From: 23bf387ae74181251de118611c6a572a39eed175\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 15,
+      "commit": "88d31f675a23ab92f4157f374fe11ec62fd5e834",
+      "subject": "fix: correct profile and admin student actions",
+      "source_evidence": "Reconstructed-From: 8dd49a2eb1e4add653903f985e0b04a7b390f7d2\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 16,
+      "commit": "18200334b91d73eab416b18eaabbfaaea942f8f6",
+      "subject": "docs: add project workflow and change log",
+      "source_evidence": "Reconstructed-From: b2ecb44f8750f0dfb0b675fa7afe6a827a6c0fc8\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 17,
+      "commit": "b222b8afa5778a434cd47b978504192cfc85a23a",
+      "subject": "docs: define versioning and release records",
+      "source_evidence": "Reconstructed-From: ad274b9ec3c410c27f069e817ec2b237fa759f11\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 18,
+      "commit": "983cc86aec8b90353fdc870d97386e0dca2fef26",
+      "subject": "feat: consolidate sandbox UI reconstruction",
+      "source_evidence": "Reconstructed-From: 4e52cbbb435c05adb53121b395337c94193c8df3\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 19,
+      "commit": "9070bfdd95799529ec1b8364d344ee310425975e",
+      "subject": "fix: normalize auth token lifecycle",
+      "source_evidence": "Reconstructed-From: ec8b453c49515129b68661a6877bf41817398876\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 20,
+      "commit": "b18b358c8dbd3ca8f6d54abf090bc1f80842d41a",
+      "subject": "fix: persist registration auth token",
+      "source_evidence": "Reconstructed-From: 9c4a190abdd50dcecc35c7cf6e8e1e4522def15b\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 21,
+      "commit": "fce0c985b3e9c09625fc043a5932b69a1d57bd33",
+      "subject": "refactor: remove legacy session storage",
+      "source_evidence": "Reconstructed-From: 791c7e5f720c4fbacd49ed8be1c64a86a9a9964e\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 22,
+      "commit": "f9cf4ef27ab3da8ebfd329bf462e05ec66ccd4f2",
+      "subject": "fix: restore learning report data flow",
+      "source_evidence": "Reconstructed-From: cb474d1193767e5988bc6cabc6646878cce989ae\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 23,
+      "commit": "acf30d15495a39873bc23faffc88990f8a2cb8a1",
+      "subject": "docs: document API testing and commit workflow",
+      "source_evidence": "Reconstructed-From: 2b564a1a035abe265abb9069c333a70f378f79c4\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 24,
+      "commit": "b6bd45416d7981e95b08dd31aaa462a40ccd17ab",
+      "subject": "refactor: centralize lesson progress state",
+      "source_evidence": "Reconstructed-From: 60388bde4acc841114abb4f0c1f00fb8fd45fca3\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 25,
+      "commit": "502aa8c2624c2878126dd3ffba6b197400e06bbf",
+      "subject": "feat: separate checkpoint and course completion",
+      "source_evidence": "Reconstructed-From: bdd3ce49e4b1822d74f9dca4e838f9dc878a11f5\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 26,
+      "commit": "4d837a629b06b155bd3b0425b6acd4aa167042f0",
+      "subject": "style: align lesson completion screens",
+      "source_evidence": "Reconstructed-From: c45b55a9467748aa27f13480f6fc9f0a67c3c1e2\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 27,
+      "commit": "9582bdb5269d34f1e70772b97b4d767aab99d03b",
+      "subject": "feat: add admin local reset reconciliation",
+      "source_evidence": "Reconstructed-From: 8fa6ab9b14457845dfe59aada40140a03a801963\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 28,
+      "commit": "fd53afaa7c3502e23b6b3d7d5042fe74c6edccaf",
+      "subject": "fix: reuse reset entry for admin maintenance",
+      "source_evidence": "Reconstructed-From: 50756c01a763e74271912caaf6a4aa6d988356eb\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 29,
+      "commit": "6a9966a1778b5d6d4c06c55ddad03de9ca49c427",
+      "subject": "fix: defer lesson calendar jump until mount",
+      "source_evidence": "Reconstructed-From: 493c55f0ddf53c4ed1400630bd8cbeb2f5a1d49e\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 30,
+      "commit": "c5396ca786816f0f67c0e5003e3cf64806e215ab",
+      "subject": "fix: sanitize checkpoint route parameters",
+      "source_evidence": "Reconstructed-From: fcf5b7d184b185485e4194c311baae9faf8b82f1\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 31,
+      "commit": "1f1a8caca137c97a1757b3674a09a56294234a74",
+      "subject": "fix: shorten admin modal labels",
+      "source_evidence": "Reconstructed-From: 127d61adbdd762b23e4798dd034a7b97d17d23a8\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 32,
+      "commit": "d17ed9e4c4922b61619790e459a091dc18757f9a",
+      "subject": "docs: define devtools evidence fallback",
+      "source_evidence": "Reconstructed-From: 84e1d554be4ac84e5d33f75ac9cd68209eb90050\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 33,
+      "commit": "f93c9863222a1ccd703801099a6b32b2929a6c99",
+      "subject": "style: unify recording controls",
+      "source_evidence": "Reconstructed-From: 775c9cf598508fe783a41b9e708d2546d4517f01\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 34,
+      "commit": "8dc751e6095fe37b1008693339baa2babb1e3caf",
+      "subject": "fix: preserve next-part index on completion",
+      "source_evidence": "Reconstructed-From: bfa40b7e008551b484a2db5189aebd1bc3881129\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 35,
+      "commit": "7af2c1b7049ffb46aa97f4dc3d8c76581d3cb907",
+      "subject": "fix: separate half and full course completion",
+      "source_evidence": "Reconstructed-From: 1ffcfd5607a3e83bfc057d68c5a916c60a510281\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 36,
+      "commit": "b9c5381ea8d7df13a0e0d96da97523671fb356da",
+      "subject": "fix: reconcile listening completion state",
+      "source_evidence": "Reconstructed-From: b973eea2219ffc7256a51c246c2405f55ee98d55\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 37,
+      "commit": "d0bf0a4304566ec85a3ea3676ac572a62182dccd",
+      "subject": "fix: fully disable unfinished reset",
+      "source_evidence": "Reconstructed-From: 773fb1710b2569bf3eee48b2b19d37e124257869\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 38,
+      "commit": "da56acb3b69d66c46e5af2e8b8f72706498f3f30",
+      "subject": "fix: switch halves after checkpoint completion",
+      "source_evidence": "Reconstructed-From: 3a2bc7a8bba8e1d1ce96edcb0c8cddd9930e349c\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 39,
+      "commit": "b4a0cf385d0842dae48b8fe1f58b8af6ead13d51",
+      "subject": "fix: persist half-course completion count",
+      "source_evidence": "Reconstructed-From: e94fbd4c520d607bd14b8bf8d5b3c9f3b50a6033\n\nReconstruction-Kind: original-preserved-sanitized\n\nConfidence: high"
+    },
+    {
+      "ordinal": 40,
+      "commit": "1419897a6a909d8be65e89ddab01e0b614839098",
+      "subject": "build(miniprogram): make public checkouts self-contained",
+      "source_evidence": "Reconstructed-From: self-containment audit of reconstructed miniprogram history\n\nReconstruction-Kind: inferred-functional-engineering-fix\n\nConfidence: high"
+    },
+    {
+      "ordinal": 41,
+      "commit": "1562643bfa38e5df00144756c1354be47c5eae7a",
+      "subject": "fix(miniprogram): stop calls to retired legacy endpoints",
+      "source_evidence": "Reconstruction-Type: inferred-functional\nSources: production access-log audit and reconstructed client history\nConfidence: high"
+    },
+    {
+      "ordinal": 42,
+      "commit": "85299a55b822ddce18d7942020fe57e0abf649bf",
+      "subject": "docs(ops): define platform recovery procedure",
+      "source_evidence": "Later engineering/operations addition; not attributed to an archived source without evidence."
+    },
+    {
+      "ordinal": 43,
+      "commit": "033c86965aea9ec07afea3cea6d027c039029f9a",
+      "subject": "feat(ops): export and verify platform state",
+      "source_evidence": "Later engineering/operations addition; not attributed to an archived source without evidence."
+    },
+    {
+      "ordinal": 44,
+      "commit": "f1cd168d6b94ee28927efd76403c1818fed37107",
+      "subject": "fix(ops): verify backup checksum index",
+      "source_evidence": "Later engineering/operations addition; not attributed to an archived source without evidence."
+    },
+    {
+      "ordinal": 45,
+      "commit": "d390421a0d01296d0da282c4d34553a316f7ccff",
+      "subject": "feat(ops): restore platform snapshots in isolation",
+      "source_evidence": "Later engineering/operations addition; not attributed to an archived source without evidence."
+    }
+  ],
+  "revision_rule": "This revision is one semantic documentation commit directly after content_baseline. The listed interim documentation objects were superseded during consolidation and are not ancestors of the current result. Later descendants may include fixes; history rewrites need an explicit old-to-new map.",
+  "superseded_interim_documentation_commits": [
+    "7097d533e55df0b27a3bd718a1212779947768cb",
+    "c2dfbf474130fbff93612ced8d12980329a0808d",
+    "a1859dd51ecc0f450b9c2e8074b145f6ea17d0d4"
+  ]
+}

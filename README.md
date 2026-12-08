@@ -1,5 +1,7 @@
 # Compass Kids 小程序
 
+历史来源、功能演进、整合基线与来源对应见 [HISTORY.md](HISTORY.md)；机器可读关系见 [history/lineage.json](history/lineage.json)。
+
 Compass Kids 是儿童课程学习小程序，包含课程列表、关卡学习、绘本播放与录音、课程管理和个人信息维护。
 
 本仓库是自包含的微信小程序源码，不依赖历史重建工作区、归档目录或其他 Compass Kids 仓库中的文件。
