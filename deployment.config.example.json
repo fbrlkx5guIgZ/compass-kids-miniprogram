@@ -1,0 +1,23 @@
+{
+  "develop": {
+    "appId": "touristappid",
+    "apiBase": "https://api.example.com",
+    "imageBase": "https://images.example.com",
+    "mediaBase": "https://media.example.com",
+    "uploadBase": "https://uploads.example.com"
+  },
+  "trial": {
+    "appId": "your-wechat-app-id",
+    "apiBase": "https://api.example.com",
+    "imageBase": "https://images.example.com",
+    "mediaBase": "https://media.example.com",
+    "uploadBase": "https://uploads.example.com"
+  },
+  "release": {
+    "appId": "your-wechat-app-id",
+    "apiBase": "https://api.example.com",
+    "imageBase": "https://images.example.com",
+    "mediaBase": "https://media.example.com",
+    "uploadBase": "https://uploads.example.com"
+  }
+}

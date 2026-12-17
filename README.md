@@ -26,11 +26,10 @@ Compass Kids 是儿童课程学习小程序，包含课程列表、关卡学习�
 
 ## 本地开发
 
-1. 使用微信开发者工具导入项目根目录。
-2. `project.config.json` 默认使用公开的 `touristappid`；在本机私有配置中选择自己的 AppID，不要提交 `project.private.config.json`。
-3. 在 `config.js` 中设置脱敏测试 API 地址。仓库中的 `example.com` 地址只是公开占位符。
-4. 后端 API、对象存储和微信平台是明确的外部运行依赖，不需要其他本地仓库源码。
-5. 修改后先运行 `npm run check`，再在开发者工具编译并发送开发预览。
+1. 将 `deployment.config.example.json` 复制为被 Git 忽略的 `deployment.config.json`，分别填写开发版、体验版和正式版的 AppID及公开域名；不得填写密钥或 token。
+2. 运行 `npm run build:develop`，使用微信开发者工具导入 `.release/develop`。不要直接上传源码根目录，源码中的 `example.com` 是开源占位符。
+3. 后端 API、对象存储和微信平台是明确的外部运行依赖，不需要其他本地仓库源码。
+4. 修改后先运行 `npm run check`，再重新构建开发包并发送开发预览。
 
 常用检查：
 
@@ -64,6 +63,8 @@ wechatide auto_preview --project <project>
 4. 按单一功能提交 Git，提交信息使用 `fix:`、`feat:`、`refactor:`、`docs:` 或 `chore:`。
 5. 用户确认发布后，递增版本号，将 `Unreleased` 移到带日期的版本章节。
 6. 在 CHANGELOG 的发布记录表中填写提交号、预览/体验版/生产状态和阻塞项。
+
+上传体验版前运行 `npm run build:trial` 并导入 `.release/trial`；正式上传前运行 `npm run build:release` 并导入 `.release/release`。构建会拒绝缺失配置、`example.com`、`touristappid`、`localhost` 和非 HTTPS 域名。真实部署配置及生成目录均不得提交 Git。
 
 README 只在项目结构、开发命令、接口约定、配置方式或发布流程变化时更新；普通 bug 修复只更新 CHANGELOG。
 

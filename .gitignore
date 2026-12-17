@@ -1,2 +1,6 @@
 # WeChat DevTools user-specific settings
 project.private.config.json
+
+# Local deployment inputs and generated WeChat upload trees
+deployment.config.json
+.release/

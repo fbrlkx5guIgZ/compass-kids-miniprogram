@@ -285,7 +285,7 @@ Page({
         }), t.init({
             region: "ECN",
             uptokenURL: "retired://media-upload",
-            domain: "https://resources.example.com",
+            domain: "https://media.example.com",
             shouldUseQiniuFileName: !0
         });
     },

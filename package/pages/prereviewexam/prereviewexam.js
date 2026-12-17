@@ -13,7 +13,7 @@ Page({
         audioSrc: "/static/receiver-4.png",
         isListening: !1,
         isTip: !1,
-        url_pre: "https://resources.example.com/",
+        url_pre: "https://uploads.example.com/",
         score: 0,
         rightAnswer_show: "",
         btnrecordsrc: "/static/recordbook-read.png",
@@ -435,7 +435,7 @@ Page({
             }), s.init({
                 region: "ECN",
                 uptokenURL: "retired://media-upload",
-                domain: "https://resources.example.com",
+                domain: "https://images.example.com",
                 shouldUseQiniuFileName: !0
             }), this.animation = wx.createAnimation({
                 delay: 0,

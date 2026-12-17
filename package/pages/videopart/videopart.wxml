@@ -1,4 +1,4 @@
-<video autoplay="{{true}}" bindtimeupdate="progresschange" controls="{{false}}" id="partvideo" showFullscreenBtn="{{false}}" showPlayBtn="{{false}}" showProgress="{{false}}" src="https://resources.example.com/L5-27-yuxishipin.mp4"></video>
+<video autoplay="{{true}}" bindtimeupdate="progresschange" controls="{{false}}" id="partvideo" showFullscreenBtn="{{false}}" showPlayBtn="{{false}}" showProgress="{{false}}" src="https://media.example.com/L5-27-yuxishipin.mp4"></video>
 <view class="video-progress-box">
     <view class="video-btn-play">
         <image catchtap="videoPlay" mode="widthFix" src="/static/videopart-play.png" wx:if="{{!isplayvideopart}}"></image>

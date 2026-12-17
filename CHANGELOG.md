@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+### Deployment
+
+- Added environment-specific generated upload trees so development, trial, and release builds receive their AppID and public API/media origins from an ignored local deployment file instead of committing production values or uploading source placeholders.
+
 ### Runtime safety
 
 - Retired 47 legacy API paths that had no successful production responses. Calls are now stopped locally with an explicit “该功能暂未开放” notice instead of generating repeated 404/401 requests; no replacement backend behavior is fabricated.

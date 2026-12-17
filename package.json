@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "check": "node tools/check-project.js"
+    "check": "node tools/check-project.js",
+    "build:develop": "node tools/build-release.js develop",
+    "build:trial": "node tools/build-release.js trial",
+    "build:release": "node tools/build-release.js release"
   }
 }

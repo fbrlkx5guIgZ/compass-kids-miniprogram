@@ -6,7 +6,7 @@ Page({
         audioSrc: "/static/receiver-4.png",
         toIndexImage: "https://api.example.com/huiben/material/fanhuishouye.png?v=1",
         toShareImage: "/images/sumcard1.png",
-        url_pre: "http://resources.example.com/",
+        url_pre: "https://uploads.example.com/",
         isListening: !1,
         isTip: !1,
         isWrong: !1,

@@ -3,7 +3,7 @@ const path = require('path')
 const { spawnSync } = require('child_process')
 
 const root = path.resolve(__dirname, '..')
-const ignored = new Set(['.git', 'node_modules'])
+const ignored = new Set(['.git', '.release', 'node_modules'])
 
 function filesUnder(directory) {
     return fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => {

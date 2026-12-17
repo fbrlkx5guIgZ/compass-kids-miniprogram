@@ -132,8 +132,8 @@ Page(a({
     },
     gkzx: function () {
         wx.previewImage({
-            current: "https://resources.example.com/jiubanzixun.png",
-            urls: ["https://resources.example.com/jiubanzixun.png"]
+            current: "https://images.example.com/jiubanzixun.png",
+            urls: ["https://images.example.com/jiubanzixun.png"]
         });
     },
     inteClose: function () {

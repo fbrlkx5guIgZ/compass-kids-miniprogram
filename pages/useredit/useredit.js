@@ -92,7 +92,7 @@ Page({
         }), s.init({
             region: "ECN",
             uptokenURL: "retired://media-upload",
-            domain: "https://resources.example.com",
+            domain: "https://images.example.com",
             shouldUseQiniuFileName: !0
         });
     },

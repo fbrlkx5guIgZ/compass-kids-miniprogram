@@ -30,7 +30,7 @@ Page({
                 "lessonno": "16",
                 "classtype": "2",
                 "classlevel": "4",
-                "videourl": "https://resources.example.com/K2B-16-yuxishipin-3-A.mp4",
+                "videourl": "https://media.example.com/K2B-16-yuxishipin-3-A.mp4",
                 "lessonid": "460132",
                 "isfull": "0",
                 "version": "2",

@@ -19,37 +19,37 @@
         <view class="task_box" wx:if="{{false}}">
             <view catchtap="gotoComVideoPlay" class="box_item" data-type="1" wx:if="{{dailydata.wData}}">
                 <view class="box_content_completed" style="color: #34699D;">今日已看{{dailydata.wData.times}}分钟</view>
-                <image mode="widthFix" src="http://resources.example.com/minPro_look.png" style="width: 100%;"></image>
+                <image mode="widthFix" src="https://images.example.com/minPro_look.png" style="width: 100%;"></image>
                 <view class="box_content_abolute">
                     <view style="width: 100rpx;height: 100rpx;" wx:if="{{dailydata.wData.inteflg==1}}">
-                        <image alt="" mode="widthFix" src="http://resources.example.com/minPro_ylq.png" style="width:100%;"></image>
+                        <image alt="" mode="widthFix" src="https://images.example.com/minPro_ylq.png" style="width:100%;"></image>
                     </view>
                     <view catchtap="getInte" data-status="{{dailydata.wstatusCode}}" data-type="1" style="width: 100rpx;height: 100rpx;" wx:else>
-                        <image alt="" mode="widthFix" src="http://resources.example.com/minPro_wlq.png" style="width:100%;"></image>
+                        <image alt="" mode="widthFix" src="https://images.example.com/minPro_wlq.png" style="width:100%;"></image>
                     </view>
                 </view>
             </view>
             <view catchtap="gotoComVideoPlay" class="box_item" data-type="2">
                 <view class="box_content_completed" style="color: #34699D;">今日已读{{dailydata.rData.times}}分钟</view>
-                <image mode="widthFix" src="http://resources.example.com/minPro_read.png" style="width: 100%;"></image>
+                <image mode="widthFix" src="https://images.example.com/minPro_read.png" style="width: 100%;"></image>
                 <view class="box_content_abolute">
                     <view style="width: 100rpx;height: 100rpx;" wx:if="{{dailydata.rData.inteflg==1}}">
-                        <image alt="" mode="widthFix" src="http://resources.example.com/minPro_ylq.png" style="width:100%;"></image>
+                        <image alt="" mode="widthFix" src="https://images.example.com/minPro_ylq.png" style="width:100%;"></image>
                     </view>
                     <view catchtap="getInte" data-status="{{dailydata.rstatusCode}}" data-type="2" style="width: 100rpx;height: 100rpx;" wx:else>
-                        <image alt="" mode="widthFix" src="http://resources.example.com/minPro_wlq.png" style="width:100%;"></image>
+                        <image alt="" mode="widthFix" src="https://images.example.com/minPro_wlq.png" style="width:100%;"></image>
                     </view>
                 </view>
             </view>
             <view catchtap="gotoFMPlay" class="box_item">
                 <view class="box_content_completed" style="color: #34699D;">今日已听{{dailydata.lData.times}}分钟</view>
-                <image mode="widthFix" src="http://resources.example.com/minPro_listen.png" style="width: 100%;"></image>
+                <image mode="widthFix" src="https://images.example.com/minPro_listen.png" style="width: 100%;"></image>
                 <view class="box_content_abolute">
                     <view style="width: 100rpx;height: 100rpx;" wx:if="{{dailydata.lData.inteflg==1}}">
-                        <image alt="" mode="widthFix" src="http://resources.example.com/minPro_ylq.png" style="width:100%;"></image>
+                        <image alt="" mode="widthFix" src="https://images.example.com/minPro_ylq.png" style="width:100%;"></image>
                     </view>
                     <view catchtap="getInte" data-status="{{dailydata.lstatusCode}}" data-type="3" style="width: 100rpx;height: 100rpx;" wx:else>
-                        <image alt="" mode="widthFix" src="http://resources.example.com/minPro_wlq.png" style="width:100%;"></image>
+                        <image alt="" mode="widthFix" src="https://images.example.com/minPro_wlq.png" style="width:100%;"></image>
                     </view>
                 </view>
             </view>

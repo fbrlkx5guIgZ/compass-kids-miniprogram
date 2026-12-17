@@ -43,7 +43,7 @@ Page({
         isdownload: !1,
         current: 0,
         cannext: !1,
-        talkbookTipAudio: "https://resources.example.com/descriptionf.mp3"
+        talkbookTipAudio: "https://media.example.com/descriptionf.mp3"
     },
     onRecordOver(event) {
         this.setData({
@@ -217,7 +217,7 @@ Page({
         }), t.init({
             region: "ECN",
             uptokenURL: "retired://media-upload",
-            domain: "https://resources.example.com",
+            domain: "https://media.example.com",
             shouldUseQiniuFileName: !0
         });
     },
