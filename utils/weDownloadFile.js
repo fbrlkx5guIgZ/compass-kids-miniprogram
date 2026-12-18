@@ -18,7 +18,7 @@ module.exports = {
                     url: e[s],
                     filePath: A,
                     success: function(o) {
-                        200 === o.statusCode && (console.log(o.filePath), t());
+                        200 === o.statusCode ? (console.log(o.filePath), t()) : a();
                     },
                     fail: function(e) {
                         var n = "".concat(wx.env.USER_DATA_PATH, "/book");

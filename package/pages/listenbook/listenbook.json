@@ -2,5 +2,7 @@
     "backgroundTextStyle": "dark",
     
     "enablePullDownRefresh": false,
-    "usingComponents": {}
+    "usingComponents": {
+        "downloadmask": "/components/downloadmask/index"
+    }
 }

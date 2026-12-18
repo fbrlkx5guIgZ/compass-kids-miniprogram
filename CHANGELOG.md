@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+### Vocabulary listening
+
+- Restored the missing download-progress component on vocabulary listening and made non-200 media downloads settle through the existing fallback, preventing an empty page or permanently stalled progress while a picture book is prepared.
+
 ### Deployment
 
 - Added environment-specific generated upload trees so development, trial, and release builds receive their AppID and public API/media origins from an ignored local deployment file instead of committing production values or uploading source placeholders.
