@@ -7,6 +7,13 @@
 ### Vocabulary listening
 
 - Restored the missing download-progress component on vocabulary listening and made non-200 media downloads settle through the existing fallback, preventing an empty page or permanently stalled progress while a picture book is prepared.
+- Redesigned the shared resource-loading state with a stable centered card, restrained presentation, clear progress hierarchy, and first-load guidance for picture-book, recording, and assessment flows.
+- Reframed audio-and-text course loading as a warm storybook scene led by the existing lion character, with short child-friendly copy and the real preparation progress preserved.
+
+### Knowledge V Classroom
+
+- Rebuilt Knowledge V Classroom playback around explicit loading, playing, stalled, diagnosing, and error states: native playback starts immediately, a one-byte range request diagnoses the media delivery path only after 10 seconds of prolonged buffering, stale requests and timers are cancelled, errors are classified with full retry, and playback fades in without fake progress.
+- Applied the same lion-led storybook loading scene to video preparation and retry states while preserving buffered progress and playback diagnostics.
 
 ### Deployment
 

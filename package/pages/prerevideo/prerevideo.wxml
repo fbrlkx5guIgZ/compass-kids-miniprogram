@@ -1,7 +1,37 @@
 <view class="container">
-    <video showCastingButton bindcontrolstoggle="toggleshowplaybackRate" bindended="videoend" bindfullscreenchange="fullscrennchange" controls="{{true}}" customCache="{{false}}" enablePlayGesture="true" enableProgressGesture="{{iscanprogress}}" id="prerevideo" objectFit="contain" playBtnPosition="center" showProgress="{{iscanprogress}}" src="{{videourl}}">
+    <video autoplay="{{true}}" showCastingButton bindcontrolstoggle="toggleshowplaybackRate" bindended="videoend" binderror="videoError" bindfullscreenchange="fullscrennchange" bindplay="videoPlaying" bindprogress="videoProgress" bindwaiting="videoWaiting" controls="{{true}}" customCache="{{false}}" enablePlayGesture="true" enableProgressGesture="{{iscanprogress}}" id="prerevideo" objectFit="contain" playBtnPosition="center" showProgress="{{iscanprogress}}" src="{{videoSource}}">
         <cover-view class="ratebox" wx:if="{{showplaybackRate}}">
             <cover-view catchtap="toggleplaybackRate" class="playbackRate {{playbackRateIndex==index?'rateactive':''}}" data-index="{{index-1}}" wx:for="{{playbackRatelist}}">{{item.name}}</cover-view>
         </cover-view>
     </video>
+        <cover-view class="video-loading {{videoLoadingLeaving ? 'video-loading-leaving' : ''}}" wx:if="{{videoLoading}}">
+            <cover-view class="grass-floor">
+                <cover-view class="grass-hill grass-hill-left"></cover-view>
+                <cover-view class="grass-hill grass-hill-right"></cover-view>
+            </cover-view>
+            <cover-view class="video-cloud video-cloud-left"><cover-view class="cloud-bubble cloud-bubble-small"></cover-view><cover-view class="cloud-bubble cloud-bubble-large"></cover-view></cover-view>
+            <cover-view class="video-cloud video-cloud-right"><cover-view class="cloud-bubble cloud-bubble-small"></cover-view><cover-view class="cloud-bubble cloud-bubble-large"></cover-view></cover-view>
+            <cover-view class="story-card">
+                <cover-view class="lion-stage">
+                    <cover-image class="lion" src="/static/lessonindex-footer.png"></cover-image>
+                </cover-view>
+                <cover-view wx:if="{{videoState !== 'error'}}">
+                    <cover-view class="loading-title">小狮子正在准备视频</cover-view>
+                    <cover-view class="loading-subtitle">精彩故事马上开始</cover-view>
+                    <cover-view class="progress-row">
+                        <cover-view class="loading-track">
+                        <cover-view class="loading-progress" style="width: {{videoBuffered}}%;" wx:if="{{videoBufferedKnown}}"></cover-view>
+                        <cover-view class="loading-progress-indeterminate" wx:else></cover-view>
+                        </cover-view>
+                        <cover-view class="progress-badge" wx:if="{{videoBufferedKnown}}">{{videoBuffered}}%</cover-view>
+                    </cover-view>
+                    <cover-view class="loading-hint">准备好后会自动开始</cover-view>
+                </cover-view>
+                <cover-view class="loading-error" wx:else>
+                    <cover-view class="loading-error-title">小狮子没有找到视频</cover-view>
+                    <cover-view class="loading-error-hint">休息一下，再试一次吧</cover-view>
+                    <cover-view catchtap="retryVideo" class="loading-retry">再试一次</cover-view>
+                </cover-view>
+            </cover-view>
+        </cover-view>
 </view>

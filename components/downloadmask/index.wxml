@@ -1,10 +1,19 @@
-<!--components/downloadmask/index.wxml-->
-<view class="downloadmask" downloadProgress>
-    <view class="progressBox">
-        <image src="/static/lessonindex-footer.png" style="left: {{downloadProgress}}\%;"></image>
-        <view class="loadprogress"><progress  percent="{{downloadProgress}}" color="#ffda6b" stroke-width="20rpx" border-radius="5"/></view>
-    </view>
-    <view class="downloadText">
-        <text class="loadText">加载进度{{downloadProgress}}%……完成将自动开始……</text>
+<view class="loading-screen">
+    <view class="cloud cloud-left"><view class="cloud-bubble cloud-bubble-small"></view><view class="cloud-bubble cloud-bubble-large"></view></view>
+    <view class="cloud cloud-right"><view class="cloud-bubble cloud-bubble-small"></view><view class="cloud-bubble cloud-bubble-large"></view></view>
+    <view class="story-card">
+        <view class="lion-stage">
+            <view class="sun-glow"></view>
+            <image class="lion" mode="aspectFit" src="/static/lessonindex-footer.png"></image>
+        </view>
+        <text class="loading-title">小狮子正在准备课程</text>
+        <text class="loading-subtitle">声音和画面马上就好</text>
+        <view class="progress-row">
+            <view class="progress-track">
+                <view class="progress-fill" style="width: {{downloadProgress}}%;"></view>
+            </view>
+            <text class="progress-badge">{{downloadProgress}}%</text>
+        </view>
+        <text class="loading-hint">准备好后会自动开始</text>
     </view>
 </view>

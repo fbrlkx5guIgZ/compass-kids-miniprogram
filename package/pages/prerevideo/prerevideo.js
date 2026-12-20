@@ -18,6 +18,14 @@ Page({
             value: 1.25
         }],
         playbackRateIndex: 1,
+        videoSource: "",
+        videoState: "loading",
+        videoLoading: !0,
+        videoLoadingLeaving: !1,
+        videoBuffered: 0,
+        videoBufferedKnown: !1,
+        videoStatusTitle: "正在加载视频",
+        videoStatusHint: "首次播放可能需要一点时间",
         base: app.globalData.base
     },
     onLoad: function (e) {
@@ -61,27 +69,138 @@ Page({
             isfull: d,
             lessonid: l,
             iscanprogress: r,
+            videoSource: t,
             version: c
         });
     },
-    onReady: function () {},
-    onShow: function () {
-        var e = this.data.lessontype,
-            t = this.data.isfull;
-        this.videoContext = wx.createVideoContext("prerevideo"), this.videoContext.play(),
-            1 == t && (1 == e ? (this.videoContext.requestFullScreen({
-                direction: 0
-            }), this.videoContext.hideStatusBar()) : (this.videoContext.requestFullScreen({
-                direction: 90
-            }), this.videoContext.hideStatusBar())), this.addPrereviewLock();
+    onReady: function () {
+        this.videoContext = wx.createVideoContext("prerevideo"), this.startVideoHealthTimer(), this.openVideoFullscreen();
     },
-    onHide: function () {},
-    onUnload: function () {},
+    onShow: function () {
+        this.videoContext && (this.data.videoSource ? "error" != this.data.videoState && this.videoContext.play() : this.prepareVideo());
+        this.addPrereviewLock();
+    },
+    onHide: function () {
+        this.cancelVideoAsync();
+    },
+    onUnload: function () {
+        this.cancelVideoAsync();
+    },
     onPullDownRefresh: function () {},
     onReachBottom: function () {},
     onShareAppMessage: function () {},
     videoend: function (t) {
         e.info("预复习视频结束,执行跳转请求"), this.addPrereviewLock(1);
+    },
+    videoWaiting: function () {
+        if (!this.data.videoSource || "error" == this.data.videoState) return;
+        clearTimeout(this.videoLoadingTimer), clearTimeout(this.videoHealthTimer);
+        this.setData({
+            videoState: "stalled",
+            videoLoading: !0,
+            videoLoadingLeaving: !1,
+            videoStatusTitle: "视频正在缓冲",
+            videoStatusHint: "网络较慢时请稍候"
+        });
+        this.startVideoHealthTimer();
+    },
+    videoProgress: function (e) {
+        var t = Math.max(0, Math.min(100, Math.round(e.detail.buffered || 0)));
+        this.setData({
+            videoBuffered: t,
+            videoBufferedKnown: t > 0
+        });
+    },
+    videoPlaying: function () {
+        var e = this;
+        clearTimeout(this.videoLoadingTimer), clearTimeout(this.videoHealthTimer), this.setData({
+            videoState: "playing",
+            videoLoadingLeaving: !0
+        }), this.videoLoadingTimer = setTimeout(function () {
+            e.setData({
+                videoLoading: !1,
+                videoLoadingLeaving: !1
+            });
+        }, 220);
+    },
+    videoError: function () {
+        if (!this.data.videoSource) return;
+        this.showVideoLoadError("视频暂时无法播放", "资源格式不受支持或播放服务异常");
+    },
+    startVideoHealthTimer: function () {
+        var e = this;
+        clearTimeout(this.videoHealthTimer), this.videoHealthTimer = setTimeout(function () {
+            e.probeVideo();
+        }, 1e4);
+    },
+    prepareVideo: function () {
+        var e = this;
+        this.cancelVideoAsync(), this.setData({
+            videoSource: "",
+            videoState: "loading",
+            videoLoading: !0,
+            videoLoadingLeaving: !1,
+            videoBuffered: 0,
+            videoBufferedKnown: !1,
+            videoStatusTitle: "正在重新加载视频",
+            videoStatusHint: "请稍候"
+        }, function () {
+            e.setData({
+                videoSource: e.data.videourl
+            }), e.startVideoHealthTimer();
+        });
+    },
+    probeVideo: function () {
+        var t = this,
+            s = (this.videoProbeGeneration || 0) + 1;
+        this.videoProbeGeneration = s, this.videoProbeTask && this.videoProbeTask.abort(), this.setData({
+            videoStatusHint: "正在检查视频服务"
+        }), this.videoProbeTask = wx.request({
+            url: this.data.videourl,
+            method: "GET",
+            header: {
+                Range: "bytes=0-0"
+            },
+            responseType: "arraybuffer",
+            timeout: 5e3,
+            success: function (a) {
+                if (s != t.videoProbeGeneration) return;
+                206 == a.statusCode ? t.setData({
+                    videoStatusHint: "视频服务已连接，仍在缓冲"
+                }) : 403 == a.statusCode ? t.showVideoLoadError("视频资源无权访问", "请联系管理员检查媒体权限") : 404 == a.statusCode ? t.showVideoLoadError("视频资源不存在", "请联系管理员检查课程资源") : t.showVideoLoadError("视频服务响应异常", "请稍后重试");
+            },
+            fail: function (a) {
+                if (s != t.videoProbeGeneration) return;
+                /url not in domain list/i.test(a.errMsg || "") ? t.setData({
+                    videoStatusHint: "播放器仍在尝试连接"
+                }) : t.showVideoLoadError("视频服务连接失败", "请检查网络后重试");
+            },
+            complete: function () {
+                s == t.videoProbeGeneration && (t.videoProbeTask = null);
+            }
+        });
+    },
+    showVideoLoadError: function (e, t) {
+        clearTimeout(this.videoLoadingTimer), clearTimeout(this.videoHealthTimer), this.videoProbeTask && this.videoProbeTask.abort(), this.setData({
+            videoState: "error",
+            videoLoading: !0,
+            videoLoadingLeaving: !1,
+            videoStatusTitle: e,
+            videoStatusHint: t
+        });
+    },
+    retryVideo: function () {
+        this.prepareVideo();
+    },
+    cancelVideoAsync: function () {
+        clearTimeout(this.videoLoadingTimer), clearTimeout(this.videoHealthTimer), this.videoProbeGeneration = (this.videoProbeGeneration || 0) + 1, this.videoProbeTask && this.videoProbeTask.abort(), this.videoProbeTask = null;
+    },
+    openVideoFullscreen: function () {
+        var e = this.data.lessontype,
+            t = this.data.isfull;
+        1 == t && (this.videoContext.requestFullScreen({
+            direction: 1 == e ? 0 : 90
+        }), this.videoContext.hideStatusBar());
     },
     fullscrennchange: function (e) {},
     toggleshowplaybackRate: function (e) {

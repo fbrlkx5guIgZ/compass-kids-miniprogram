@@ -1,61 +1,168 @@
-/* components/downloadmask/index.wxss */
-.downloadmask {
-    position: fixed;
-    width: 100%;
-}
-
-.downloadmask {
+.loading-screen {
+    align-items: center;
+    background: linear-gradient(180deg, #dff5ff 0%, #f5fbec 68%, #e7f4d5 100%);
+    box-sizing: border-box;
+    display: flex;
     height: 100vh;
+    justify-content: center;
+    left: 0;
+    overflow: hidden;
+    padding: 48rpx;
+    position: fixed;
     top: 0;
+    width: 100%;
     z-index: 100;
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    align-items: center;
-    background-color: snow;
 }
 
-.progressBox {
-    align-items: center;
-    display: flex;
-    justify-content: center;
-    position: relative;
-    width: 800rpx;
-    flex-direction: column;
-    position: relative;
-}
-
-@keyframes walk {
-    0% {
-        bottom: -10%;
-    }
-    100% {
-        bottom: 10%;
-    }
-}
-
-.progressBox>image {
-    width: 150rpx;
-    height: 150rpx;
+.cloud {
+    background: rgba(255, 255, 255, .72);
+    border-radius: 60rpx;
+    height: 70rpx;
     position: absolute;
-    animation-name: walk;
-    animation-duration: .1s;
-    animation-iteration-count: infinite;
-    transform: rotateY(180deg);
+    width: 190rpx;
 }
 
-.downloadText {
-    /* position: absolute; */
-    align-items: center;
+.cloud-bubble {
+    background: inherit;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.cloud-bubble-small {
+    height: 86rpx;
+    left: 28rpx;
+    top: -34rpx;
+    width: 86rpx;
+}
+
+.cloud-bubble-large {
+    height: 110rpx;
+    right: 20rpx;
+    top: -52rpx;
+    width: 110rpx;
+}
+
+.cloud-left {
+    left: -54rpx;
+    top: 160rpx;
+}
+
+.cloud-right {
+    right: -74rpx;
+    top: 300rpx;
+    transform: scale(.72);
+}
+
+.story-card {
+    align-items: stretch;
+    background: rgba(255, 255, 255, .94);
+    border: 4rpx solid rgba(255, 255, 255, .8);
+    border-radius: 44rpx;
+    box-shadow: 0 20rpx 50rpx rgba(55, 112, 132, .16);
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    font-size: smaller;
-    /* font-weight: bold; */
-    height: 40px;
-    justify-content: space-around;
+    padding: 38rpx 42rpx 38rpx;
+    position: relative;
+    width: 100%;
+    z-index: 1;
 }
 
-.loadprogress {
-    width: 650rpx;
-    /* transform: rotateY(180deg); */
+.lion-stage {
+    align-items: center;
+    align-self: center;
+    background: #fff4c9;
+    border-radius: 50%;
+    display: flex;
+    height: 230rpx;
+    justify-content: center;
+    margin-bottom: 24rpx;
+    overflow: hidden;
+    position: relative;
+    width: 230rpx;
+}
+
+.sun-glow {
+    background: rgba(255, 206, 84, .34);
+    border-radius: 50%;
+    height: 170rpx;
+    position: absolute;
+    width: 170rpx;
+}
+
+.lion {
+    animation: lion-breathe 1.8s ease-in-out infinite;
+    height: 205rpx;
+    position: relative;
+    width: 205rpx;
+    z-index: 1;
+}
+
+@keyframes lion-breathe {
+    0%, 100% {
+        transform: translateY(3rpx);
+    }
+
+    50% {
+        transform: translateY(-5rpx);
+    }
+}
+
+.loading-title {
+    color: #355866;
+    font-size: 36rpx;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.loading-subtitle {
+    color: #78909a;
+    font-size: 26rpx;
+    line-height: 1.6;
+    margin-top: 12rpx;
+    text-align: center;
+}
+
+.progress-row {
+    align-items: center;
+    display: flex;
+    margin-top: 38rpx;
+}
+
+.progress-track {
+    background: #e8f4df;
+    border: 4rpx solid #f5f9ef;
+    border-radius: 22rpx;
+    box-sizing: border-box;
+    flex: 1;
+    height: 28rpx;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, #72cae9, #55b5da);
+    border-radius: 18rpx;
+    height: 100%;
+    transition: width .25s ease-out;
+}
+
+.progress-badge {
+    background: #fff1b8;
+    border-radius: 24rpx;
+    color: #a36b18;
+    font-size: 24rpx;
+    font-weight: 600;
+    margin-left: 18rpx;
+    min-width: 76rpx;
+    padding: 8rpx 12rpx;
+    text-align: center;
+}
+
+.loading-hint {
+    color: #9aaba9;
+    font-size: 24rpx;
+    line-height: 1.5;
+    margin-top: 24rpx;
+    text-align: center;
 }
