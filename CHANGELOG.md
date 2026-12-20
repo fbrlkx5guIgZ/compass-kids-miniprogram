@@ -166,7 +166,7 @@
 
 | Version | Date | Commit | Preview | Experience | Production | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2.12.0 | 2026-12-21 | Release commit | Sent | Pending upload | Not published | Environment-isolated upload tree, restored vocabulary-listening loading, resilient video buffering diagnostics, and unified child-friendly course loading. |
+| 2.12.0 | 2026-12-21 | `1f79a16` | Sent | Uploaded | Not published | Environment-isolated upload tree, restored vocabulary-listening loading, resilient video buffering diagnostics, and unified child-friendly course loading. |
 | 2.11 | 线上基线 | `origin/main` before local reconstruction | N/A | N/A | Existing online version | Current production reference supplied by the owner. |
 | 2.11-local | 2026-11-27 | `b2ecb44` | Sent | Not uploaded | Not published | Local reconstruction and fixes; phone authorization still requires backend support. |
 
